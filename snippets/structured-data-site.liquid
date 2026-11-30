@@ -1,0 +1,31 @@
+{%- comment -%}
+  Strukturierte Daten der Startseite: Organization und WebSite (JSON-LD).
+  Eingebunden in layout/theme.liquid bei request.page_type == 'index'.
+  Logo kommt aus den Shopify-Markeneinstellungen (Admin > Einstellungen > Marke);
+  ist dort keins hinterlegt, entfaellt das Feld.
+{%- endcomment -%}
+{%- assign sd_origin = request.origin -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ sd_origin | append: '/#organization' | json }},
+      "name": "LUMOnova",
+      "legalName": "C&L Handels GmbH",
+      {%- if shop.brand.logo != blank %}
+      "logo": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }},
+      {%- endif %}
+      "url": {{ sd_origin | append: '/' | json }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ sd_origin | append: '/#website' | json }},
+      "name": "LUMOnova",
+      "url": {{ sd_origin | append: '/' | json }},
+      "publisher": { "@id": {{ sd_origin | append: '/#organization' | json }} }
+    }
+  ]
+}
+</script>

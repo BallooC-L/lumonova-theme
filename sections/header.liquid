@@ -27,7 +27,7 @@
             aria-controls="mega-menu"
           >
             {{ 'nav.products' | t }}
-            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'expand_more' %}</span>
           </button>
         </li>
         <li><a href="{{ locale_prefix }}/pages/ueber-uns" class="site-nav__link">{{ 'nav.about' | t }}</a></li>
@@ -86,7 +86,7 @@
           aria-label="{{ 'nav.cart_aria' | t: count: cart.item_count }}"
           style="position:relative; color:var(--fg-high); display:flex; align-items:center; background:none; border:none;"
         >
-          <span class="material-symbols-outlined" style="font-size:22px;" aria-hidden="true">shopping_bag</span>
+          <span class="material-symbols-outlined" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'shopping_bag' %}</span>
           <span
             data-cart-count
             style="position:absolute; top:-6px; right:-6px; width:16px; height:16px; border-radius:50%; background:var(--color-amber); color:#fff; font-size:9px; font-weight:700; display:{% if cart.item_count > 0 %}flex{% else %}none{% endif %}; align-items:center; justify-content:center;"
@@ -102,7 +102,7 @@
           aria-expanded="false"
           aria-controls="mobile-nav"
         >
-          <span class="material-symbols-outlined" style="font-size:24px;" aria-hidden="true">menu</span>
+          <span class="material-symbols-outlined" style="font-size:24px;" aria-hidden="true">{% render 'icon', name: 'menu', class: 'icon--closed' %}{% render 'icon', name: 'close', class: 'icon--open' %}</span>
         </button>
       </div>
     </div>
@@ -111,7 +111,7 @@
     <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
       <button type="button" class="mobile-nav__link" id="mobile-mega-trigger" aria-haspopup="true" aria-expanded="false">
         {{ 'nav.products' | t }}
-        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">expand_more</span>
+        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'expand_more' %}</span>
       </button>
       <a href="{{ locale_prefix }}/pages/ueber-uns" class="mobile-nav__link">{{ 'nav.about' | t }}</a>
       <a href="{{ locale_prefix }}/pages/support" class="mobile-nav__link">{{ 'nav.support' | t }}</a>
@@ -141,7 +141,7 @@
             {%- if collections['smart-bulbs'].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/smart-bulbs" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
                 <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:22px;" aria-hidden="true">lightbulb</span>
+                  <span class="material-symbols-outlined text-amber" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'lightbulb' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Smart Bulbs</p>
@@ -150,7 +150,7 @@
             {%- else -%}
               <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
                 <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:22px;" aria-hidden="true">lightbulb</span>
+                  <span class="material-symbols-outlined fg-minimal" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'lightbulb' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Smart Bulbs <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
@@ -162,7 +162,7 @@
             {%- if collections['filament'].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/filament" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
                 <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">emoji_objects</span>
+                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'emoji_objects' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Filament</p>
@@ -171,7 +171,7 @@
             {%- else -%}
               <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
                 <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">emoji_objects</span>
+                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'emoji_objects' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Filament <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
@@ -183,7 +183,7 @@
             {%- if collections['panels'].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/panels" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
                 <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">grid_on</span>
+                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'grid_on' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Panels</p>
@@ -192,7 +192,7 @@
             {%- else -%}
               <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
                 <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">grid_on</span>
+                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'grid_on' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Panels <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
@@ -204,7 +204,7 @@
             {%- if collections['ceiling-lights'].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/ceiling-lights" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
                 <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">light_mode</span>
+                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'light_mode' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Ceiling Lights</p>
@@ -213,7 +213,7 @@
             {%- else -%}
               <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
                 <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">light_mode</span>
+                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'light_mode' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Ceiling Lights <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
@@ -225,7 +225,7 @@
             {%- if collections['tri-proof'].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/tri-proof" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
                 <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">fluorescent</span>
+                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'fluorescent' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Tri-Proof</p>
@@ -234,7 +234,7 @@
             {%- else -%}
               <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
                 <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">fluorescent</span>
+                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'fluorescent' %}</span>
                 </span>
                 <div>
                   <p class="mega-menu__cat-name">Tri-Proof <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
@@ -337,19 +337,19 @@
           <p class="mega-menu__col-label">{{ 'nav.mega.col_more' | t }}</p>
           <nav aria-label="{{ 'nav.mega.quick_nav_aria' | t }}">
             <a href="{{ locale_prefix }}/collections/all" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'star' %}</span>
               {{ 'nav.mega.bestseller' | t }}
             </a>
             <a href="{{ locale_prefix }}/pages/support" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">info</span>
+              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'info' %}</span>
               {{ 'nav.mega.smart_home_guide' | t }}
             </a>
             <a href="{{ locale_prefix }}/pages/support" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">help_outline</span>
+              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'help_outline' %}</span>
               {{ 'nav.support' | t }}
             </a>
             <a href="{{ locale_prefix }}/pages/ueber-uns" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">verified</span>
+              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'verified' %}</span>
               {{ 'nav.mega.warranty_link' | t }}
             </a>
           </nav>
@@ -360,7 +360,7 @@
       <div class="mega-menu__footer">
         <a href="{{ locale_prefix }}/collections/all" class="mega-menu__view-all" onclick="closeMegaMenu()">
           {{ 'nav.mega.view_all' | t }}
-          <span class="material-symbols-outlined text-amber" style="font-size:15px;" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-amber" style="font-size:15px;" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
         </a>
         <p style="font-size:13px; color:var(--fg-minimal);">
           {{ 'nav.mega.product_count' | t: count: collections.all.products_count }}
@@ -433,8 +433,7 @@
         var open = mobileNav.classList.toggle('is-open');
         mobileToggle.setAttribute('aria-expanded', String(open));
         mobileNav.setAttribute('aria-hidden', String(!open));
-        var icon = mobileToggle.querySelector('.material-symbols-outlined');
-        if (icon) icon.textContent = open ? 'close' : 'menu';
+        // Burger/Schliessen-Icon schaltet per CSS ueber aria-expanded (base.css, Abschnitt Icons)
         if (open) closeMegaMenu();
       });
     }

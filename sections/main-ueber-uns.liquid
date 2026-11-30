@@ -42,7 +42,7 @@
         >
       {%- else -%}
         <div class="au-story__img-placeholder">
-          <span class="material-symbols-outlined text-amber" style="font-size:48px;" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-amber" style="font-size:48px;" aria-hidden="true">{% render 'icon', name: 'light_mode' %}</span>
           <p style="color:var(--fg-low); font-size:12px; margin-top:0.75rem;">{{ 'about.story.img_placeholder' | t }}</p>
         </div>
       {%- endif -%}
@@ -60,37 +60,37 @@
     <div class="au-values__grid">
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">verified</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'verified' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v1.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v1.text' | t }}</p>
       </div>
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">hub</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'hub' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v2.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v2.text' | t }}</p>
       </div>
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">task_alt</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'task_alt' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v3.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v3.text' | t }}</p>
       </div>
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">support_agent</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'support_agent' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v4.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v4.text' | t }}</p>
       </div>
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">tune</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'tune' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v5.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v5.text' | t }}</p>
       </div>
 
       <div class="au-value-card reveal">
-        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">lock_open</span>
+        <span class="au-value-card__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'lock_open' %}</span>
         <h3 class="au-value-card__title">{{ 'about.values.v6.title' | t }}</h3>
         <p class="au-value-card__text">{{ 'about.values.v6.text' | t }}</p>
       </div>
@@ -111,21 +111,21 @@
         {%- if img1 != blank -%}
           <img src="{{ img1 | img_url: '1200x' }}" alt="{{ 'about.gallery.alt_1' | t }}" loading="lazy">
         {%- else -%}
-          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">add_photo_alternate</span><p>{{ 'about.gallery.img_placeholder_1' | t }}</p></div>
+          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">{% render 'icon', name: 'add_photo_alternate' %}</span><p>{{ 'about.gallery.img_placeholder_1' | t }}</p></div>
         {%- endif -%}
       </div>
       <div class="au-gallery__item reveal" style="transition-delay:0.1s;">
         {%- if img2 != blank -%}
           <img src="{{ img2 | img_url: '800x' }}" alt="{{ 'about.gallery.alt_2' | t }}" loading="lazy">
         {%- else -%}
-          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">add_photo_alternate</span><p>{{ 'about.gallery.img_placeholder_2' | t }}</p></div>
+          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">{% render 'icon', name: 'add_photo_alternate' %}</span><p>{{ 'about.gallery.img_placeholder_2' | t }}</p></div>
         {%- endif -%}
       </div>
       <div class="au-gallery__item reveal" style="transition-delay:0.2s;">
         {%- if img3 != blank -%}
           <img src="{{ img3 | img_url: '800x' }}" alt="{{ 'about.gallery.alt_3' | t }}" loading="lazy">
         {%- else -%}
-          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">add_photo_alternate</span><p>{{ 'about.gallery.img_placeholder_3' | t }}</p></div>
+          <div class="au-gallery__placeholder"><span class="material-symbols-outlined text-amber" style="font-size:36px;" aria-hidden="true">{% render 'icon', name: 'add_photo_alternate' %}</span><p>{{ 'about.gallery.img_placeholder_3' | t }}</p></div>
         {%- endif -%}
       </div>
     </div>

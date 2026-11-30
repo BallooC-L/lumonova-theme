@@ -138,7 +138,7 @@
           <a href="{{ locale_prefix }}/collections/{{ cat_handle }}" aria-label="{{ aria_key | t }}">
             <article class="category-card category-card--available">
               <span class="category-card__icon" aria-hidden="true">
-                <span class="material-symbols-outlined text-amber" style="font-size:32px;">{{ cat_icon }}</span>
+                <span class="material-symbols-outlined text-amber" style="font-size:32px;" aria-hidden="true">{% render 'icon', name: cat_icon %}</span>
               </span>
               <h3 class="category-card__name">{{ cat_name }}</h3>
               <p class="category-card__desc">{{ desc_key | t }}</p>
@@ -150,7 +150,7 @@
         {%- else -%}
           <article class="category-card category-card--unavailable" aria-disabled="true">
             <span class="category-card__icon" aria-hidden="true" style="opacity:0.3;">
-              <span class="material-symbols-outlined text-amber" style="font-size:32px;">{{ cat_icon }}</span>
+              <span class="material-symbols-outlined text-amber" style="font-size:32px;" aria-hidden="true">{% render 'icon', name: cat_icon %}</span>
             </span>
             <h3 class="category-card__name">{{ cat_name }}</h3>
             <p class="category-card__desc">{{ desc_key | t }}</p>
@@ -210,7 +210,7 @@
               {%- for feature_key in feature_keys -%}
                 {%- assign f_key = 'home.tiers.' | append: tier_slugs[i] | append: '.' | append: feature_key -%}
                 <li class="tier-card__feature">
-                  <span class="material-symbols-outlined" style="font-size:19px; color:{{ check_color }}; flex-shrink:0;" aria-hidden="true">check_circle</span>
+                  <span class="material-symbols-outlined" style="font-size:19px; color:{{ check_color }}; flex-shrink:0;" aria-hidden="true">{% render 'icon', name: 'check_circle' %}</span>
                   {{ f_key | t }}
                 </li>
               {%- endfor -%}
@@ -261,7 +261,7 @@
           {%- if scene_img != blank -%}
             <img src="{{ scene_img | img_url: size }}" alt="{{ alt_key | t }}" class="scene-tile__img" loading="lazy">
           {%- else -%}
-            <span class="scene-tile__ph-icon material-symbols-outlined" aria-hidden="true">image</span>
+            <span class="scene-tile__ph-icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span>
           {%- endif -%}
           <figcaption class="scene-tile__caption">{{ cap_key | t }}</figcaption>
         </figure>
@@ -301,7 +301,7 @@
     <div style="margin-top:2rem; display:flex; justify-content:flex-end;">
       <a href="{{ locale_prefix }}/collections/all" style="display:inline-flex; align-items:center; gap:4px; font-size:12px; text-transform:uppercase; color:var(--color-amber); letter-spacing:var(--tracking-btn);">
         {{ 'home.featured.all_products' | t }}
-        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">arrow_forward</span>
+        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
       </a>
     </div>
   </div>

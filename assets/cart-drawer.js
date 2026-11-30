@@ -91,7 +91,7 @@
     var subtitle = el('cart-drawer-subtitle');
     if (!body) return;
 
-    body.innerHTML = '<div class="cart-drawer__loading"><span class="material-symbols-outlined cart-drawer__loading-icon" aria-hidden="true">shopping_bag</span></div>';
+    body.innerHTML = '<div class="cart-drawer__loading"><span class="material-symbols-outlined cart-drawer__loading-icon" aria-hidden="true"><svg class="icon" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg></span></div>';
     if (footer) footer.style.display = 'none';
 
     fetch('/cart.js')
@@ -122,12 +122,12 @@
   function renderEmpty(body) {
     body.innerHTML = [
       '<div class="cart-drawer__empty">',
-      '  <span class="material-symbols-outlined cart-drawer__empty-icon" aria-hidden="true">shopping_bag</span>',
+      '  <span class="material-symbols-outlined cart-drawer__empty-icon" aria-hidden="true"><svg class="icon" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg></span>',
       '  <p class="cart-drawer__empty-title">' + _i18n.empty + '</p>',
       '  <p class="cart-drawer__empty-body">' + _i18n.emptyBody + '</p>',
       '  <a href="' + _i18n.localePrefix + '/collections/all" class="cart-drawer__empty-cta" onclick="closeCartDrawer()">',
       '    ' + _i18n.emptyCta,
-      '    <span class="material-symbols-outlined" style="font-size:15px;vertical-align:middle;" aria-hidden="true">arrow_forward</span>',
+      '    <span class="material-symbols-outlined" style="font-size:15px;vertical-align:middle;" aria-hidden="true"><svg class="icon" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span>',
       '  </a>',
       '</div>'
     ].join('');
@@ -138,7 +138,7 @@
     cart.items.forEach(function (item) {
       var imgHtml = item.image
         ? '<img src="' + item.image + '" alt="' + escapeHtml(item.product_title) + '" class="cart-line__image" loading="lazy">'
-        : '<div class="cart-line__image--placeholder"><span class="material-symbols-outlined fg-minimal" style="font-size:24px;" aria-hidden="true">image_not_supported</span></div>';
+        : '<div class="cart-line__image--placeholder"><span class="material-symbols-outlined fg-minimal" style="font-size:24px;" aria-hidden="true"><svg class="icon" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="m819-28-92-92H200q-33 0-56.5-23.5T120-200v-527l-92-93 56-56L876-84l-57 56ZM200-200h447l-80-80H240l120-160 80 109 34-42-274-274v447Zm640-33-80-80v-447H313l-80-80h527q33 0 56.5 23.5T840-760v527ZM539-534ZM424-423Z"/></svg></span></div>';
 
       var variantHtml = (item.variant_title && item.variant_title !== 'Default Title')
         ? '<p class="cart-line__variant">' + escapeHtml(item.variant_title) + '</p>'
@@ -158,7 +158,7 @@
         '    </div>',
         '  </div>',
         '  <button type="button" class="cart-line__remove" onclick="cartRemoveItem(\'' + item.key + '\')" aria-label="' + escapeHtml(item.product_title) + ' ' + _i18n.removeAria + '">',
-        '    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">delete_outline</span>',
+        '    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true"><svg class="icon" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></span>',
         '  </button>',
         '</div>'
       ].join('');

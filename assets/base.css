@@ -3,6 +3,10 @@
    Design tokens + utilities, ported from src/index.css
    ============================================================ */
 
+/* Icon-Standardgroesse. Steht bewusst ganz oben: die frueher geladene
+   Icon-Schrift-CSS kam vor base.css, jede spaetere Regel ueberschreibt sie. */
+.material-symbols-outlined { font-size: 24px; }
+
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
   --font-sans: "Inter", Arial, sans-serif;
@@ -109,21 +113,24 @@ body { overflow-x: hidden; }
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* ── Material Symbols ───────────────────────────────────────── */
+/* ── Icons ──────────────────────────────────────────────────── */
+/* Inline-SVG aus snippets/icon.liquid in der alten Huelle
+   .material-symbols-outlined: Box 1em x 1em wie das fruehere Schrift-Glyph,
+   Groesse ueber font-size, Farbe ueber color. */
 .material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
   display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  font-feature-settings: "liga";
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  flex-shrink: 0;
   vertical-align: middle;
 }
+.material-symbols-outlined > .icon { display: block; width: 100%; height: 100%; }
+.icon { fill: currentColor; }
+/* Mobile-Burger: Menue- und Schliessen-Icon, umgeschaltet ueber aria-expanded */
+.material-symbols-outlined > .icon--open { display: none; }
+[aria-expanded="true"] > .material-symbols-outlined > .icon--open { display: block; }
+[aria-expanded="true"] > .material-symbols-outlined > .icon--closed { display: none; }
 
 /* ── Buttons ────────────────────────────────────────────────── */
 .btn-amber {

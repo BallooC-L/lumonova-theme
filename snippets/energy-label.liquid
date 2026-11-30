@@ -120,7 +120,7 @@
           tabindex="0"
           data-energy-open="{{ el_sheet_url }}"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">description</span>
+          <span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'description' %}</span>
           <span class="energy-label__sheet-text">{{ el_title }}</span>
         </span>
       {%- endif -%}
@@ -152,7 +152,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">description</span>
+          <span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'description' %}</span>
           <span class="energy-label__sheet-text">{{ el_title }}</span>
         </a>
       {%- endif -%}

@@ -48,6 +48,10 @@
           <a href="{{ locale_prefix }}/policies/privacy-policy" class="site-footer__link">{{ 'footer.datenschutz' | t }}</a>
           <a href="{{ locale_prefix }}/policies/terms-of-service" class="site-footer__link">{{ 'footer.agb' | t }}</a>
           <a href="{{ locale_prefix }}/policies/refund-policy" class="site-footer__link">{{ 'footer.widerruf' | t }}</a>
+          {%- comment -%} Garantiebedingungen: Link erscheint erst, wenn die Seite /pages/garantie existiert. {%- endcomment -%}
+          {%- if pages['garantie'].url != blank -%}
+            <a href="{{ pages['garantie'].url }}" class="site-footer__link">{{ 'footer.garantie' | t }}</a>
+          {%- endif -%}
         </nav>
       </div>
 

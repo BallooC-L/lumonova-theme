@@ -44,7 +44,7 @@
     "close_aria": "Warenkorb schließen",
     "subtotal": "Zwischensumme",
     "checkout": "Jetzt sicher zur Kasse",
-    "trust_text": "3 Jahre EU-Garantie auf alle LUMOnova Produkte",
+    "trust_text": "3 Jahre Garantie auf alle LUMOnova Produkte",
     "toast_added": "hinzugefügt",
     "empty": "Dein Warenkorb ist leer.",
     "empty_body": "Entdecke unsere smarten Leuchtmittel und füge Produkte hinzu.",
@@ -96,12 +96,13 @@
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
     "agb": "AGB",
-    "widerruf": "Widerruf",
+    "widerruf": "Widerrufsbelehrung",
+    "garantie": "Garantie",
     "coming_at_launch": "folgt zum Launch",
     "copyright": "© {{ year }} C & L Handels GmbH, Willich, Deutschland"
   },
   "trust": {
-    "warranty_label": "3 Jahre EU-Garantie",
+    "warranty_label": "3 Jahre Garantie",
     "warranty_sub": "Auf alle LUMOnova Produkte",
     "support_label": "Support aus Willich",
     "support_sub": "Mo–Fr per E-Mail und Telefon",
@@ -210,7 +211,7 @@
       "aria": "USPs",
       "usp_1": "Smart Lighting aus Europa",
       "usp_2": "Kein Hub erforderlich",
-      "usp_3": "3 Jahre EU-Garantie"
+      "usp_3": "3 Jahre Garantie"
     },
     "categories": {
       "eyebrow": "Sortiment",
@@ -256,7 +257,7 @@
         "f1": "Matter over Wi-Fi (kein Hub)",
         "f2": "Apple Home, Alexa, Google, SmartThings",
         "f3": "Lokale Steuerung ohne Internet",
-        "f4": "3 Jahre EU-Garantie"
+        "f4": "3 Jahre Garantie"
       }
     },
     "atmosphere": {
@@ -307,8 +308,8 @@
       "eyebrow": "Was uns ausmacht",
       "title": "Unsere Werte.",
       "v1": {
-        "title": "3 Jahre EU-Garantie",
-        "text": "Jedes LUMOnova Produkt wird mit drei Jahren gesetzlicher EU-Garantie geliefert. Kein Kleingedrucktes, keine Ausnahmen."
+        "title": "3 Jahre Garantie",
+        "text": "Jedes LUMOnova Produkt kommt mit 3 Jahren LUMOnova-Garantie. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt."
       },
       "v2": {
         "title": "Kein Hub erforderlich",
@@ -344,7 +345,7 @@
     "stats": {
       "families": "Produktfamilien",
       "products": "Produkte im LM-Sortiment",
-      "warranty": "Jahre EU-Garantie",
+      "warranty": "Jahre Garantie",
       "support": "Support aus Willich, NRW"
     },
     "cta": {
@@ -364,7 +365,7 @@
     },
     "usps": {
       "usp1": {
-        "label": "3 Jahre EU-Garantie",
+        "label": "3 Jahre Garantie",
         "sub": "Auf alle LUMOnova Produkte"
       },
       "usp2": {

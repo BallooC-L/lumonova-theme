@@ -28,7 +28,7 @@
 {%- assign intro_hero_image = product.metafields.custom.intro_hero_image -%}
 {%- assign intro_hero_eyebrow = product.metafields.custom.intro_hero_eyebrow -%}
 {%- assign intro_hero_headline = product.metafields.custom.intro_hero_headline -%}
-{%- assign warranty = product.metafields.custom.warranty | default: '3 Jahre EU-Garantie' -%}
+{%- assign warranty = product.metafields.custom.warranty | default: '3 Jahre Garantie' -%}
 {%- assign cta_external_url = product.metafields.custom.cta_external_url -%}
 {%- assign cta_external_label = product.metafields.custom.cta_external_label -%}
 
@@ -72,10 +72,10 @@
         <p id="gallery-placeholder" class="product-gallery__placeholder" style="display:none; position:relative; z-index:10;"></p>
 
         <button type="button" class="product-gallery__nav product-gallery__nav--prev" id="gallery-prev" aria-label="{{ 'product.gallery_prev' | t }}">
-          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">chevron_left</span>
+          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">{% render 'icon', name: 'chevron_left' %}</span>
         </button>
         <button type="button" class="product-gallery__nav product-gallery__nav--next" id="gallery-next" aria-label="{{ 'product.gallery_next' | t }}">
-          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">chevron_right</span>
+          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">{% render 'icon', name: 'chevron_right' %}</span>
         </button>
       </div>
 
@@ -152,17 +152,17 @@
         {%- endunless -%}
         <div class="product-info__legal">
           <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">info</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'info' %}</span>
             {{ 'product.incl_vat' | t }}
           </span>
           <span class="product-info__legal-sep" aria-hidden="true">·</span>
           <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">local_shipping</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'local_shipping' %}</span>
             <a href="{{ locale_prefix }}/policies/shipping-policy" class="product-info__legal-link">{{ 'product.shipping_costs' | t }}</a> {{ 'product.shipping_calculated' | t }}
           </span>
           <span class="product-info__legal-sep" aria-hidden="true">·</span>
           <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">schedule</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'schedule' %}</span>
             {{ 'product.delivery_time' | t }}: {{ delivery_time }}
           </span>
         </div>
@@ -203,7 +203,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">contract</span>
+          <span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'contract' %}</span>
           <span class="legal-guarantee__text">{{ 'product.legal_guarantee_label' | t }}</span>
         </a>
       </div>
@@ -266,7 +266,7 @@
                    srcset="{{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1400 }} 1400w, {{ block.settings.image | image_url: width: 2400 }} 2400w"
                    sizes="100vw" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
             {%- else -%}
-              <div class="fb-banner__img fb-ph"><span class="material-symbols-outlined" aria-hidden="true">image</span></div>
+              <div class="fb-banner__img fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
             {%- endif -%}
             <div class="fb-banner__scrim" aria-hidden="true"></div>
             <div class="fb-banner__content">
@@ -285,7 +285,7 @@
                 {%- if block.settings.image != blank -%}
                   <img src="{{ block.settings.image | image_url: width: 1600 }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
                 {%- else -%}
-                  <div class="fb-ph"><span class="material-symbols-outlined" aria-hidden="true">image</span></div>
+                  <div class="fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
                 {%- endif -%}
               </div>
               <div class="fb-imgtext__text">
@@ -310,7 +310,7 @@
                 {%- if block.settings.base_image != blank -%}
                   <img class="fb-cct__base" src="{{ block.settings.base_image | image_url: width: 1600 }}" alt="{{ block.settings.headline | escape }}" loading="lazy">
                 {%- else -%}
-                  <div class="fb-cct__base fb-ph"><span class="material-symbols-outlined" aria-hidden="true">image</span></div>
+                  <div class="fb-cct__base fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
                 {%- endif -%}
                 <div class="fb-cct__veil fb-cct__veil--warm" aria-hidden="true"></div>
                 <div class="fb-cct__veil fb-cct__veil--cool" aria-hidden="true"></div>
@@ -387,7 +387,7 @@
               {%- elsif block.settings.poster != blank -%}
                 <img class="fb-video__el" src="{{ block.settings.poster | image_url: width: 1600 }}" alt="" loading="lazy">
               {%- else -%}
-                <div class="fb-video__el fb-ph"><span class="material-symbols-outlined" aria-hidden="true">movie</span></div>
+                <div class="fb-video__el fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'movie' %}</span></div>
               {%- endif -%}
             </div>
             {%- if block.settings.caption != blank -%}

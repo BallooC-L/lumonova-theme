@@ -103,7 +103,7 @@
         <p class="filter-row__label">{{ 'collection.filter_category' | t }}</p>
         <div class="filter-row__chips no-scrollbar">
           <a href="{{ all_cats_url }}" class="filter-chip{% if active_cat == '' %} is-active{% endif %}">
-            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">grid_view</span>
+            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'grid_view' %}</span>
             {{ 'collection.filter_all' | t }}
           </a>
 
@@ -120,12 +120,12 @@
 
             {%- if collections[cat_handle].all_products_count > 0 -%}
               <a href="{{ cat_url }}" class="filter-chip{% if active_cat == cat_handle %} is-active{% endif %}">
-                <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{{ cat_icon }}</span>
+                <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: cat_icon %}</span>
                 {{ cat_name }}
               </a>
             {%- else -%}
               <span class="filter-chip filter-chip--disabled" aria-disabled="true">
-                <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{{ cat_icon }}</span>
+                <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: cat_icon %}</span>
                 {{ cat_name }} <span class="soon-pill">{{ 'general.coming_soon' | t }}</span>
               </span>
             {%- endif -%}
@@ -228,7 +228,7 @@
     {%- else -%}
       {%- comment -%} Empty state {%- endcomment -%}
       <div class="empty-state" role="status">
-        <p class="empty-state__icon material-symbols-outlined" aria-hidden="true">search_off</p>
+        <p class="empty-state__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'search_off' %}</p>
         <p class="empty-state__title">{{ 'collection.empty_title' | t }}</p>
         <p class="empty-state__body">{{ 'collection.empty_body' | t }}</p>
         <a href="{{ col_base }}all" class="btn-ghost">{{ 'collection.reset_filter' | t }}</a>

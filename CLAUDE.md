@@ -6,8 +6,10 @@ Kontext für Claude Code. Zuerst lesen, bevor du Änderungen machst.
 
 Handgebautes **Shopify-Theme (Liquid)** für die Smart-Lighting-Marke **LUMOnova**
 (C&L Handels GmbH, Formerweg 12, 47877 Willich). **Kein Dawn/Impulse** — aus einem
-React-Konzept nach Liquid portiert. `config/settings_schema.json` ist bewusst leer
-`[]` (keine globalen Theme-Settings; `settings.favicon` o. Ä. rendert daher nie).
+React-Konzept nach Liquid portiert. `config/settings_schema.json` enthält nur
+`theme_info` und die Gruppe **SEO** (`seo_index_en`, Standard aus: Seiten unter
+`/en` tragen `noindex, follow`). Sonst keine globalen Settings; `settings.favicon`
+o. Ä. rendert daher nie.
 
 **Nicht verwechseln:** Es gibt ein zweites Repo `lumonova-concept` (React/Vite,
 Vercel) — das ist die Präsentations-/Konzeptseite. **Dieses** Repo ist der echte
@@ -39,7 +41,8 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
 
 ## Brand-Regeln (nicht verhandelbar)
 
-- **Matter nur bei SMART+** (und SMART+ ist "Demnächst" / kommt 2026). Erlaubt ist
+- **Matter nur bei SMART+** (und SMART+ trägt "Kommt 2027.", Stand Facelift-Auftrag
+  24.11.2026; ältere Texte mit 2026 sind veraltet). Erlaubt ist
   Matter ausschließlich an zwei Stellen, je mit "Demnächst"-Kennzeichnung:
   Mega-Menü SMART+-Zeile und SMART+-Tier-Karte. Sonst **kein** Matter, **kein**
   Apple Home, **kein** SmartThings.
@@ -58,8 +61,19 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
   dort nichts "smart" ergänzen).
 - **Amber `#E8A060`** ist die einzige Akzentfarbe. Grün `#4CAF8A` nur für
   Checkmarks / Logo-Tagline.
+- **Lichtbogen aus dem Logo:** nur im Footer-Hintergrund (Entscheidung Leon
+  22.11.2026). Die frühere Regel "kein Lichtbogen" gilt weiter für alle anderen Stellen.
 - **Standort Willich (NRW)** — nicht Hamburg, nicht Berlin.
-- **Garantie:** 3 Jahre EU-Garantie (Bulbs); Panels 2 Jahre.
+- **Garantie:** In Leisten, Kaufbox, Listen **"3 Jahre Garantie"** (ohne "EU"),
+  im Fließtext und rechtlich **"3 Jahre LUMOnova-Garantie"** (freiwillige
+  Herstellergarantie; die gesetzliche Gewährleistung sind 2 Jahre). Nie
+  "EU-Garantie", nie "gesetzliche Garantie" für die drei Jahre. Daniels
+  Pflichthinweis "EU-Gewährleistungsrecht" (GARAN, Produktseite) ist etwas anderes
+  und bleibt. Offen bei Leon: gelten für Panels 3 oder 2 Jahre?
+- **Schreibweisen:** "Wi-Fi 2,4 GHz" mit Komma. Nie "dimmbar", und auch nie
+  "gedimmt" in Szenen- und Alt-Texten; wenn Helligkeit, dann "Helligkeit per App
+  einstellbar".
+- **App-Name:** Tuya, nie Smart Life.
 - **E-Mail-Domain immer `lumo-nova.de`**, nie `lumonova.com`. (support@ und info@
   sind beide im Einsatz; welche offiziell wird, klärt Leon mit Daniel.)
 
@@ -79,11 +93,23 @@ Standard-Shopify-Layout: `assets/`, `config/`, `layout/`, `locales/`, `sections/
 - **Bilder** werden als `shopify://shop_images/<dateiname>` referenziert. Die
   Dateien selbst liegen in **Shopify Files (Admin)**, nicht im Repo. Dateinamen
   **nicht raten** — beim Nutzer erfragen oder er weist im Editor zu.
+- **Icons** sind Inline-SVG aus `snippets/icon.liquid` (Material Symbols Outlined,
+  24 px), aufgerufen in der alten Hülle
+  `<span class="material-symbols-outlined" …>{% render 'icon', name: '…' %}</span>`.
+  Keine Icon-Schrift laden, keine Icon-Namen als Text (landen sonst im Suchergebnis).
+  In JS-Strings (Warenkorb) steht das SVG-Markup direkt.
+- **SEO im Layout:** Titel hängt " | LUMOnova" genau einmal an; Meta-Beschreibung
+  fällt auf die Produkt-/Kollektions-/Seitenbeschreibung zurück; JSON-LD aus
+  `snippets/structured-data-product.liquid` (genau ein Product) und
+  `structured-data-site.liquid` (Startseite). Keine App gibt JSON-LD aus (Stand 30.11.2026).
 
 ## Validierung
 
 - `shopify theme check` läuft **offline** und ist der Standard-Check. Falls der
   `shopify`-Befehl nicht im PATH ist: `npx shopify theme check`.
+- **Block-`name` im Schema max. 25 Zeichen** (Shopify-Server-Regel, `theme check`
+  merkt es nicht). Sync-Fehler stehen nur im Admin; echte Fehlermeldung per CLI-Push
+  in ein unveröffentlichtes Wegwerf-Theme holen.
 - **Bekannte, vorbestehende Lints** (nicht jagen): `ImgWidthAndHeight` an quasi
   jedem `<img>`, `ParserBlockingScript` in `theme.liquid`, `MatchingTranslations`
   für `products.product.on_sale` (fehlt in EN), `MissingAsset` fürs Passwort-Logo.

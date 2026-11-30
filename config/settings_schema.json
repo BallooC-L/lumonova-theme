@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LUMOnova",
+    "theme_version": "1.0.0",
+    "theme_author": "C&L Handels GmbH",
+    "theme_documentation_url": "https://github.com/BallooC-L/lumonova-theme",
+    "theme_support_url": "https://www.lumo-nova.de/pages/support"
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "seo_index_en",
+        "label": "Englische Seiten indexieren",
+        "info": "Aus: Seiten unter /en tragen noindex, follow, bis die englische Übersetzung vollständig ist. Deutsche Seiten sind immer indexierbar.",
+        "default": false
+      }
+    ]
+  }
+]

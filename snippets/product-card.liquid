@@ -42,7 +42,7 @@
           loading="lazy"
         >
       {%- else -%}
-        <span class="material-symbols-outlined text-amber" style="font-size:80px; position:relative; z-index:2; filter:drop-shadow(0 0 30px rgba(232,160,96,0.35));" aria-hidden="true">lightbulb</span>
+        <span class="material-symbols-outlined text-amber" style="font-size:80px; position:relative; z-index:2; filter:drop-shadow(0 0 30px rgba(232,160,96,0.35));" aria-hidden="true">{% render 'icon', name: 'lightbulb' %}</span>
       {%- endif -%}
     </div>
 
@@ -61,7 +61,7 @@
         </p>
         <span class="product-card__cta" aria-hidden="true">
           {{ 'product_card.view' | t }}
-          <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
         </span>
       </div>
 

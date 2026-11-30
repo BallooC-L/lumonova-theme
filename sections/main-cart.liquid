@@ -44,7 +44,7 @@
       </form>
     {%- else -%}
       <div class="empty-state">
-        <p class="empty-state__icon material-symbols-outlined" aria-hidden="true">shopping_bag</p>
+        <p class="empty-state__icon material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'shopping_bag' %}</p>
         <p class="empty-state__title">{{ 'cart.empty_title' | t }}</p>
         <p class="empty-state__body">{{ 'cart.empty_body' | t }}</p>
         <a href="{{ locale_prefix }}/collections/all" class="btn-amber">{{ 'cart.empty_cta' | t }}</a>

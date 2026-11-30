@@ -16,22 +16,22 @@
 <section class="sp-usps bg-mid">
   <div class="container sp-usps__grid">
     <div class="sp-usp-card">
-      <span class="material-symbols-outlined sp-usp-card__icon">verified</span>
+      <span class="material-symbols-outlined sp-usp-card__icon" aria-hidden="true">{% render 'icon', name: 'verified' %}</span>
       <p class="sp-usp-card__label">{{ 'support.usps.usp1.label' | t }}</p>
       <p class="sp-usp-card__sub">{{ 'support.usps.usp1.sub' | t }}</p>
     </div>
     <div class="sp-usp-card">
-      <span class="material-symbols-outlined sp-usp-card__icon">location_on</span>
+      <span class="material-symbols-outlined sp-usp-card__icon" aria-hidden="true">{% render 'icon', name: 'location_on' %}</span>
       <p class="sp-usp-card__label">{{ 'support.usps.usp2.label' | t }}</p>
       <p class="sp-usp-card__sub">{{ 'support.usps.usp2.sub' | t }}</p>
     </div>
     <div class="sp-usp-card">
-      <span class="material-symbols-outlined sp-usp-card__icon">gpp_good</span>
+      <span class="material-symbols-outlined sp-usp-card__icon" aria-hidden="true">{% render 'icon', name: 'gpp_good' %}</span>
       <p class="sp-usp-card__label">{{ 'support.usps.usp3.label' | t }}</p>
       <p class="sp-usp-card__sub">{{ 'support.usps.usp3.sub' | t }}</p>
     </div>
     <div class="sp-usp-card">
-      <span class="material-symbols-outlined sp-usp-card__icon">support_agent</span>
+      <span class="material-symbols-outlined sp-usp-card__icon" aria-hidden="true">{% render 'icon', name: 'support_agent' %}</span>
       <p class="sp-usp-card__label">{{ 'support.usps.usp4.label' | t }}</p>
       <p class="sp-usp-card__sub">{{ 'support.usps.usp4.sub' | t }}</p>
     </div>
@@ -49,21 +49,21 @@
         <h2 class="sp-block-title">{{ 'support.contact.title' | t }}</h2>
 
         <a href="mailto:{{ section.settings.email }}" class="sp-contact-row">
-          <span class="material-symbols-outlined sp-contact-row__icon">mail</span>
+          <span class="material-symbols-outlined sp-contact-row__icon" aria-hidden="true">{% render 'icon', name: 'mail' %}</span>
           <div>
             <p class="sp-contact-row__label">{{ 'support.contact.email_label' | t }}</p>
             <p class="sp-contact-row__value">{{ section.settings.email }}</p>
           </div>
-          <span class="material-symbols-outlined sp-contact-row__arrow">arrow_forward</span>
+          <span class="material-symbols-outlined sp-contact-row__arrow" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
         </a>
 
         <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' }}" class="sp-contact-row">
-          <span class="material-symbols-outlined sp-contact-row__icon">phone</span>
+          <span class="material-symbols-outlined sp-contact-row__icon" aria-hidden="true">{% render 'icon', name: 'phone' %}</span>
           <div>
             <p class="sp-contact-row__label">{{ 'support.contact.phone_label' | t }}</p>
             <p class="sp-contact-row__value">{{ section.settings.phone }}</p>
           </div>
-          <span class="material-symbols-outlined sp-contact-row__arrow">arrow_forward</span>
+          <span class="material-symbols-outlined sp-contact-row__arrow" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
         </a>
       </div>
 
@@ -90,7 +90,7 @@
       </div>
 
       <div class="sp-info__block sp-address-block" style="margin-top:2.5rem;">
-        <span class="material-symbols-outlined" style="color:var(--fg-low);font-size:16px;margin-right:6px;vertical-align:-3px;">apartment</span>
+        <span class="material-symbols-outlined" style="color:var(--fg-low);font-size:16px;margin-right:6px;vertical-align:-3px;" aria-hidden="true">{% render 'icon', name: 'apartment' %}</span>
         <span class="sp-address-text">{{ 'support.contact.address' | t }}</span>
       </div>
     </div>
@@ -104,7 +104,7 @@
 
         {%- if form.posted_successfully? -%}
           <div class="sp-form-success" role="alert">
-            <span class="material-symbols-outlined" style="font-size:22px;">check_circle</span>
+            <span class="material-symbols-outlined" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'check_circle' %}</span>
             <div>
               <p style="font-weight:600;color:var(--fg-primary);">{{ 'support.form.success_title' | t }}</p>
               <p style="font-size:13px;margin-top:2px;">{{ 'support.form.success_sub' | t }}</p>
@@ -114,7 +114,7 @@
 
         {%- if form.errors -%}
           <div class="sp-form-error" role="alert">
-            <span class="material-symbols-outlined" style="font-size:20px;">error</span>
+            <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">{% render 'icon', name: 'error' %}</span>
             <span>{{ form.errors | default_errors }}</span>
           </div>
         {%- endif -%}
@@ -171,7 +171,7 @@
         </p>
 
         <button type="submit" class="sp-btn-submit">
-          <span class="material-symbols-outlined" style="font-size:18px;">send</span>
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">{% render 'icon', name: 'send' %}</span>
           {{ 'support.form.submit' | t }}
         </button>
 

@@ -43,7 +43,7 @@
     "close_aria": "Close cart",
     "subtotal": "Subtotal",
     "checkout": "Secure Checkout",
-    "trust_text": "3-year EU warranty on all LUMOnova products",
+    "trust_text": "3-year warranty on all LUMOnova products",
     "toast_added": "added",
     "empty": "Your cart is empty.",
     "empty_body": "Explore our smart lighting products.",
@@ -95,12 +95,13 @@
     "impressum": "Legal Notice",
     "datenschutz": "Privacy Policy",
     "agb": "Terms of Service",
-    "widerruf": "Cancellation",
+    "widerruf": "Right of withdrawal",
+    "garantie": "Warranty",
     "coming_at_launch": "available at launch",
     "copyright": "© {{ year }} C & L Handels GmbH, Willich, Germany"
   },
   "trust": {
-    "warranty_label": "3-Year EU Warranty",
+    "warranty_label": "3-Year Warranty",
     "warranty_sub": "On all LUMOnova products",
     "support_label": "Support from Willich",
     "support_sub": "Mon–Fri by email and phone",
@@ -209,7 +210,7 @@
       "aria": "USPs",
       "usp_1": "Smart lighting from Europe",
       "usp_2": "No hub required",
-      "usp_3": "3-year EU warranty"
+      "usp_3": "3-year warranty"
     },
     "categories": {
       "eyebrow": "Range",
@@ -255,7 +256,7 @@
         "f1": "Matter over Wi-Fi (no hub)",
         "f2": "Apple Home, Alexa, Google, SmartThings",
         "f3": "Local control without internet",
-        "f4": "3-year EU warranty"
+        "f4": "3-year warranty"
       }
     },
     "atmosphere": {
@@ -306,8 +307,8 @@
       "eyebrow": "What defines us",
       "title": "Our Values.",
       "v1": {
-        "title": "3-Year EU Warranty",
-        "text": "Every LUMOnova product comes with three years of EU warranty. No fine print, no exceptions."
+        "title": "3-Year Warranty",
+        "text": "Every LUMOnova product comes with a 3-year LUMOnova warranty. Your statutory warranty rights remain unaffected."
       },
       "v2": {
         "title": "No Hub Required",
@@ -343,7 +344,7 @@
     "stats": {
       "families": "Product families",
       "products": "Products in LM range",
-      "warranty": "Years EU warranty",
+      "warranty": "Years warranty",
       "support": "Support from Willich, NRW"
     },
     "cta": {
@@ -363,7 +364,7 @@
     },
     "usps": {
       "usp1": {
-        "label": "3-year EU warranty",
+        "label": "3-year warranty",
         "sub": "On all LUMOnova products"
       },
       "usp2": {
