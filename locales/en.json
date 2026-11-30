@@ -544,7 +544,7 @@
       "title": "SMART+ is coming in 2027.",
       "lead": "We will let you know as soon as it starts.",
       "email": "Email address",
-      "consent_html": "Yes, I would like an email as soon as SMART+ is available. Unsubscribe at any time. More in our <a href=\"{{ privacy_url }}\">privacy policy</a>.",
+      "consent_html": "Yes, I would like to be notified by email as soon as SMART+ is available. I can withdraw my consent at any time, for example via the unsubscribe link in the email. More in our <a href=\"{{ privacy_url }}\">privacy policy</a>.",
       "submit": "Notify me",
       "success": "Thank you. Please confirm your sign-up via the link in the email we just sent you.",
       "error": "That did not work. Please check the email address and try again."

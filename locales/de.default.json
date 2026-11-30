@@ -552,7 +552,7 @@
       "title": "SMART+ kommt 2027.",
       "lead": "Wir sagen dir Bescheid, sobald es losgeht.",
       "email": "E-Mail-Adresse",
-      "consent_html": "Ja, ich möchte eine E-Mail bekommen, sobald SMART+ erhältlich ist. Abmeldung jederzeit möglich. Mehr dazu in der <a href=\"{{ privacy_url }}\">Datenschutzerklärung</a>.",
+      "consent_html": "Ja, ich möchte per E-Mail benachrichtigt werden, sobald SMART+ erhältlich ist. Die Einwilligung kann ich jederzeit widerrufen, zum Beispiel über den Abmeldelink in der E-Mail. Mehr dazu in der <a href=\"{{ privacy_url }}\">Datenschutzerklärung</a>.",
       "submit": "Benachrichtigen",
       "success": "Danke. Bitte bestätige deine Anmeldung über den Link in der E-Mail, die wir dir gerade geschickt haben.",
       "error": "Das hat nicht geklappt. Bitte prüfe die E-Mail-Adresse und versuche es noch einmal."
