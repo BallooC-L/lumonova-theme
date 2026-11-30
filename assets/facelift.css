@@ -206,6 +206,7 @@ body { background: var(--c-page); }
 .pdp-qty__btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .pdp-qty__val { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pdp-buy__cta { flex: 1 1 220px; min-height: 54px; }
+.pdp-buy__cta--off, .pdp-buy__cta--off:hover { background: transparent; color: var(--c-text-2); border: 1px solid var(--c-line); cursor: not-allowed; }
 .pdp-buy__energy { margin-top: -8px; }
 .pdp-buy .legal-guarantee { margin-top: -8px; }
 

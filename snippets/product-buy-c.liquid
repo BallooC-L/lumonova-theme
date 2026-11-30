@@ -195,13 +195,19 @@
           <a href="{{ cta_external_url }}" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--primary pdp-buy__cta">{{ cta_external_label | default: cta_amazon_default }}</a>
         {%- elsif price_is_request -%}
           <a href="mailto:support@lumo-nova.de?subject=Anfrage%20{{ product.title | url_encode }}" class="c-btn c-btn--primary pdp-buy__cta">{{ 'product.cta_inquiry' | t }}</a>
-        {%- else -%}
+        {%- elsif variant.available -%}
           <div class="pdp-qty" role="group" aria-label="{{ 'pdp_c.qty_aria' | t }}">
             <button type="button" class="pdp-qty__btn c-focus" data-qty-step="-1" aria-label="{{ 'pdp_c.qty_minus' | t }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
             <span class="pdp-qty__val" data-qty aria-live="polite">1</span>
             <button type="button" class="pdp-qty__btn c-focus" data-qty-step="1" aria-label="{{ 'pdp_c.qty_plus' | t }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
           </div>
-          <button type="button" class="c-btn c-btn--primary pdp-buy__cta" data-add-to-cart="{{ product.variants.first.id }}">{{ 'products.product.add_to_cart' | t }}</button>
+          <button type="button" class="c-btn c-btn--primary pdp-buy__cta" data-add-to-cart="{{ variant.id }}">{{ 'products.product.add_to_cart' | t }}</button>
+        {%- else -%}
+          {%- comment -%}
+            Nicht kaufbar: variant.available ist false (Bestand 0 und "Weiterverkaufen, wenn nicht vorrätig" aus).
+            So ist der Shop derzeit abgeschaltet. Button aus, gleicher Text wie die Statuszeile, kein Mengenwähler.
+          {%- endcomment -%}
+          <button type="button" class="c-btn pdp-buy__cta pdp-buy__cta--off" disabled>{{ 'pdp_c.unavailable' | t }}</button>
         {%- endif -%}
       </div>
 
