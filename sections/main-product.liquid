@@ -180,14 +180,17 @@
           <a href="mailto:support@lumo-nova.de?subject=Anfrage%20{{ product.title | url_encode }}" class="btn-amber">
             {{ 'product.cta_inquiry' | t }}
           </a>
-        {%- else -%}
+        {%- elsif product.available -%}
           <button
             type="button"
             class="btn-amber"
-            onclick="addToCartAndOpen({{ product.variants.first.id }}, 1)"
+            onclick="addToCartAndOpen({{ product.selected_or_first_available_variant.id }}, 1)"
           >
             {{ 'products.product.add_to_cart' | t }}
           </button>
+        {%- else -%}
+          {%- comment -%} Nicht kaufbar (Bestand 0 ohne Weiterverkauf, z. B. Shop aus): Button aus, gleicher Text wie die Lieferzeit-Zeile. {%- endcomment -%}
+          <button type="button" class="btn-amber" disabled>{{ 'product.unavailable' | t }}</button>
         {%- endif -%}
         <button type="button" class="btn-ghost" onclick="scrollToSpecs()">{{ 'product.cta_specs' | t }}</button>
       </div>
