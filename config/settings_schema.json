@@ -32,9 +32,18 @@
         "label": "CLASSIC",
         "default": "auto",
         "options": [
-          { "value": "auto", "label": "Automatisch" },
-          { "value": "active", "label": "Aktiv" },
-          { "value": "soon", "label": "Demnächst" }
+          {
+            "value": "auto",
+            "label": "Automatisch"
+          },
+          {
+            "value": "active",
+            "label": "Aktiv"
+          },
+          {
+            "value": "soon",
+            "label": "Demnächst"
+          }
         ]
       },
       {
@@ -43,9 +52,18 @@
         "label": "CLASSIC+",
         "default": "auto",
         "options": [
-          { "value": "auto", "label": "Automatisch" },
-          { "value": "active", "label": "Aktiv" },
-          { "value": "soon", "label": "Demnächst" }
+          {
+            "value": "auto",
+            "label": "Automatisch"
+          },
+          {
+            "value": "active",
+            "label": "Aktiv"
+          },
+          {
+            "value": "soon",
+            "label": "Demnächst"
+          }
         ]
       },
       {
@@ -54,10 +72,46 @@
         "label": "SMART",
         "default": "auto",
         "options": [
-          { "value": "auto", "label": "Automatisch" },
-          { "value": "active", "label": "Aktiv" },
-          { "value": "soon", "label": "Demnächst" }
+          {
+            "value": "auto",
+            "label": "Automatisch"
+          },
+          {
+            "value": "active",
+            "label": "Aktiv"
+          },
+          {
+            "value": "soon",
+            "label": "Demnächst"
+          }
         ]
+      }
+    ]
+  },
+  {
+    "name": "Produktseite",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Statuszeile unter dem Preis: \"Auf Lager, Lieferzeit 1 bis 3 Werktage\". Kein Hinweis auf versandkostenfreien Versand (keine Schwelle)."
+      },
+      {
+        "type": "range",
+        "id": "delivery_min",
+        "label": "Lieferzeit von (Werktage)",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "delivery_max",
+        "label": "Lieferzeit bis (Werktage)",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 3
       }
     ]
   }

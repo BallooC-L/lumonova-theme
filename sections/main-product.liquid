@@ -8,9 +8,6 @@
 {%- endcomment -%}
 
 {%- assign product = product -%}
-{%- assign tier = product.metafields.custom.tier | default: '' -%}
-{%- assign short_desc = product.metafields.custom.short_description | default: product.description | strip_html | truncate: 120 -%}
-{%- assign usps = product.metafields.custom.usps.value -%}
 {%- assign feature_blocks = product.metafields.custom.feature_blocks.value -%}
 {%- assign has_features = false -%}
 {%- if feature_blocks and feature_blocks.size > 0 -%}{%- assign has_features = true -%}{%- endif -%}
@@ -29,197 +26,17 @@
 {%- assign intro_hero_eyebrow = product.metafields.custom.intro_hero_eyebrow -%}
 {%- assign intro_hero_headline = product.metafields.custom.intro_hero_headline -%}
 {%- assign warranty = product.metafields.custom.warranty | default: '3 Jahre Garantie' -%}
-{%- assign cta_external_url = product.metafields.custom.cta_external_url -%}
-{%- assign cta_external_label = product.metafields.custom.cta_external_label -%}
 
-{%- assign price_is_request = false -%}
-{%- if product.price == 0 -%}{%- assign price_is_request = true -%}{%- endif -%}
 
-{%- comment -%}
-  ════════════════════════════════════════════════
-  SECTION 1 — HERO (Gallery + Info)
-  ════════════════════════════════════════════════
-{%- endcomment -%}
-<section class="bg-base" aria-label="{{ 'product.hero_aria' | t }}">
-  <div class="container product-hero">
-
-    {%- comment -%} LEFT: Gallery {%- endcomment -%}
-    <div class="product-gallery">
-      <div class="product-gallery__main" id="gallery-main">
-        <div class="glow-stage" aria-hidden="true">
-          <div style="position:absolute; inset:0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 32px), repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 32px); z-index:1;"></div>
-          <div class="glow-stage__ring" style="width:400px; height:400px; background:rgba(232,160,96,0.08); filter:blur(80px);"></div>
-          <div class="glow-stage__ring" style="width:220px; height:220px; background:rgba(232,160,96,0.22); filter:blur(35px);"></div>
-          <div class="glow-stage__ring" style="width:200px; height:200px; border:1px solid rgba(232,160,96,0.35);"></div>
-          <div class="glow-stage__ring" style="width:280px; height:280px; border:1px solid rgba(232,160,96,0.15);"></div>
-          <div class="glow-stage__ring" style="width:360px; height:360px; border:1px solid rgba(232,160,96,0.06);"></div>
-          <div style="position:absolute; width:180px; height:40px; border-radius:50%; background:rgba(232,160,96,0.18); filter:blur(20px); bottom:40px; left:50%; transform:translateX(-50%);"></div>
-        </div>
-
-        {%- if product.featured_image -%}
-          <img
-            id="gallery-active-img"
-            src="{{ product.featured_image | img_url: '800x' }}"
-            alt="{{ product.featured_image.alt | escape | default: product.title }}"
-            class="product-gallery__img"
-            style="position:relative; z-index:10;"
-            loading="eager"
-          >
-        {%- else -%}
-          <p class="product-gallery__placeholder" style="position:relative; z-index:10;">{{ 'product.image_coming' | t }}</p>
-        {%- endif -%}
-
-        <p id="gallery-placeholder" class="product-gallery__placeholder" style="display:none; position:relative; z-index:10;"></p>
-
-        <button type="button" class="product-gallery__nav product-gallery__nav--prev" id="gallery-prev" aria-label="{{ 'product.gallery_prev' | t }}">
-          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">{% render 'icon', name: 'chevron_left' %}</span>
-        </button>
-        <button type="button" class="product-gallery__nav product-gallery__nav--next" id="gallery-next" aria-label="{{ 'product.gallery_next' | t }}">
-          <span class="material-symbols-outlined" style="font-size:21px;" aria-hidden="true">{% render 'icon', name: 'chevron_right' %}</span>
-        </button>
-      </div>
-
-      <div class="product-gallery__thumbs" id="gallery-thumbs" role="list">
-        {%- assign gallery_images = product.images -%}
-        {%- for image in gallery_images limit: 8 -%}
-          <button
-            type="button"
-            class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
-            data-index="{{ forloop.index0 }}"
-            data-src="{{ image | img_url: '800x' }}"
-            aria-label="{{ 'product.gallery_thumb_aria' | t: index: forloop.index }}"
-            {% if forloop.first %}aria-current="true"{% endif %}
-            role="listitem"
-          >
-            <img src="{{ image | img_url: '150x150' }}" alt="{{ image.alt | escape | default: product.title }}" loading="lazy">
-          </button>
-        {%- endfor -%}
-        {%- comment -%}{%- for i in (gallery_images.size..7) -%}
-          <button type="button" class="product-gallery__thumb" data-index="{{ i }}" data-src="" aria-label="{{ 'product.gallery_thumb_placeholder' | t: index: i | plus: 1 }}" role="listitem">
-            {{ 'product.gallery_image_label' | t }} {{ i | plus: 1 }}
-          </button>
-        {%- endfor -%}{%- endcomment -%}
-      </div>
-    </div>
-
-    {%- comment -%} RIGHT: Product info {%- endcomment -%}
-    <div class="product-info">
-      <nav class="product-breadcrumb" aria-label="{{ 'product.breadcrumb_aria' | t }}">
-        <a href="{{ locale_prefix }}/collections/all" style="color:inherit;">{{ 'product.breadcrumb_products' | t }}</a>
-        &rarr;
-        <a href="{{ locale_prefix }}/collections/{{ product.type | handleize }}" style="color:inherit;">{{ product.type }}</a>
-        &rarr; {{ product.metafields.custom.sku | default: product.variants.first.sku }}
-      </nav>
-
-      {%- if tier != blank -%}
-        <span class="tier-pill">{{ tier }}</span>
-      {%- endif -%}
-
-      <h1 class="product-info__name">{{ product.title }}</h1>
-      <p class="product-info__sku">{{ product.metafields.custom.sku | default: product.variants.first.sku }}</p>
-
-      {% render 'energy-label', product: product %}
-
-      <p class="product-info__short-desc">{{ short_desc }}</p>
-
-      {%- if usps -%}
-        <ul class="product-info__usps" role="list">
-          {%- for usp in usps -%}
-            <li class="product-info__usp" role="listitem">{{ usp }}</li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-
-      <p class="product-info__price{% if price_is_request %} product-info__price--request{% endif %}">
-        {%- if price_is_request -%}
-          {{ 'product.price_on_request' | t }}
-        {%- else -%}
-          {{ product.price | money }}
-        {%- endif -%}
-      </p>
-
-      {%- unless price_is_request -%}
-        {%- assign delivery_time = product.metafields.custom.delivery_time -%}
-        {%- unless delivery_time -%}
-          {%- if localization.market.handle == 'eu' -%}
-            {%- assign delivery_time = 'product.delivery_default_eu' | t -%}
-          {%- else -%}
-            {%- assign delivery_time = 'product.delivery_default_de' | t -%}
-          {%- endif -%}
-        {%- endunless -%}
-        {%- unless product.available -%}
-          {%- assign delivery_time = 'product.unavailable' | t -%}
-        {%- endunless -%}
-        <div class="product-info__legal">
-          <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'info' %}</span>
-            {{ 'product.incl_vat' | t }}
-          </span>
-          <span class="product-info__legal-sep" aria-hidden="true">·</span>
-          <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'local_shipping' %}</span>
-            <a href="{{ locale_prefix }}/policies/shipping-policy" class="product-info__legal-link">{{ 'product.shipping_costs' | t }}</a> {{ 'product.shipping_calculated' | t }}
-          </span>
-          <span class="product-info__legal-sep" aria-hidden="true">·</span>
-          <span class="product-info__legal-item">
-            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:13px; vertical-align:-2px;">{% render 'icon', name: 'schedule' %}</span>
-            {{ 'product.delivery_time' | t }}: {{ delivery_time }}
-          </span>
-        </div>
-      {%- endunless -%}
-
-      <div class="product-info__ctas">
-        {%- assign cta_buy_default = 'product.cta_buy_default' | t -%}
-        {%- assign cta_amazon_default = 'product.cta_amazon_default' | t -%}
-        {%- if cta_external_url != blank -%}
-          <a href="{{ cta_external_url }}" target="_blank" rel="noopener noreferrer" class="btn-amber"
-             aria-label="{{ product.title }} – {{ cta_external_label | default: cta_buy_default }}">
-            {{ cta_external_label | default: cta_amazon_default }}
-          </a>
-        {%- elsif price_is_request -%}
-          <a href="mailto:support@lumo-nova.de?subject=Anfrage%20{{ product.title | url_encode }}" class="btn-amber">
-            {{ 'product.cta_inquiry' | t }}
-          </a>
-        {%- elsif product.available -%}
-          <button
-            type="button"
-            class="btn-amber"
-            onclick="addToCartAndOpen({{ product.selected_or_first_available_variant.id }}, 1)"
-          >
-            {{ 'products.product.add_to_cart' | t }}
-          </button>
-        {%- else -%}
-          {%- comment -%} Nicht kaufbar (Bestand 0 ohne Weiterverkauf, z. B. Shop aus): Button aus, gleicher Text wie die Lieferzeit-Zeile. {%- endcomment -%}
-          <button type="button" class="btn-amber" disabled>{{ 'product.unavailable' | t }}</button>
-        {%- endif -%}
-        <button type="button" class="btn-ghost" onclick="scrollToSpecs()">{{ 'product.cta_specs' | t }}</button>
-      </div>
-
-      {%- comment -%}
-        EU-Gewährleistungshinweis (GARAN), Pflicht ab 27.09.2026.
-        Label + Ziel-URL kommen aus den Locale-Dateien → DE/EN wechselt automatisch mit der Storefront-Sprache.
-      {%- endcomment -%}
-      <div class="legal-guarantee">
-        <a
-          href="{{ 'product.legal_guarantee_url' | t }}"
-          class="legal-guarantee__link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'contract' %}</span>
-          <span class="legal-guarantee__text">{{ 'product.legal_guarantee_label' | t }}</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+{%- comment -%} SECTION 1 — Kaufbereich (Facelift C): Galerie + Kaufbox für alle Produkte, siehe snippets/product-buy-c.liquid {%- endcomment -%}
+{% render 'product-buy-c', product: product, section: section, locale_prefix: locale_prefix %}
 
 {%- comment -%}
   ════════════════════════════════════════════════
   SECTION 2 — INTRO HERO BANNER (optional)
   ════════════════════════════════════════════════
 {%- endcomment -%}
-{%- if intro_hero_image != blank -%}
+{%- if intro_hero_image != blank and use_blocks == false -%}
   <section class="intro-hero" aria-hidden="true">
     <img src="{{ intro_hero_image | img_url: '2000x' }}" alt="" class="intro-hero__img" loading="lazy">
     <div class="intro-hero__gradient-top"></div>
@@ -240,13 +57,35 @@
   SECTION 3 — STICKY SUB NAV
   ════════════════════════════════════════════════
 {%- endcomment -%}
-<nav class="product-subnav" aria-label="{{ 'product.subnav_aria' | t }}">
-  <div class="container product-subnav__inner">
-    {%- if show_features_tab -%}
-      <a href="#features" class="product-subnav__tab is-active" data-tab="features">{{ 'product.tab_description' | t }}</a>
-    {%- endif -%}
-    <a href="#specs" class="product-subnav__tab{% unless show_features_tab %} is-active{% endunless %}" data-tab="specs">{{ 'product.tab_specs' | t }}</a>
-  </div>
+{%- comment -%}
+  Sprungleiste (Facelift C): Überblick, Technische Daten, Passt dazu. Aktiver Eintrag mit
+  Amber-Linie, folgt beim Scrollen der sichtbaren Sektion.
+  "Passt dazu": Metafeld custom.related_products (Produktliste), sonst weitere Produkte
+  der ersten Kategorie-Kollektion (ohne Stufen-Kollektionen).
+{%- endcomment -%}
+{%- liquid
+  assign related = product.metafields.custom.related_products.value
+  assign rel_col = blank
+  for c in product.collections
+    unless c.handle contains 'tier-' or c.handle == 'all' or c.handle == 'frontpage' or rel_col != blank
+      assign rel_col = c
+    endunless
+  endfor
+  assign has_related = false
+  if related != blank and related.size > 0
+    assign has_related = true
+  elsif rel_col != blank and rel_col.products_count > 1
+    assign has_related = true
+  endif
+-%}
+<nav class="pdp-jump c-scope" aria-label="{{ 'product.subnav_aria' | t }}" data-jump>
+  {%- if show_features_tab -%}
+    <a href="#features" class="pdp-jump__link is-active" data-tab="features">{{ 'pdp_c.nav_overview' | t }}</a>
+  {%- endif -%}
+  <a href="#specs" class="pdp-jump__link{% unless show_features_tab %} is-active{% endunless %}" data-tab="specs">{{ 'pdp_c.nav_specs' | t }}</a>
+  {%- if has_related -%}
+    <a href="#dazu" class="pdp-jump__link" data-tab="dazu">{{ 'pdp_c.nav_related' | t }}</a>
+  {%- endif -%}
 </nav>
 
 {%- comment -%}
@@ -256,7 +95,7 @@
 {%- endcomment -%}
 {%- if use_blocks -%}
   {%- comment -%} NEU: schema-getriebene Feature-Blöcke (6 Typen) an der Features-Position {%- endcomment -%}
-  <section id="features" class="feature-blocks" style="scroll-margin-top:120px;" aria-label="{{ 'feature_blocks.section_aria' | t }}">
+  <section id="features" class="feature-blocks pdp-blocks c-scope" style="scroll-margin-top:120px;" aria-label="{{ 'feature_blocks.section_aria' | t }}">
     {%- for block in section.blocks -%}
       {%- assign seamless = block.settings.seamless -%}
       {%- comment -%}
@@ -274,39 +113,50 @@
         {%- case block.type -%}
 
         {%- when 'banner' -%}
-          <div class="fb-banner fb-banner--{{ block.settings.text_position }}">
+          {%- comment -%} Seitenbreites Banner (Facelift C): Bild, Verlauf von unten, Zeile + H2 unten links {%- endcomment -%}
+          <div class="pdp-band">
             {%- if block.settings.image != blank -%}
-              <img class="fb-banner__img" src="{{ block.settings.image | image_url: width: 2400 }}"
-                   srcset="{{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1400 }} 1400w, {{ block.settings.image | image_url: width: 2400 }} 2400w"
-                   sizes="100vw" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
-            {%- else -%}
-              <div class="fb-banner__img fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
+              {{ block.settings.image | image_url: width: 2400 | image_tag: alt: block.settings.image_alt, widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'lazy', class: 'c-cover', style: '--pos: 50% 40%' }}
             {%- endif -%}
-            <div class="fb-banner__scrim" aria-hidden="true"></div>
-            <div class="fb-banner__content">
-              <div class="fb-block__inner container">
-                {%- if block.settings.eyebrow != blank -%}<p class="fb-eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
-                {%- if block.settings.headline != blank -%}<h2 class="fb-headline">{{ block.settings.headline }}</h2>{%- endif -%}
-                {%- if block.settings.subtext != blank -%}<p class="fb-subtext">{{ block.settings.subtext }}</p>{%- endif -%}
-              </div>
+            <div class="pdp-band__shade" aria-hidden="true"></div>
+            <div class="pdp-band__text">
+              {%- if block.settings.eyebrow != blank -%}<span class="pdp-band__eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
+              {%- if block.settings.headline != blank -%}<h2 class="c-h2--banner">{{ block.settings.headline }}</h2>{%- endif -%}
+              {%- if block.settings.subtext != blank -%}<p class="pdp-band__sub">{{ block.settings.subtext }}</p>{%- endif -%}
             </div>
           </div>
 
         {%- when 'image_text' -%}
-          <div class="container">
-            <div class="fb-imgtext fb-imgtext--img-{{ block.settings.image_side }}">
-              <div class="fb-imgtext__media">
-                {%- if block.settings.image != blank -%}
-                  <img src="{{ block.settings.image | image_url: width: 1600 }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
-                {%- else -%}
-                  <div class="fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
-                {%- endif -%}
-              </div>
-              <div class="fb-imgtext__text">
-                {%- if block.settings.eyebrow != blank -%}<p class="fb-eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
-                {%- if block.settings.headline != blank -%}<h3 class="fb-headline fb-headline--sm">{{ block.settings.headline }}</h3>{%- endif -%}
-                {%- if block.settings.text != blank -%}<div class="fb-richtext">{{ block.settings.text }}</div>{%- endif -%}
-              </div>
+          {%- comment -%}
+            Bild + Text (Facelift C): Bildkachel und Textspalte nebeneinander, optional Zeilen
+            "Name | Beschreibung" (z. B. Tuya App | Einrichten, Szenen, Zeitpläne) und Hinweis darunter.
+          {%- endcomment -%}
+          <div class="pdp-split pdp-split--img-{{ block.settings.image_side }}">
+            <div class="pdp-split__media">
+              {%- if block.settings.image != blank -%}
+                {%- assign split_pos = '--pos: ' | append: block.settings.position -%}
+                {{ block.settings.image | image_url: width: 1600 | image_tag: alt: block.settings.image_alt, widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy', class: 'c-cover', style: split_pos }}
+              {%- endif -%}
+            </div>
+            <div class="pdp-split__text">
+              {%- if block.settings.eyebrow != blank -%}<span class="c-small c-text-2">{{ block.settings.eyebrow }}</span>{%- endif -%}
+              {%- if block.settings.headline != blank -%}<h2 class="c-h2">{{ block.settings.headline }}</h2>{%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="pdp-split__rte">{{ block.settings.text }}</div>{%- endif -%}
+              {%- if block.settings.rows != blank -%}
+                {%- assign split_rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+                <div class="pdp-split__rows">
+                  {%- for row in split_rows -%}
+                    {%- assign row_t = row | strip -%}
+                    {%- if row_t != blank -%}
+                      <div class="pdp-split__row">
+                        <span class="pdp-split__row-name">{{ row_t | split: '|' | first | strip }}</span>
+                        {%- if row_t contains '|' -%}<span class="c-text-2">{{ row_t | split: '|' | last | strip }}</span>{%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.note != blank -%}<p class="c-small c-text-2 pdp-split__note">{{ block.settings.note }}</p>{%- endif -%}
             </div>
           </div>
 
@@ -343,6 +193,55 @@
           </div>
 
         {%- when 'scene_switcher' -%}
+          {%- if block.settings.layout == 'full' -%}
+            {%- comment -%}
+              Seitenbreite Variante (Facelift C): Szenen überblenden in 500 ms, Wahl über Chips unten rechts,
+              Bildunterschrift unten links wechselt mit (aria-live). Logik: initScene (unverändert).
+            {%- endcomment -%}
+            {%- comment -%} TODO Asset: In der A60-Vorlage steht hier Familienmoment, das Bild nutzt auch die Startseite (Hero, Raumkachel Wohnzimmer). Bei Gelegenheit ein eigenes Bild wählen. {%- endcomment -%}
+            {%- assign first_cap = '' -%}
+            <div class="fb-scene fb-scene--full" data-scene-full>
+              <div class="fb-scene__stage">
+                {%- assign shown = 0 -%}
+                {%- for i in (1..4) -%}
+                  {%- assign img_k = 'scene_' | append: i | append: '_image' -%}
+                  {%- assign lbl_k = 'scene_' | append: i | append: '_label' -%}
+                  {%- assign alt_k = 'scene_' | append: i | append: '_alt' -%}
+                  {%- assign pos_k = 'scene_' | append: i | append: '_position' -%}
+                  {%- assign cap_k = 'scene_' | append: i | append: '_caption' -%}
+                  {%- if block.settings[img_k] != blank -%}
+                    {%- if shown == 0 -%}{%- assign first_cap = block.settings[cap_k] -%}{%- endif -%}
+                    {%- assign sc_alt = block.settings[alt_k] | default: block.settings[lbl_k] -%}
+                    {%- assign sc_pos = '--pos: ' | append: block.settings[pos_k] -%}
+                    <div class="fb-scene__layer{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}" role="tabpanel">
+                      {{ block.settings[img_k] | image_url: width: 2400 | image_tag: alt: sc_alt, widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'lazy', class: 'c-cover', style: sc_pos }}
+                    </div>
+                    {%- assign shown = shown | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="pdp-band__shade pdp-band__shade--strong" aria-hidden="true"></div>
+              <div class="fb-scene__bar">
+                <div class="fb-scene__copy">
+                  {%- if block.settings.headline != blank -%}<h2 class="c-h2--image">{{ block.settings.headline }}</h2>{%- endif -%}
+                  <p class="fb-scene__live" aria-live="polite">{{ first_cap }}</p>
+                </div>
+                <div class="fb-scene__tabs" role="tablist" aria-label="{{ 'feature_blocks.scene.tablist_aria' | t }}">
+                  {%- assign shown = 0 -%}
+                  {%- for i in (1..4) -%}
+                    {%- assign img_k = 'scene_' | append: i | append: '_image' -%}
+                    {%- assign lbl_k = 'scene_' | append: i | append: '_label' -%}
+                    {%- assign cap_k = 'scene_' | append: i | append: '_caption' -%}
+                    {%- if block.settings[img_k] != blank -%}
+                      <button type="button" class="fb-scene__tab c-chip{% if shown == 0 %} is-active{% endif %}" role="tab" data-idx="{{ i }}" data-caption="{{ block.settings[cap_k] | escape }}"
+                              aria-selected="{% if shown == 0 %}true{% else %}false{% endif %}">{{ block.settings[lbl_k] | default: 'Szene' }}</button>
+                      {%- assign shown = shown | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          {%- else -%}
           <div class="container">
             <div class="fb-scene">
               {%- if block.settings.eyebrow != blank or block.settings.headline != blank -%}
@@ -385,6 +284,8 @@
             </div>
           </div>
 
+          {%- endif -%}
+
         {%- when 'video_loop' -%}
           {%- assign vid_wrap = 'fb-video--full' -%}
           {%- if block.settings.width == 'container' -%}{%- assign vid_wrap = 'fb-video--container' -%}{%- endif -%}
@@ -411,7 +312,64 @@
           </div>
 
         {%- when 'rgb_slider' -%}
-          {%- if rgb_ok -%}
+          {%- if rgb_ok and block.settings.layout == 'full' -%}
+            {%- comment -%}
+              Seitenbreite Variante (Facelift C): Text unten links, rechts Presets als Chips und Regler
+              mit Regenbogen-Spur, daneben der Farbname. Logik: initRGB (unverändert, gleiche Hooks).
+              Der sichtbare Farbname wird von einem eigenen kleinen Lese-Skript gesetzt (unten).
+            {%- endcomment -%}
+            {%- assign rgb_base = block.settings.base_hue | default: 280 -%}
+            {%- assign rgb_alt = block.settings.image_alt | default: block.settings.headline -%}
+            <div class="fb-rgb fb-rgb--full"
+                 data-base-hue="{{ rgb_base }}"
+                 data-saturation="{{ block.settings.color_saturation | default: 130 }}"
+                 data-live="{{ 'feature_blocks.rgb.live' | t: color: '%s' | escape }}"
+                 data-c-red="{{ 'feature_blocks.rgb.color_red' | t | escape }}"
+                 data-c-orange="{{ 'feature_blocks.rgb.color_orange' | t | escape }}"
+                 data-c-yellow="{{ 'feature_blocks.rgb.color_yellow' | t | escape }}"
+                 data-c-green="{{ 'feature_blocks.rgb.color_green' | t | escape }}"
+                 data-c-turquoise="{{ 'feature_blocks.rgb.color_turquoise' | t | escape }}"
+                 data-c-blue="{{ 'feature_blocks.rgb.color_blue' | t | escape }}"
+                 data-c-violet="{{ 'feature_blocks.rgb.color_violet' | t | escape }}"
+                 data-c-magenta="{{ 'feature_blocks.rgb.color_magenta' | t | escape }}"
+                 data-c-warm="{{ 'feature_blocks.rgb.preset_warm' | t | escape }}">
+              <div class="fb-rgb__stage">
+                <div class="fb-rgb__images">
+                  {{ block.settings.image_mono | image_url: width: 2400 | image_tag: alt: rgb_alt, widths: '800, 1200, 1600, 2400', sizes: '100vw', loading: 'lazy', class: 'fb-rgb__img fb-rgb__img--mono' }}
+                  <img class="fb-rgb__img fb-rgb__img--warm" src="{{ block.settings.image_warm | image_url: width: 1600 }}" srcset="{{ block.settings.image_warm | image_url: width: 800 }} 800w, {{ block.settings.image_warm | image_url: width: 1200 }} 1200w, {{ block.settings.image_warm | image_url: width: 1600 }} 1600w, {{ block.settings.image_warm | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ block.settings.image_warm.width }}" height="{{ block.settings.image_warm.height }}" alt="" aria-hidden="true" loading="lazy">
+                </div>
+              </div>
+              <div class="pdp-band__shade pdp-band__shade--strong" aria-hidden="true"></div>
+              <div class="fb-rgb__bar">
+                <div class="fb-rgb__copy">
+                  {%- if block.settings.headline != blank -%}<h2 class="c-h2--image">{{ block.settings.headline }}</h2>{%- endif -%}
+                  {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                </div>
+                <div class="fb-rgb__controls">
+                  <div class="fb-rgb__chips" role="group" aria-label="{{ 'feature_blocks.rgb.presets_aria' | t | escape }}">
+                    <button type="button" class="fb-rgb__chip c-chip" data-preset="warm" aria-pressed="false">{{ 'feature_blocks.rgb.preset_warm' | t }}</button>
+                    <button type="button" class="fb-rgb__chip c-chip" data-preset="hue" data-hue="30" aria-pressed="false">{{ 'feature_blocks.rgb.preset_relax' | t }}</button>
+                    <button type="button" class="fb-rgb__chip c-chip" data-preset="hue" data-hue="220" data-sat="0.6" aria-pressed="false">{{ 'feature_blocks.rgb.preset_focus' | t }}</button>
+                    <button type="button" class="fb-rgb__chip c-chip" data-preset="hue" data-hue="320" aria-pressed="false">{{ 'feature_blocks.rgb.preset_party' | t }}</button>
+                  </div>
+                  <div class="fb-rgb__row">
+                    <label class="fb-rgb__label" for="fb-rgb-hue-{{ block.id }}">{{ 'feature_blocks.rgb.color_label' | t }}</label>
+                    <input id="fb-rgb-hue-{{ block.id }}" class="fb-rgb__hue" type="range" min="0" max="360" step="1" value="{{ rgb_base }}"
+                           aria-label="{{ 'feature_blocks.rgb.slider_aria' | t | escape }}">
+                    <span class="fb-rgb__name" aria-hidden="true" data-rgb-name></span>
+                  </div>
+                  {%- if block.settings.show_brightness -%}
+                    <div class="fb-rgb__row">
+                      <label class="fb-rgb__label" for="fb-rgb-bright-{{ block.id }}">{{ 'feature_blocks.rgb.brightness_label' | t }}</label>
+                      <input id="fb-rgb-bright-{{ block.id }}" class="fb-rgb__bright" type="range" min="0.55" max="1" step="0.01" value="1"
+                             aria-label="{{ 'feature_blocks.rgb.brightness_label' | t | escape }}">
+                    </div>
+                  {%- endif -%}
+                  <span class="fb-rgb__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
+                </div>
+              </div>
+            </div>
+          {%- elsif rgb_ok -%}
             {%- assign rgb_base = block.settings.base_hue | default: 280 -%}
             {%- assign rgb_alt = block.settings.image_alt | default: block.settings.headline -%}
             {%- assign rgb_sizes = '(min-width: 768px) 50vw, 100vw' -%}
@@ -477,6 +435,9 @@
             {%- comment -%} Nur im Theme-Editor erreichbar (request.design_mode): Hinweis-Karte, damit der Block auswaehlbar bleibt. Im Storefront wird der ganze Block uebersprungen. {%- endcomment -%}
             <div class="container"><div class="fb-rgb__hint">{{ 'feature_blocks.rgb.editor_hint' | t }}</div></div>
           {%- endif -%}
+
+        {%- when 'tile_grid' -%}
+          {% render 'pdp-tile-grid', block: block, product: product %}
 
         {%- when 'stats' -%}
           <div class="fb-stats">
@@ -580,45 +541,59 @@
   SECTION 5 — SPECS TABLE
   ════════════════════════════════════════════════
 {%- endcomment -%}
-<section
-  id="specs"
-  class="section bg-mid"
-  style="scroll-margin-top: 120px;"
-  aria-labelledby="specs-heading"
->
-  <div class="container">
-    <div style="display:grid; grid-template-columns:1fr; gap:3rem; align-items:start;">
-      <div style="position:sticky; top:168px; grid-column:1;">
-        <p class="section-eyebrow">{{ 'product.specs_eyebrow' | t }}</p>
-        <h2 class="section-title" id="specs-heading">{{ 'product.specs_title' | t }}</h2>
-        <div style="width:2rem; height:2px; background:var(--color-amber); margin-top:1rem;"></div>
-      </div>
+{%- comment -%}
+  Technische Daten (Facelift C, alle Produkte): zwei Spalten, die Datenzeilen werden
+  hälftig verteilt; mobil eine Spalte. Werte aus dem Metafeld custom.spec_rows.
+{%- endcomment -%}
+<section id="specs" class="c-section pdp-specs c-scope" aria-labelledby="specs-heading">
+  <h2 class="c-h2" id="specs-heading">{{ 'pdp_c.specs_heading' | t }}</h2>
+  {%- assign specs = product.metafields.custom.spec_rows.value -%}
+  {%- if specs and specs.size > 0 -%}
+    {%- assign spec_half = specs.size | plus: 1 | divided_by: 2 -%}
+    <div class="pdp-specs__grid">
+      <dl class="pdp-specs__col">
+        {%- for spec in specs limit: spec_half -%}
+          <div class="pdp-specs__row"><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>
+        {%- endfor -%}
+      </dl>
+      <dl class="pdp-specs__col">
+        {%- for spec in specs offset: spec_half -%}
+          <div class="pdp-specs__row"><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>
+        {%- endfor -%}
+      </dl>
     </div>
+  {%- else -%}
+    <p class="c-text-2">{{ 'product.specs_coming' | t }}</p>
+  {%- endif -%}
+</section>
 
-    {%- assign specs = product.metafields.custom.spec_rows.value -%}
-    <div role="table" aria-label="{{ 'product.specs_eyebrow' | t }}" style="margin-top:2rem;">
-      {%- if specs and specs.size > 0 -%}
-        {%- for spec in specs -%}
-          {%- assign is_accent = false -%}
-          {%- if spec.accent == true or spec.accent == 'true' -%}{%- assign is_accent = true -%}{%- endif -%}
-          <div class="spec-row" role="row">
-            <div class="spec-row__label" role="rowheader">{{ spec.label }}</div>
-            <div class="spec-row__value{% if is_accent %} spec-row__value--accent{% endif %}" role="cell">{{ spec.value }}</div>
-          </div>
+{%- if has_related -%}
+  <section id="dazu" class="c-section pdp-related c-scope" aria-labelledby="related-heading">
+    <h2 class="c-h2" id="related-heading">{{ 'pdp_c.related_heading' | t }}</h2>
+    <div class="c-scroll-row pdp-related__row">
+      {%- if related != blank and related.size > 0 -%}
+        {%- for p in related limit: 4 -%}
+          {% render 'product-card-c', product: p %}
         {%- endfor -%}
       {%- else -%}
-        <p style="color:var(--fg-mid); font-size:14px;">{{ 'product.specs_coming' | t }}</p>
+        {%- assign rel_n = 0 -%}
+        {%- for p in rel_col.products -%}
+          {%- if p.id != product.id and rel_n < 4 -%}
+            {%- assign rel_n = rel_n | plus: 1 -%}
+            {% render 'product-card-c', product: p %}
+          {%- endif -%}
+        {%- endfor -%}
       {%- endif -%}
     </div>
-  </div>
-</section>
+  </section>
+{%- endif -%}
 
 {%- comment -%}
   ════════════════════════════════════════════════
   SECTION 6 — COMPATIBILITY (Smart products only)
   ════════════════════════════════════════════════
 {%- endcomment -%}
-{%- if has_compatibility -%}
+{%- if has_compatibility and use_blocks == false -%}
   <section class="section bg-base" aria-labelledby="compat-heading">
     <div class="container">
       <div class="section-heading">
@@ -635,88 +610,35 @@
   SECTION 7 — TRUST ROW
   ════════════════════════════════════════════════
 {%- endcomment -%}
-{% render 'trust-row' %}
+{%- unless use_blocks -%}{% render 'trust-row' %}{%- endunless -%}
 
-{%- comment -%} Gallery JS {%- endcomment -%}
+{%- comment -%} Sprungleiste: weiches Scrollen, aktiver Eintrag folgt der sichtbaren Sektion {%- endcomment -%}
 <script>
-(function() {
-  var thumbs = document.querySelectorAll('.product-gallery__thumb');
-  var mainImg = document.getElementById('gallery-active-img');
-  var placeholder = document.getElementById('gallery-placeholder');
-  var activeIndex = 0;
-  var total = thumbs.length;
-
-  function setActive(index) {
-    activeIndex = index;
-    thumbs.forEach(function(t, i) {
-      t.classList.toggle('is-active', i === index);
-      t.setAttribute('aria-current', i === index ? 'true' : 'false');
-    });
-    var src = thumbs[index] ? thumbs[index].dataset.src : '';
-    if (src && mainImg) {
-      mainImg.src = src;
-      mainImg.style.display = 'block';
-      if (placeholder) placeholder.style.display = 'none';
-    } else if (mainImg) {
-      mainImg.style.display = 'none';
-      if (placeholder) {
-        placeholder.style.display = 'block';
-        placeholder.textContent = 'BILD ' + (index + 1);
-      }
-    }
-  }
-
-  thumbs.forEach(function(thumb, i) {
-    thumb.addEventListener('click', function() { setActive(i); });
-  });
-
-  var prev = document.getElementById('gallery-prev');
-  var next = document.getElementById('gallery-next');
-  if (prev) prev.addEventListener('click', function() { setActive((activeIndex - 1 + total) % total); });
-  if (next) next.addEventListener('click', function() { setActive((activeIndex + 1) % total); });
-})();
-
-function scrollToSpecs() {
-  var el = document.getElementById('specs');
-  if (!el) return;
-  var top = el.getBoundingClientRect().top + window.scrollY - 120;
-  window.scrollTo({ top: top, behavior: 'smooth' });
-}
-
-(function() {
-  var tabs = document.querySelectorAll('.product-subnav__tab');
-  var sections = [];
-  tabs.forEach(function(tab) {
-    var id = tab.dataset.tab;
-    if (id) {
-      var el = document.getElementById(id);
-      if (el) sections.push({ id: id, el: el });
-    }
-    tab.addEventListener('click', function(e) {
+(function () {
+  var nav = document.querySelector('[data-jump]');
+  if (!nav) return;
+  var links = nav.querySelectorAll('[data-tab]');
+  var targets = [];
+  function offset() { var h = document.querySelector('[data-header]'); return (h ? h.getBoundingClientRect().height : 80) + 16; }
+  links.forEach(function (a) {
+    var el = document.getElementById(a.dataset.tab);
+    if (el) targets.push(el);
+    a.addEventListener('click', function (e) {
+      if (!el) return;
       e.preventDefault();
-      var id = tab.dataset.tab;
-      var target = document.getElementById(id);
-      if (target) {
-        var top = target.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top: top, behavior: 'smooth' });
-      }
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset(), behavior: reduce ? 'auto' : 'smooth' });
     });
   });
-
-  if (sections.length) {
-    var obs = new IntersectionObserver(function(entries) {
-      var visible = entries.filter(function(e) { return e.isIntersecting; });
-      if (!visible.length) return;
-      visible.sort(function(a, b) {
-        return Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top);
-      });
-      var activeId = visible[0].target.id;
-      tabs.forEach(function(tab) {
-        tab.classList.toggle('is-active', tab.dataset.tab === activeId);
-      });
-    }, { rootMargin: '-130px 0px -50% 0px', threshold: 0 });
-    sections.forEach(function(s) { obs.observe(s.el); });
-  }
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    var vis = entries.filter(function (e) { return e.isIntersecting; });
+    if (!vis.length) return;
+    vis.sort(function (x, y) { return Math.abs(x.boundingClientRect.top) - Math.abs(y.boundingClientRect.top); });
+    var id = vis[0].target.id;
+    links.forEach(function (a) { a.classList.toggle('is-active', a.dataset.tab === id); });
+  }, { rootMargin: '-130px 0px -50% 0px', threshold: 0 });
+  targets.forEach(function (t) { obs.observe(t); });
 })();
 </script>
 
@@ -831,6 +753,106 @@ function scrollToSpecs() {
 .fb-rgb__hint { padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--color-raised); border: 1px dashed rgba(232,160,96,0.4); color: rgba(242,242,242,0.7); font-size: 13px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .fb-rgb__img--warm { transition: none; } }
 @media (min-width: 768px) { .fb-rgb { grid-template-columns: 1fr 1fr; min-height: 520px; } .fb-rgb__stage { aspect-ratio: auto; min-height: 0; } .fb-rgb__panel { padding: 3.5rem; } .fb-rgb--img-right .fb-rgb__stage { order: 2; } }
+
+/* ── Facelift C: Block-Strecke der Produktseite ─────────────── */
+.feature-blocks.pdp-blocks { padding: 0; background: transparent; }
+.pdp-blocks .fb-block { margin-top: 4px; }
+.pdp-blocks .fb-block:first-child, .pdp-blocks .fb-block--seamless { margin-top: 0; }
+.pdp-blocks .fb-block--tile_grid { margin-top: 0; padding: var(--c-section) var(--c-gutter); }
+.pdp-blocks .fb-block--image_text { margin-top: 0; padding: var(--c-section) var(--c-gutter) 0; }
+
+/* Banner und gemeinsame Bildflaechen */
+.pdp-band {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: content-box;
+  min-height: clamp(340px, 38vw, 560px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter); overflow: hidden; background: var(--c-card);
+}
+.pdp-band__shade { position: absolute; inset: 40% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(8,6,5,0.86), rgba(8,6,5,0)); }
+.pdp-band__shade--strong { inset: 25% 0 0 0; background: linear-gradient(to top, rgba(8,6,5,0.9), rgba(8,6,5,0.55) 45%, rgba(8,6,5,0)); }
+.pdp-band__text { position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.pdp-band__eyebrow { font-size: 14px; color: var(--c-on-image); }
+.pdp-band__sub { margin: 0; max-width: 560px; color: var(--c-on-image); }
+
+/* RGB-Farbslider seitenbreit */
+.fb-rgb.fb-rgb--full {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: content-box;
+  grid-template-columns: none; min-height: clamp(420px, 41.7vw, 600px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter);
+  border: 0; border-radius: 0; background: var(--c-card); overflow: hidden;
+}
+.fb-rgb--full .fb-rgb__stage { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; }
+.fb-rgb__bar, .fb-scene__bar { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.fb-rgb__copy, .fb-scene__copy { flex: 1 1 380px; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.fb-rgb__copy p, .fb-scene__live { margin: 0; color: var(--c-on-image); }
+.fb-rgb--full .fb-rgb__controls { flex: 1 1 380px; max-width: 520px; gap: 12px; }
+.fb-rgb--full .fb-rgb__chips, .fb-scene--full .fb-scene__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.fb-rgb--full .fb-rgb__chip, .fb-scene--full .fb-scene__tab {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(246,243,238,0.45);
+  background: rgba(8,6,5,0.5); color: var(--c-text); font-size: 16px; font-weight: 500; letter-spacing: 0;
+}
+.fb-rgb--full .fb-rgb__chip.is-active, .fb-scene--full .fb-scene__tab.is-active { background: var(--c-text); color: var(--c-on-accent); border-color: var(--c-text); }
+.fb-rgb--full .fb-rgb__chip:focus-visible, .fb-scene--full .fb-scene__tab:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.fb-rgb--full .fb-rgb__row { flex-direction: row; align-items: center; gap: 14px; }
+.fb-rgb--full .fb-rgb__label { min-width: 0; font-size: 14px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--c-on-image); }
+.fb-rgb--full .fb-rgb__hue, .fb-rgb--full .fb-rgb__bright, .pdp-cct .fb-cct__slider {
+  flex: 1 1 0; min-width: 0; height: 12px; margin: 8px 0; border-radius: 999px;
+}
+.pdp-cct .fb-cct__slider { -webkit-appearance: none; appearance: none; outline: none; background: linear-gradient(to right, #FFAE5E 0%, #FFD9B0 38%, #FFFFFF 68%, #D6E4FF 100%); }
+.fb-rgb--full .fb-rgb__hue::-webkit-slider-thumb, .fb-rgb--full .fb-rgb__bright::-webkit-slider-thumb, .pdp-cct .fb-cct__slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff;
+  border: 2px solid rgba(8,6,5,0.35); box-shadow: 0 1px 4px rgba(0,0,0,0.45); cursor: pointer;
+}
+.fb-rgb--full .fb-rgb__hue::-moz-range-thumb, .fb-rgb--full .fb-rgb__bright::-moz-range-thumb, .pdp-cct .fb-cct__slider::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid rgba(8,6,5,0.35); cursor: pointer;
+}
+.fb-rgb--full .fb-rgb__hue:focus-visible, .fb-rgb--full .fb-rgb__bright:focus-visible, .pdp-cct .fb-cct__slider:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+.fb-rgb__name { min-width: 76px; font-weight: 600; color: var(--c-text); }
+
+/* Szenen-Umschalter seitenbreit */
+.fb-scene.fb-scene--full {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: content-box;
+  min-height: clamp(420px, 41.7vw, 600px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter); overflow: hidden; background: var(--c-card);
+}
+.fb-scene--full .fb-scene__stage { position: absolute; inset: 0; border: 0; border-radius: 0; aspect-ratio: auto; min-height: 0; }
+.fb-scene--full .fb-scene__layer { transition: opacity 500ms ease; }
+@media (prefers-reduced-motion: reduce) { .fb-scene--full .fb-scene__layer { transition: none; } }
+
+/* Bild + Text */
+.pdp-split { display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px clamp(32px, 4.4vw, 64px); }
+.pdp-split__media { position: relative; flex: 6 1 420px; min-height: clamp(300px, 33vw, 480px); border-radius: var(--c-radius); overflow: hidden; background: var(--c-card); }
+.pdp-split--img-right .pdp-split__media { order: 2; }
+.pdp-split__text { flex: 5 1 380px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.pdp-split__rte p { margin: 0; color: var(--c-text-2); }
+.pdp-split__rows { display: flex; flex-direction: column; }
+.pdp-split__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--c-line); }
+.pdp-split__row-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.pdp-split__note { margin: 0; }
+
+/* Kachel-Raster */
+.pdp-tiles { display: flex; flex-direction: column; gap: clamp(24px, 2.5vw, 36px); }
+.pdp-tiles__top, .pdp-tiles__nums { display: flex; flex-wrap: wrap; gap: 20px; }
+.pdp-tile {
+  position: relative; min-height: clamp(320px, 30.5vw, 440px); display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: var(--c-radius); overflow: hidden; background: var(--c-card);
+}
+.pdp-tile--wide { flex: 7 1 480px; }
+.pdp-tile--narrow { flex: 5 1 340px; }
+.pdp-tile__shade { position: absolute; inset: 35% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(8,6,5,0.86), rgba(8,6,5,0)); }
+.pdp-tile__shade--strong { inset: 25% 0 0 0; background: linear-gradient(to top, rgba(8,6,5,0.9), rgba(8,6,5,0.55) 45%, rgba(8,6,5,0)); }
+.pdp-tile__body { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px 28px; }
+.pdp-tile__body--split { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.pdp-tile__copy { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; }
+.pdp-tile__h { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--c-text); }
+.pdp-tile p { margin: 0; max-width: 460px; color: var(--c-on-image); }
+.pdp-cct { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; }
+.pdp-cct__readout { font-family: var(--font-display); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c-text); }
+.pdp-cct__readout .fb-cct__kelvin, .pdp-cct__readout .fb-cct__label { font: inherit; color: inherit; letter-spacing: 0; text-transform: none; }
+.pdp-cct__row { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--c-on-image); }
+.pdp-num {
+  flex: 1 1 260px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: 28px; border-radius: var(--c-radius); background: var(--c-panel);
+}
+.pdp-num__top { display: flex; flex-direction: column; gap: 10px; }
+.pdp-num__value { font-family: var(--font-display); font-size: clamp(34px, 3.5vw, 50px); font-weight: 600; line-height: 1; letter-spacing: -0.01em; color: var(--c-text); }
+.pdp-num p { margin: 0; }
 {% endstylesheet %}
 
 {% javascript %}
@@ -986,127 +1008,788 @@ function scrollToSpecs() {
   else { document.addEventListener('DOMContentLoaded', function () { initAll(); }); }
   document.addEventListener('shopify:section:load', function (e) { initAll(e.target); });
 })();
+(function () {
+  /* Facelift C, nur lesend: sichtbarer Farbname neben dem Regler (seitenbreiter RGB-Slider)
+     und wechselnde Bildunterschrift im seitenbreiten Szenen-Umschalter. Logik von initRGB und
+     initScene bleibt unverändert; dieses Skript liest nur Reglerwert und Zustände. */
+  var HUES = [[15, 'Red'], [45, 'Orange'], [70, 'Yellow'], [160, 'Green'], [200, 'Turquoise'], [255, 'Blue'], [290, 'Violet'], [335, 'Magenta'], [361, 'Red']];
+  function hueName(root, h) {
+    for (var i = 0; i < HUES.length; i++) { if (h < HUES[i][0]) return root.dataset['c' + HUES[i][1]] || ''; }
+    return '';
+  }
+  function initName(root) {
+    if (root.dataset.nameInit) return; root.dataset.nameInit = '1';
+    var out = root.querySelector('[data-rgb-name]');
+    var slider = root.querySelector('.fb-rgb__hue');
+    var warm = root.querySelector('.fb-rgb__img--warm');
+    if (!out || !slider) return;
+    var last = null, timer = null;
+    function tick() {
+      var t = (warm && warm.classList.contains('is-warm')) ? (root.dataset.cWarm || '') : hueName(root, parseFloat(slider.value) || 0);
+      if (t !== last) { out.textContent = t; last = t; }
+    }
+    tick();
+    root.addEventListener('input', tick);
+    root.addEventListener('click', function () { setTimeout(tick, 0); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { if (!timer) timer = setInterval(tick, 150); }
+          else { clearInterval(timer); timer = null; }
+        });
+      }).observe(root);
+    }
+  }
+  function initSceneCaption(root) {
+    if (root.dataset.capInit) return; root.dataset.capInit = '1';
+    var live = root.querySelector('.fb-scene__live');
+    root.querySelectorAll('.fb-scene__tab').forEach(function (t) {
+      t.addEventListener('click', function () { if (live) live.textContent = t.dataset.caption || ''; });
+    });
+  }
+  function all(scope) {
+    (scope || document).querySelectorAll('.fb-rgb--full').forEach(initName);
+    (scope || document).querySelectorAll('[data-scene-full]').forEach(initSceneCaption);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { all(); }); } else { all(); }
+  document.addEventListener('shopify:section:load', function (e) { all(e.target); });
+})();
 {% endjavascript %}
 
 {% schema %}
 {
   "name": "Produkt",
-  "settings": [],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Galerie: zusätzliche Szenenbilder"
+    },
+    {
+      "type": "paragraph",
+      "content": "Erscheinen nach den Produktbildern in der Galerie (Facelift C). Für die A60 in der Vorlage blocks gesetzt."
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_1",
+      "label": "Szenenbild 1"
+    },
+    {
+      "type": "text",
+      "id": "gallery_alt_1",
+      "label": "Alt-Text 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_2",
+      "label": "Szenenbild 2"
+    },
+    {
+      "type": "text",
+      "id": "gallery_alt_2",
+      "label": "Alt-Text 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_3",
+      "label": "Szenenbild 3"
+    },
+    {
+      "type": "text",
+      "id": "gallery_alt_3",
+      "label": "Alt-Text 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_4",
+      "label": "Szenenbild 4"
+    },
+    {
+      "type": "text",
+      "id": "gallery_alt_4",
+      "label": "Alt-Text 4"
+    }
+  ],
   "max_blocks": 20,
   "blocks": [
     {
       "type": "banner",
       "name": "Full-Width-Banner",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Bild (randlos)" },
-        { "type": "text", "id": "image_alt", "label": "Alt-Text (Barrierefreiheit)" },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-        { "type": "text", "id": "headline", "label": "Headline" },
-        { "type": "textarea", "id": "subtext", "label": "Subtext (optional)" },
-        { "type": "select", "id": "text_position", "label": "Text-Position", "default": "bottom-left",
-          "options": [ { "value": "bottom-left", "label": "Unten links" }, { "value": "bottom-center", "label": "Unten mitte" }, { "value": "bottom-right", "label": "Unten rechts" } ] },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild (randlos)"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt-Text (Barrierefreiheit)"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "textarea",
+          "id": "subtext",
+          "label": "Subtext (optional)"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text-Position",
+          "default": "bottom-left",
+          "options": [
+            {
+              "value": "bottom-left",
+              "label": "Unten links"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Unten mitte"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Unten rechts"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "image_text",
       "name": "Bild + Text",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Bild" },
-        { "type": "text", "id": "image_alt", "label": "Alt-Text (Barrierefreiheit)" },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-        { "type": "text", "id": "headline", "label": "Headline" },
-        { "type": "richtext", "id": "text", "label": "Text" },
-        { "type": "select", "id": "image_side", "label": "Bild-Seite", "default": "left",
-          "options": [ { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" } ] },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt-Text (Barrierefreiheit)"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "image_side",
+          "label": "Bild-Seite",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Links"
+            },
+            {
+              "value": "right",
+              "label": "Rechts"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Bildausschnitt",
+          "default": "50% 50%"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Zeilen (optional)",
+          "info": "Je Zeile: Name | Beschreibung, z. B. Tuya App | Einrichten, Szenen, Zeitpläne"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Hinweis unter den Zeilen (optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "cct_slider",
       "name": "CCT-Slider",
       "settings": [
-        { "type": "image_picker", "id": "base_image", "label": "Basisbild" },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-        { "type": "text", "id": "headline", "label": "Headline" },
-        { "type": "paragraph", "content": "Warmer/kühler Schleier werden als CSS-Overlay über das Basisbild gemischt. Kein zweites Bild nötig. Bereich 2700K–6500K." },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "image_picker",
+          "id": "base_image",
+          "label": "Basisbild"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "paragraph",
+          "content": "Warmer/kühler Schleier werden als CSS-Overlay über das Basisbild gemischt. Kein zweites Bild nötig. Bereich 2700K–6500K."
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "scene_switcher",
       "name": "Szenen-Umschalter",
       "settings": [
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow (optional)" },
-        { "type": "text", "id": "headline", "label": "Headline (optional)" },
-        { "type": "header", "content": "Szene 1" },
-        { "type": "text", "id": "scene_1_label", "label": "Label" },
-        { "type": "image_picker", "id": "scene_1_image", "label": "Bild" },
-        { "type": "text", "id": "scene_1_caption", "label": "Caption" },
-        { "type": "header", "content": "Szene 2" },
-        { "type": "text", "id": "scene_2_label", "label": "Label" },
-        { "type": "image_picker", "id": "scene_2_image", "label": "Bild" },
-        { "type": "text", "id": "scene_2_caption", "label": "Caption" },
-        { "type": "header", "content": "Szene 3 (optional)" },
-        { "type": "text", "id": "scene_3_label", "label": "Label" },
-        { "type": "image_picker", "id": "scene_3_image", "label": "Bild" },
-        { "type": "text", "id": "scene_3_caption", "label": "Caption" },
-        { "type": "header", "content": "Szene 4 (optional)" },
-        { "type": "text", "id": "scene_4_label", "label": "Label" },
-        { "type": "image_picker", "id": "scene_4_image", "label": "Bild" },
-        { "type": "text", "id": "scene_4_caption", "label": "Caption" },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Darstellung",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Seitenbreit (Facelift C)"
+            },
+            {
+              "value": "contained",
+              "label": "Im Container (alt)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow (optional)"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Szene 1"
+        },
+        {
+          "type": "text",
+          "id": "scene_1_label",
+          "label": "Label"
+        },
+        {
+          "type": "image_picker",
+          "id": "scene_1_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "scene_1_caption",
+          "label": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "scene_1_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "scene_1_position",
+          "label": "Bildausschnitt",
+          "default": "50% 50%"
+        },
+        {
+          "type": "header",
+          "content": "Szene 2"
+        },
+        {
+          "type": "text",
+          "id": "scene_2_label",
+          "label": "Label"
+        },
+        {
+          "type": "image_picker",
+          "id": "scene_2_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "scene_2_caption",
+          "label": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "scene_2_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "scene_2_position",
+          "label": "Bildausschnitt",
+          "default": "50% 50%"
+        },
+        {
+          "type": "header",
+          "content": "Szene 3 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "scene_3_label",
+          "label": "Label"
+        },
+        {
+          "type": "image_picker",
+          "id": "scene_3_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "scene_3_caption",
+          "label": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "scene_3_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "scene_3_position",
+          "label": "Bildausschnitt",
+          "default": "50% 50%"
+        },
+        {
+          "type": "header",
+          "content": "Szene 4 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "scene_4_label",
+          "label": "Label"
+        },
+        {
+          "type": "image_picker",
+          "id": "scene_4_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "scene_4_caption",
+          "label": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "scene_4_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "scene_4_position",
+          "label": "Bildausschnitt",
+          "default": "50% 50%"
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "video_loop",
       "name": "Video-Loop",
       "settings": [
-        { "type": "video", "id": "video", "label": "Video (Shopify-gehostet)" },
-        { "type": "image_picker", "id": "poster", "label": "Poster / Fallback-Bild" },
-        { "type": "text", "id": "caption", "label": "Caption (optional)" },
-        { "type": "select", "id": "width", "label": "Breite", "default": "full",
-          "options": [ { "value": "full", "label": "Randlos" }, { "value": "container", "label": "Container" } ] },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (Shopify-gehostet)"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster / Fallback-Bild"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption (optional)"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Breite",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Randlos"
+            },
+            {
+              "value": "container",
+              "label": "Container"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "tile_grid",
+      "name": "Kachel-Raster",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Überschrift",
+          "info": "z. B. Was die A60 kann"
+        },
+        {
+          "type": "header",
+          "content": "Breite Kachel mit Kelvin-Regler"
+        },
+        {
+          "type": "image_picker",
+          "id": "cct_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "cct_image_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "cct_heading",
+          "label": "Überschrift"
+        },
+        {
+          "type": "textarea",
+          "id": "cct_text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "Bildkachel"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "img_image_alt",
+          "label": "Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "img_heading",
+          "label": "Überschrift"
+        },
+        {
+          "type": "textarea",
+          "id": "img_text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "Zahlen-Kachel 1"
+        },
+        {
+          "type": "text",
+          "id": "n1_label",
+          "label": "Bezeichnung"
+        },
+        {
+          "type": "text",
+          "id": "n1_spec",
+          "label": "Datenzeile",
+          "info": "Label der Datenzeile, aus der die Zahl kommt; mehrere durch Komma, z. B. Lichtstrom, Luminous flux"
+        },
+        {
+          "type": "text",
+          "id": "n1_value",
+          "label": "Zahl (überschreibt Datenzeile)"
+        },
+        {
+          "type": "textarea",
+          "id": "n1_text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "Zahlen-Kachel 2"
+        },
+        {
+          "type": "text",
+          "id": "n2_label",
+          "label": "Bezeichnung"
+        },
+        {
+          "type": "text",
+          "id": "n2_spec",
+          "label": "Datenzeile",
+          "info": "Label der Datenzeile, aus der die Zahl kommt; mehrere durch Komma, z. B. Lichtstrom, Luminous flux"
+        },
+        {
+          "type": "text",
+          "id": "n2_value",
+          "label": "Zahl (überschreibt Datenzeile)"
+        },
+        {
+          "type": "textarea",
+          "id": "n2_text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "Zahlen-Kachel 3"
+        },
+        {
+          "type": "text",
+          "id": "n3_label",
+          "label": "Bezeichnung"
+        },
+        {
+          "type": "text",
+          "id": "n3_spec",
+          "label": "Datenzeile",
+          "info": "Label der Datenzeile, aus der die Zahl kommt; mehrere durch Komma, z. B. Lichtstrom, Luminous flux"
+        },
+        {
+          "type": "text",
+          "id": "n3_value",
+          "label": "Zahl (überschreibt Datenzeile)"
+        },
+        {
+          "type": "textarea",
+          "id": "n3_text",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "stats",
       "name": "Stat-Zeile",
       "settings": [
-        { "type": "text", "id": "headline", "label": "Überschrift (optional)" },
-        { "type": "header", "content": "Stat 1" },
-        { "type": "text", "id": "stat_1_number", "label": "Zahl" },
-        { "type": "text", "id": "stat_1_label", "label": "Label" },
-        { "type": "header", "content": "Stat 2" },
-        { "type": "text", "id": "stat_2_number", "label": "Zahl" },
-        { "type": "text", "id": "stat_2_label", "label": "Label" },
-        { "type": "header", "content": "Stat 3" },
-        { "type": "text", "id": "stat_3_number", "label": "Zahl" },
-        { "type": "text", "id": "stat_3_label", "label": "Label" },
-        { "type": "header", "content": "Stat 4 (optional)" },
-        { "type": "text", "id": "stat_4_number", "label": "Zahl" },
-        { "type": "text", "id": "stat_4_label", "label": "Label" },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Überschrift (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Stat 1"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_number",
+          "label": "Zahl"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Label"
+        },
+        {
+          "type": "header",
+          "content": "Stat 2"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_number",
+          "label": "Zahl"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Label"
+        },
+        {
+          "type": "header",
+          "content": "Stat 3"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_number",
+          "label": "Zahl"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_label",
+          "label": "Label"
+        },
+        {
+          "type": "header",
+          "content": "Stat 4 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_number",
+          "label": "Zahl"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_label",
+          "label": "Label"
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     },
     {
       "type": "rgb_slider",
       "name": "RGB-Farbslider",
       "settings": [
-        { "type": "paragraph", "content": "Nur für Smart Bulbs. Ein monochrom-violettes Szenenbild wird per CSS hue-rotate live umgefärbt. Das Warmweiß-Bild muss pixelidentisch sein (gleiche Szene, gleicher Ausschnitt) und wird per Crossfade eingeblendet. Der Block bleibt unsichtbar, bis beide Bilder gesetzt sind." },
-        { "type": "image_picker", "id": "image_mono", "label": "Szenenbild mono-violett (Basis)" },
-        { "type": "image_picker", "id": "image_warm", "label": "Szenenbild Warmweiß (pixelidentisch)" },
-        { "type": "text", "id": "image_alt", "label": "Alt-Text (Barrierefreiheit)" },
-        { "type": "range", "id": "base_hue", "label": "Grundton des Mono-Bildes", "min": 0, "max": 360, "step": 5, "unit": "°", "default": 280, "info": "Farbton des violetten Basisbildes. Nur anpassen, wenn das Grading nicht exakt bei 280 Grad liegt." },
-        { "type": "range", "id": "color_saturation", "label": "Farbintensität (%)", "min": 100, "max": 180, "step": 5, "unit": "%", "default": 130, "info": "Verstärkt die Sättigung der Szene. 100 = Originalbild." },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-        { "type": "text", "id": "headline", "label": "Headline" },
-        { "type": "textarea", "id": "text", "label": "Text (optional)" },
-        { "type": "select", "id": "image_side", "label": "Bild-Seite", "default": "left",
-          "options": [ { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" } ] },
-        { "type": "checkbox", "id": "show_brightness", "label": "Helligkeitsregler anzeigen", "info": "Wording im Frontend: Helligkeit per App einstellbar", "default": false },
-        { "type": "checkbox", "id": "seamless", "label": "Nahtlos an vorherigen Block anschließen", "default": false }
+        {
+          "type": "paragraph",
+          "content": "Nur für Smart Bulbs. Ein monochrom-violettes Szenenbild wird per CSS hue-rotate live umgefärbt. Das Warmweiß-Bild muss pixelidentisch sein (gleiche Szene, gleicher Ausschnitt) und wird per Crossfade eingeblendet. Der Block bleibt unsichtbar, bis beide Bilder gesetzt sind."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mono",
+          "label": "Szenenbild mono-violett (Basis)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_warm",
+          "label": "Szenenbild Warmweiß (pixelidentisch)"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt-Text (Barrierefreiheit)"
+        },
+        {
+          "type": "range",
+          "id": "base_hue",
+          "label": "Grundton des Mono-Bildes",
+          "min": 0,
+          "max": 360,
+          "step": 5,
+          "unit": "°",
+          "default": 280,
+          "info": "Farbton des violetten Basisbildes. Nur anpassen, wenn das Grading nicht exakt bei 280 Grad liegt."
+        },
+        {
+          "type": "range",
+          "id": "color_saturation",
+          "label": "Farbintensität (%)",
+          "min": 100,
+          "max": 180,
+          "step": 5,
+          "unit": "%",
+          "default": 130,
+          "info": "Verstärkt die Sättigung der Szene. 100 = Originalbild."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text (optional)"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Darstellung",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Seitenbreit (Facelift C)"
+            },
+            {
+              "value": "split",
+              "label": "Zweispaltig, Bild links oder rechts"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_side",
+          "label": "Bild-Seite",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Links"
+            },
+            {
+              "value": "right",
+              "label": "Rechts"
+            }
+          ],
+          "info": "Nur bei zweispaltiger Darstellung"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_brightness",
+          "label": "Helligkeitsregler anzeigen",
+          "info": "Wording im Frontend: Helligkeit per App einstellbar",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "seamless",
+          "label": "Nahtlos an vorherigen Block anschließen",
+          "default": false
+        }
       ]
     }
   ]

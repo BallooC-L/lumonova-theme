@@ -571,5 +571,26 @@
     "tagline": "So smart, wie du willst.",
     "location": "Willich, Deutschland",
     "copyright": "© {{ year }} C&L Handels GmbH"
+  },
+  "pdp_c": {
+    "gallery_aria": "Bild wählen",
+    "gallery_thumb": "Bild {{ n }}",
+    "vat_shipping_html": "inkl. MwSt., zzgl. <a href=\"{{ url }}\">Versand</a>",
+    "in_stock": "Auf Lager, Lieferzeit {{ min }} bis {{ max }} Werktage",
+    "in_stock_custom": "Auf Lager, Lieferzeit: {{ time }}",
+    "unavailable": "Derzeit nicht verfügbar",
+    "ships_from": "Versand aus Deutschland",
+    "qty_aria": "Menge",
+    "qty_minus": "Menge verringern",
+    "qty_plus": "Menge erhöhen",
+    "check_warranty": "3 Jahre Garantie",
+    "check_support": "Support aus Willich, Montag bis Freitag",
+    "nav_overview": "Überblick",
+    "nav_specs": "Technische Daten",
+    "nav_related": "Passt dazu",
+    "specs_heading": "Technische Daten",
+    "related_heading": "Passt dazu",
+    "cct_warm": "warm",
+    "cct_cool": "kalt"
   }
 }

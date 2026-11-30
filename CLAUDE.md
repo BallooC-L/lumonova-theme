@@ -108,6 +108,17 @@ Standard-Shopify-Layout: `assets/`, `config/`, `layout/`, `locales/`, `sections/
   (dieselbe Quelle wie die Stufenleiter). Gemeinsame Werte und Bausteine
   (Farben, Abstände, Buttons, Karten) in `assets/facelift.css`.
 - Section- und Block-Namen im Schema: **max. 25 Zeichen** (deshalb "Start: …").
+- **Produktseite (Facelift C):** Kaufbereich für alle Produkte in
+  `snippets/product-buy-c.liquid` (Galerie, Kaufbox, Statuszeile mit Lieferzeit aus
+  Theme-Einstellungen > Produktseite, Daniels Energielabel und GARAN-Hinweis).
+  Optionale Metafelder: `custom.key_facts` (Liste "Titel | Unterzeile", sonst
+  `custom.usps`), `custom.related_products` ("Passt dazu", sonst erste
+  Kategorie-Kollektion), `custom.pack_size` (Zahl, Badge ab 2), `custom.card_specs`
+  (Datenzeile der Karte). Block-Vorlage `product.blocks` (A60): RGB-Slider und
+  Szenen-Umschalter mit Setting "Darstellung" (seitenbreit), Blocktyp
+  "Kachel-Raster" (`snippets/pdp-tile-grid.liquid`, Kelvin-Kachel nutzt die
+  CCT-Hooks). Logik der dynamischen Blöcke (initRGB, initCCT, initScene) gehört dem
+  Chat für dynamische Inhalte; Facelift-Zusätze lesen nur.
 - **Bilder** werden als `shopify://shop_images/<dateiname>` referenziert. Die
   Dateien selbst liegen in **Shopify Files (Admin)**, nicht im Repo. Dateinamen
   **nicht raten** — beim Nutzer erfragen oder er weist im Editor zu.

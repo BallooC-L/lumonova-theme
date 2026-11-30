@@ -563,5 +563,26 @@
     "tagline": "As smart as you want.",
     "location": "Willich, Germany",
     "copyright": "© {{ year }} C&L Handels GmbH"
+  },
+  "pdp_c": {
+    "gallery_aria": "Choose an image",
+    "gallery_thumb": "Image {{ n }}",
+    "vat_shipping_html": "incl. VAT, plus <a href=\"{{ url }}\">shipping</a>",
+    "in_stock": "In stock, delivery in {{ min }} to {{ max }} business days",
+    "in_stock_custom": "In stock, delivery: {{ time }}",
+    "unavailable": "Currently unavailable",
+    "ships_from": "Ships from Germany",
+    "qty_aria": "Quantity",
+    "qty_minus": "Decrease quantity",
+    "qty_plus": "Increase quantity",
+    "check_warranty": "3-year warranty",
+    "check_support": "Support from Willich, Monday to Friday",
+    "nav_overview": "Overview",
+    "nav_specs": "Technical data",
+    "nav_related": "Goes well with",
+    "specs_heading": "Technical data",
+    "related_heading": "Goes well with",
+    "cct_warm": "warm",
+    "cct_cool": "cool"
   }
 }

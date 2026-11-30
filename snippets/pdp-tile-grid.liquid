@@ -1,0 +1,78 @@
+{%- comment -%}
+  Kachel-Raster (Facelift C): oben eine breite Bildkachel mit Kelvin-Regler (Mechanik des
+  CCT-Slider-Blocks, gleiche Hooks .fb-cct*) und eine Bildkachel; unten drei Zahlen-Kacheln.
+  Zahlen: Feld leer = Wert aus den Datenzeilen (Label im Feld "Datenzeile"), Text bis "(".
+{%- endcomment -%}
+{%- assign tg_specs = product.metafields.custom.spec_rows.value -%}
+<div class="pdp-tiles">
+  {%- if block.settings.heading != blank -%}<h2 class="c-h2">{{ block.settings.heading }}</h2>{%- endif -%}
+  <div class="pdp-tiles__top">
+    <div class="pdp-tile pdp-tile--wide fb-cct"
+         data-warm="{{ 'feature_blocks.cct.warm' | t }}"
+         data-neutral="{{ 'feature_blocks.cct.neutral' | t }}"
+         data-daylight="{{ 'feature_blocks.cct.daylight' | t }}">
+      {%- if block.settings.cct_image != blank -%}
+        {{ block.settings.cct_image | image_url: width: 1600 | image_tag: alt: block.settings.cct_image_alt, widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 60vw, 100vw', loading: 'lazy', class: 'c-cover fb-cct__base', style: '--pos: 50% 45%' }}
+      {%- endif -%}
+      <div class="fb-cct__veil fb-cct__veil--warm" aria-hidden="true"></div>
+      <div class="fb-cct__veil fb-cct__veil--cool" aria-hidden="true"></div>
+      <div class="pdp-tile__shade pdp-tile__shade--strong" aria-hidden="true"></div>
+      <div class="pdp-tile__body pdp-tile__body--split">
+        <div class="pdp-tile__copy">
+          {%- if block.settings.cct_heading != blank -%}<h3 class="pdp-tile__h">{{ block.settings.cct_heading }}</h3>{%- endif -%}
+          {%- if block.settings.cct_text != blank -%}<p>{{ block.settings.cct_text }}</p>{%- endif -%}
+        </div>
+        <div class="pdp-cct">
+          <span class="pdp-cct__readout" aria-live="polite"><span class="fb-cct__kelvin">2700 K</span> · <span class="fb-cct__label">{{ 'feature_blocks.cct.warm' | t }}</span></span>
+          <div class="pdp-cct__row">
+            <span aria-hidden="true">{{ 'pdp_c.cct_warm' | t }}</span>
+            <input class="fb-cct__slider" type="range" min="2700" max="6500" step="100" value="2700" aria-label="{{ 'feature_blocks.cct.slider_aria' | t }}">
+            <span aria-hidden="true">{{ 'pdp_c.cct_cool' | t }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-tile pdp-tile--narrow">
+      {%- if block.settings.img_image != blank -%}
+        {{ block.settings.img_image | image_url: width: 1200 | image_tag: alt: block.settings.img_image_alt, widths: '600, 900, 1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', class: 'c-cover', style: '--pos: 50% 60%' }}
+      {%- endif -%}
+      <div class="pdp-tile__shade" aria-hidden="true"></div>
+      <div class="pdp-tile__body">
+        {%- if block.settings.img_heading != blank -%}<h3 class="pdp-tile__h">{{ block.settings.img_heading }}</h3>{%- endif -%}
+        {%- if block.settings.img_text != blank -%}<p>{{ block.settings.img_text }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+  <div class="pdp-tiles__nums">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign k_label = 'n' | append: i | append: '_label'
+        assign k_value = 'n' | append: i | append: '_value'
+        assign k_spec = 'n' | append: i | append: '_spec'
+        assign k_text = 'n' | append: i | append: '_text'
+        assign n_value = block.settings[k_value]
+        if n_value == blank and block.settings[k_spec] != blank
+          assign wants = block.settings[k_spec] | downcase | split: ','
+          for spec in tg_specs
+            assign l = spec.label | downcase | strip
+            for want in wants
+              assign w = want | strip
+              if l == w and n_value == blank
+                assign n_value = spec.value | split: ' (' | first | strip
+              endif
+            endfor
+          endfor
+        endif
+      -%}
+      {%- if n_value != blank -%}
+        <div class="pdp-num">
+          <div class="pdp-num__top">
+            <span class="c-small c-text-2">{{ block.settings[k_label] }}</span>
+            <span class="pdp-num__value">{{ n_value }}</span>
+          </div>
+          {%- if block.settings[k_text] != blank -%}<p class="c-text-2">{{ block.settings[k_text] }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>

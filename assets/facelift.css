@@ -159,3 +159,70 @@ body { background: var(--c-page); }
 .c-card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; }
 .c-card__price { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
 .c-card .energy-label--card { margin-top: 8px; }
+
+/* ── Produktseite: Kaufbereich (snippets/product-buy-c.liquid) ─ */
+.pdp-top { display: flex; flex-direction: column; gap: 12px; padding: 8px var(--c-gutter) clamp(48px, 5vw, 72px); }
+.pdp-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 14px; color: var(--c-text-2); }
+.pdp-crumbs a { padding: 9px 0; color: var(--c-text-2); text-decoration: none; }
+.pdp-crumbs a:hover { color: var(--c-text); }
+.pdp-crumbs [aria-current] { padding: 9px 0; color: var(--c-text); }
+.pdp-top__grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px clamp(32px, 4.4vw, 64px); }
+.pdp-gal { flex: 6 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.pdp-gal__stage { position: relative; aspect-ratio: 1 / 0.82; border-radius: var(--c-radius); overflow: hidden; background: var(--c-card); }
+.pdp-gal__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 300ms ease; }
+.pdp-gal__img.is-active { opacity: 1; }
+.pdp-gal__img--product { object-fit: contain; padding: 7%; }
+.pdp-gal__img--scene { object-fit: cover; }
+.pdp-gal__empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--c-text-3); }
+.pdp-gal__thumbs { display: flex; gap: 12px; overflow-x: auto; padding: 4px; scrollbar-width: none; }
+.pdp-gal__thumbs::-webkit-scrollbar { display: none; }
+.c-thumb.pdp-gal__thumb { width: 96px; height: 72px; }
+.pdp-gal__thumb--product img { object-fit: contain; }
+.pdp-buy { flex: 5 1 380px; display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+.pdp-buy__head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pdp-buy__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.pdp-buy__title {
+  margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 3.3vw, 48px);
+  line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; color: var(--c-text);
+}
+.pdp-buy__meta { font-size: 14px; color: var(--c-text-2); }
+.pdp-buy__price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.pdp-buy__price { font-family: var(--font-display); font-size: 38px; font-weight: 600; line-height: 1; }
+.pdp-buy__vat { font-size: 14px; color: var(--c-text-2); }
+.pdp-buy__vat a { color: inherit; text-underline-offset: 3px; }
+.pdp-status { display: flex; flex-direction: column; gap: 4px; margin-top: -8px; font-size: 14px; }
+.pdp-status__line { display: inline-flex; align-items: center; gap: 12px; }
+.pdp-status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+.pdp-status__dot--on { background: #FFE9D2; box-shadow: 0 0 0 3px rgba(232, 160, 96, 0.22), 0 0 9px 2px rgba(232, 160, 96, 0.55); }
+.pdp-status__dot--off { border: 1px solid var(--c-text-3); }
+.pdp-status__sub { padding-left: 20px; color: var(--c-text-2); }
+.pdp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pdp-fact { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--c-panel); }
+.pdp-fact__title { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.pdp-fact__sub { font-size: 14px; color: var(--c-text-2); }
+.pdp-buy__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pdp-qty { display: inline-flex; align-items: center; border: 1px solid rgba(246, 243, 238, 0.3); border-radius: 12px; }
+.pdp-qty__btn { width: 48px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--c-text); cursor: pointer; }
+.pdp-qty__btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pdp-qty__val { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pdp-buy__cta { flex: 1 1 220px; min-height: 54px; }
+.pdp-buy__energy { margin-top: -8px; }
+.pdp-buy .legal-guarantee { margin-top: -8px; }
+
+/* ── Produktseite: Sprungleiste, Technische Daten, Passt dazu ─ */
+.pdp-jump {
+  display: flex; gap: 32px; padding: 0 var(--c-gutter); overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line);
+}
+.pdp-jump::-webkit-scrollbar { display: none; }
+.pdp-jump__link { flex: none; display: inline-flex; align-items: center; min-height: 52px; color: var(--c-text); text-decoration: none; font-weight: 500; }
+.pdp-jump__link.is-active { box-shadow: inset 0 -2px 0 var(--c-accent); }
+.pdp-jump__link:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.pdp-specs .c-h2 { margin-bottom: clamp(20px, 2.2vw, 32px); }
+.pdp-specs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); column-gap: clamp(32px, 4.4vw, 64px); }
+.pdp-specs__col { margin: 0; }
+.pdp-specs__row { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--c-line); }
+.pdp-specs__row dt { color: var(--c-text-2); }
+.pdp-specs__row dd { margin: 0; text-align: right; }
+.pdp-related { padding-bottom: var(--c-section); }
+.pdp-related .c-h2 { margin-bottom: clamp(24px, 2.5vw, 36px); }

@@ -6,11 +6,13 @@
         "banner": {
           "type": "banner",
           "settings": {
-            "eyebrow": "Farbe",
-            "image_alt": "Wohnraum in wechselnden RGB-Farbstimmungen",
-            "headline": "16 Millionen Farben.",
-            "subtext": "Vom warmen Sonnenuntergang bis zum kühlen Tageslicht. Der volle RGB-Farbraum, präzise per App oder Stimme.",
-            "text_position": "bottom-left"
+            "image": "shopify://shop_images/Farbvielfalt_3.webp",
+            "image_alt": "Wohnraum, in dem jede Zone in einer anderen Lichtfarbe leuchtet",
+            "eyebrow": "Smart Bulb A60 E27",
+            "headline": "Licht, das sich deinem Tag anpasst.",
+            "subtext": "",
+            "text_position": "bottom-left",
+            "seamless": false
           }
         },
         "rgb": {
@@ -20,56 +22,90 @@
             "image_warm": "shopify://shop_images/lumonova-farbslider-szene-warmweiss.png",
             "image_alt": "Wohnzimmerszene in wechselnder Lichtfarbe",
             "base_hue": 280,
-            "eyebrow": "Ausprobieren",
-            "headline": "Wähle deine Lichtfarbe.",
-            "text": "Regler ziehen oder eine Stimmung wählen. So sieht dein Wohnzimmer mit LUMOnova aus.",
+            "eyebrow": "",
+            "headline": "16 Millionen Farben",
+            "text": "Vom warmen Kerzenlicht bis zum satten RGB. Dreh am Regler und sieh, wie der Raum reagiert.",
+            "layout": "full",
             "image_side": "right",
             "show_brightness": true,
             "seamless": false
           }
         },
-        "imgtext": {
+        "tiles": {
+          "type": "tile_grid",
+          "settings": {
+            "heading": "Was die A60 kann",
+            "cct_image": "shopify://shop_images/Hero-Brand-169.webp",
+            "cct_image_alt": "Wohnzimmer in der gewählten Farbtemperatur",
+            "cct_heading": "2700 bis 6500 K",
+            "cct_text": "Warmweißes Abendlicht für die Couch, Tageslichtweiß für den Schreibtisch.",
+            "img_image": "shopify://shop_images/RGB_Atmo.webp",
+            "img_image_alt": "Regal mit Lautsprecher und magentafarbenem Akzentlicht",
+            "img_heading": "Kein Hub. Kein Aufwand.",
+            "img_text": "Direkt per Wi-Fi 2,4 GHz verbinden, ohne zusätzliche Bridge.",
+            "n1_label": "Helligkeit",
+            "n1_spec": "Lichtstrom, Luminous flux",
+            "n1_text": "Hell wie eine klassische 60-W-Glühlampe.",
+            "n2_label": "Leistung",
+            "n2_spec": "Leistung, Performance, Power",
+            "n2_text": "Rund 85 % weniger Strom als eine Glühlampe.",
+            "n3_label": "Lebensdauer",
+            "n3_spec": "Lebensdauer, Lifespan",
+            "n3_text": "Über 20 Jahre Licht bei 3 Stunden am Tag.",
+            "seamless": false
+          }
+        },
+        "scenes": {
+          "type": "scene_switcher",
+          "settings": {
+            "layout": "full",
+            "headline": "Für jeden Moment",
+            "scene_1_label": "Familienabend",
+            "scene_1_image": "shopify://shop_images/Familienmoment.webp",
+            "scene_1_caption": "Familienabend: 2700 K, warm und ruhig",
+            "scene_1_alt": "Wohnzimmer am Abend in warmweißem Licht",
+            "scene_1_position": "50% 50%",
+            "scene_2_label": "Dinner",
+            "scene_2_image": "shopify://shop_images/Romantik-Dinner_edit.webp",
+            "scene_2_caption": "Dinner: Rot, Helligkeit auf Kerzenschein",
+            "scene_2_alt": "Gedeckter Esstisch in sanftem rotem Licht",
+            "scene_2_position": "65% 50%",
+            "scene_3_label": "Entspannen",
+            "scene_3_image": "shopify://shop_images/Schlafzimmer-Entspannung.webp",
+            "scene_3_caption": "Entspannen: Violett zum Runterkommen",
+            "scene_3_alt": "Schlafzimmer in violettem Licht",
+            "scene_3_position": "75% 50%",
+            "seamless": false
+          }
+        },
+        "app": {
           "type": "image_text",
           "settings": {
-            "eyebrow": "Steuerung",
-            "image_alt": "Smart-Home-Steuerung per App und Sprache",
-            "headline": "Kein Hub. Kein Aufwand.",
-            "text": "<p>Direkt über WLAN, ohne Bridge oder Gateway. Per App oder per Stimme, eingerichtet in Minuten.</p>",
-            "image_side": "left"
-          }
-        },
-        "cct": {
-          "type": "cct_slider",
-          "settings": {
-            "eyebrow": "Tunable White",
-            "headline": "Tunable White von 2700K bis 6500K."
-          }
-        },
-        "stats": {
-          "type": "stats",
-          "settings": {
-            "stat_1_number": "806 lm",
-            "stat_1_label": "Lichtstrom",
-            "stat_2_number": "2700–6500 K",
-            "stat_2_label": "Farbtemperatur",
-            "stat_3_number": "25.000 h",
-            "stat_3_label": "Lebensdauer",
-            "stat_4_number": "3 Jahre",
-            "stat_4_label": "Garantie"
+            "image": "shopify://shop_images/Smart-Control.webp",
+            "image_alt": "Frau auf dem Sofa steuert das Licht mit dem Smartphone",
+            "eyebrow": "",
+            "headline": "Per App, per Stimme, per Zeitplan.",
+            "text": "",
+            "image_side": "left",
+            "position": "72% 50%",
+            "rows": "Tuya App | Einrichten, Szenen, Zeitpläne\nAmazon Alexa | Sprachsteuerung\nGoogle Home | Sprachsteuerung",
+            "note": "Apple Home folgt mit SMART+ im Jahr 2027.",
+            "seamless": false
           }
         }
       },
-      "block_order": [
-        "banner",
-        "rgb",
-        "imgtext",
-        "cct",
-        "stats"
-      ],
-      "settings": {}
+      "block_order": ["banner", "rgb", "tiles", "scenes", "app"],
+      "settings": {
+        "gallery_image_1": "shopify://shop_images/Farbvielfalt_3.webp",
+        "gallery_alt_1": "Wohnraum, in dem jede Zone in einer anderen Lichtfarbe leuchtet",
+        "gallery_image_2": "shopify://shop_images/Romantik-Dinner_edit.webp",
+        "gallery_alt_2": "Gedeckter Esstisch in sanftem rotem Licht",
+        "gallery_image_3": "shopify://shop_images/Schlafzimmer-Entspannung.webp",
+        "gallery_alt_3": "Schlafzimmer in violettem Licht",
+        "gallery_image_4": "shopify://shop_images/Smart-Control.webp",
+        "gallery_alt_4": "Frau auf dem Sofa steuert das Licht mit dem Smartphone"
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main"]
 }
