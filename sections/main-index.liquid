@@ -220,7 +220,7 @@
             <a href="{{ locale_prefix }}/collections/{{ tier_handle }}" class="tier-card__cta">{{ 'home.tiers.learn_more' | t }}</a>
           {%- else -%}
             <div style="margin-top:2.5rem; display:flex; justify-content:center;">
-              <span class="soon-pill" style="padding:6px 16px;">{{ 'general.coming_soon' | t }}</span>
+              <span class="soon-pill" style="padding:6px 16px;">{% if tier_handle == 'tier-smart-plus' %}{{ 'general.smart_plus_launch' | t }}{% else %}{{ 'general.coming_soon' | t }}{% endif %}</span>
             </div>
           {%- endif -%}
         </article>

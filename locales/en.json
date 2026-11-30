@@ -12,7 +12,8 @@
     "password_page": {
       "coming_soon": "Coming soon"
     },
-    "coming_soon": "Coming soon"
+    "coming_soon": "Coming soon",
+    "smart_plus_launch": "Coming 2027."
   },
   "coming_soon": "Coming soon",
   "products": {
@@ -285,7 +286,7 @@
     "compat": {
       "eyebrow": "Compatibility",
       "title": "Works with what you already use.",
-      "subtitle": "Apple Home and SmartThings are reserved for the SMART+ tier. Coming 2026."
+      "subtitle": "Apple Home and SmartThings are reserved for the SMART+ tier. Coming 2027."
     }
   },
   "about": {

@@ -41,16 +41,18 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
 
 ## Brand-Regeln (nicht verhandelbar)
 
-- **Matter nur bei SMART+** (und SMART+ trägt "Kommt 2027.", Stand Facelift-Auftrag
-  24.11.2026; ältere Texte mit 2026 sind veraltet). Erlaubt ist
-  Matter ausschließlich an zwei Stellen, je mit "Demnächst"-Kennzeichnung:
-  Mega-Menü SMART+-Zeile und SMART+-Tier-Karte. Sonst **kein** Matter, **kein**
-  Apple Home, **kein** SmartThings.
+- **SMART+ trägt überall "Kommt 2027."** (EN "Coming 2027."; Entscheidung Leon
+  30.11.2026). Im Theme kommt das aus dem Schlüssel `general.smart_plus_launch`,
+  nicht aus dem allgemeinen "Demnächst" (`general.coming_soon`, gilt für alle
+  anderen Stufen und Kategorien).
+- **Matter nur bei SMART+.** Erlaubt ist Matter ausschließlich an zwei Stellen,
+  je mit "Kommt 2027."-Kennzeichnung: Mega-Menü SMART+-Zeile und
+  SMART+-Tier-Karte. Sonst **kein** Matter, **kein** Apple Home, **kein** SmartThings.
 - **Kompatibilität pro Tier:**
   - CLASSIC / CLASSIC+ / Panels / Tri-Proof: kein Smart, kein Wi-Fi.
-  - SMART (Bulbs): Tuya / Wi-Fi 2.4 GHz, Amazon Alexa & Google Home. **Kein**
+  - SMART (Bulbs): Tuya / Wi-Fi 2,4 GHz, Amazon Alexa & Google Home. **Kein**
     Apple Home, **kein** Matter, **kein** SmartThings.
-  - SMART+: Matter, Apple Home, SmartThings — aber "Demnächst 2026".
+  - SMART+: Matter, Apple Home, SmartThings, aber "Kommt 2027.".
 - **Keine Gedankenstriche** (– oder —) als Stilmittel in Marketing-Texten
   (Punkt/Komma stattdessen). Bereichsangaben bleiben: `Mo–Fr`, `2700K–6500K`,
   `€20–€60`, `A–Z`, Uhrzeiten.
@@ -64,12 +66,13 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
 - **Lichtbogen aus dem Logo:** nur im Footer-Hintergrund (Entscheidung Leon
   22.11.2026). Die frühere Regel "kein Lichtbogen" gilt weiter für alle anderen Stellen.
 - **Standort Willich (NRW)** — nicht Hamburg, nicht Berlin.
-- **Garantie:** In Leisten, Kaufbox, Listen **"3 Jahre Garantie"** (ohne "EU"),
+- **Garantie: 3 Jahre auf alle Produkte, Panels eingeschlossen** (Entscheidung
+  Leon 09.10.2026). In Leisten, Kaufbox, Listen **"3 Jahre Garantie"** (ohne "EU"),
   im Fließtext und rechtlich **"3 Jahre LUMOnova-Garantie"** (freiwillige
   Herstellergarantie; die gesetzliche Gewährleistung sind 2 Jahre). Nie
-  "EU-Garantie", nie "gesetzliche Garantie" für die drei Jahre. Daniels
-  Pflichthinweis "EU-Gewährleistungsrecht" (GARAN, Produktseite) ist etwas anderes
-  und bleibt. Offen bei Leon: gelten für Panels 3 oder 2 Jahre?
+  "EU-Garantie", nie "gesetzliche Garantie" für die drei Jahre, keine Zusätze wie
+  "keine Ausnahmen". Daniels Pflichthinweis "EU-Gewährleistungsrecht" (GARAN,
+  Produktseite) ist etwas anderes und bleibt.
 - **Schreibweisen:** "Wi-Fi 2,4 GHz" mit Komma. Nie "dimmbar", und auch nie
   "gedimmt" in Szenen- und Alt-Texten; wenn Helligkeit, dann "Helligkeit per App
   einstellbar".
@@ -97,6 +100,10 @@ Standard-Shopify-Layout: `assets/`, `config/`, `layout/`, `locales/`, `sections/
   24 px), aufgerufen in der alten Hülle
   `<span class="material-symbols-outlined" …>{% render 'icon', name: '…' %}</span>`.
   Keine Icon-Schrift laden, keine Icon-Namen als Text (landen sonst im Suchergebnis).
+- **Schriften** liegen als woff2 in `assets/` und kommen über `snippets/fonts.liquid`
+  (beide Layouts). **Keine Anfrage an Google Fonts** (DSGVO, Entscheidung Leon
+  30.11.2026). Neue Schrift (z. B. Outfit für Paket 2): woff2 ins Theme, `@font-face`
+  mit `font-display: swap` in dieses Snippet.
   In JS-Strings (Warenkorb) steht das SVG-Markup direkt.
 - **SEO im Layout:** Titel hängt " | LUMOnova" genau einmal an; Meta-Beschreibung
   fällt auf die Produkt-/Kollektions-/Seitenbeschreibung zurück; JSON-LD aus

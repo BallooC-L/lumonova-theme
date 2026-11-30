@@ -4,8 +4,9 @@
   Stand 30.11.2026: weder Theme noch App gaben vorher Product-JSON-LD aus.
   Gibt eine App spaeter eigenes Product-JSON-LD aus, hier abschalten statt doppeln.
   - brand fest "LUMOnova"
-  - sku und gtin13 aus der gewaehlten Variante; gtin13 nur bei genau 13 Ziffern im Barcode
-  - je Variante ein Offer mit Preis, Waehrung, Verfuegbarkeit, URL, Zustand "neu"
+  - sku und gtin aus der gewaehlten Variante; gtin nur bei gueltiger GTIN mit
+    8, 12, 13 oder 14 Ziffern inkl. Pruefziffer (snippets/structured-data-gtin.liquid)
+  - je Variante ein Offer mit sku, gtin, Preis, Waehrung, Verfuegbarkeit, URL, Zustand "neu"
 {%- endcomment -%}
 {%- liquid
   assign sd_variant = product.selected_or_first_available_variant
@@ -15,13 +16,8 @@
   if sd_desc == blank
     assign sd_desc = page_description | strip_html | strip
   endif
-
-  assign sd_gtin = sd_variant.barcode | strip
-  assign sd_gtin_rest = sd_gtin | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
-  unless sd_gtin.size == 13 and sd_gtin_rest == ''
-    assign sd_gtin = ''
-  endunless
 -%}
+{%- capture sd_gtin -%}{% render 'structured-data-gtin', code: sd_variant.barcode %}{%- endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,15 +38,19 @@
   "sku": {{ sd_variant.sku | json }},
   {%- endif %}
   {%- if sd_gtin != blank %}
-  "gtin13": {{ sd_gtin | json }},
+  "gtin": {{ sd_gtin | json }},
   {%- endif %}
   "brand": { "@type": "Brand", "name": "LUMOnova" },
   "offers": [
     {%- for variant in product.variants -%}
+    {%- capture sd_offer_gtin -%}{% render 'structured-data-gtin', code: variant.barcode %}{%- endcapture -%}
     {
       "@type": "Offer",
       {%- if variant.sku != blank %}
       "sku": {{ variant.sku | json }},
+      {%- endif %}
+      {%- if sd_offer_gtin != blank %}
+      "gtin": {{ sd_offer_gtin | json }},
       {%- endif %}
       "url": {{ sd_origin | append: variant.url | json }},
       "price": {{ variant.price | divided_by: 100.0 | round: 2 }},

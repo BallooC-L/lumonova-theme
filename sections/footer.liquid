@@ -34,7 +34,7 @@
             {%- if collections[tier_handle].all_products_count > 0 -%}
               <a href="{{ locale_prefix }}/collections/{{ tier_handle }}" class="site-footer__link">{{ tier_names[forloop.index0] }}</a>
             {%- else -%}
-              <span class="site-footer__link site-footer__link--disabled" title="{{ 'general.coming_soon' | t }}">{{ tier_names[forloop.index0] }}</span>
+              <span class="site-footer__link site-footer__link--disabled" title="{% if tier_handle == 'tier-smart-plus' %}{{ 'general.smart_plus_launch' | t }}{% else %}{{ 'general.coming_soon' | t }}{% endif %}">{{ tier_names[forloop.index0] }}</span>
             {%- endif -%}
           {%- endfor -%}
         </nav>

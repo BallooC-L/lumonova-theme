@@ -58,11 +58,11 @@
     <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
   {%- endif -%}
 
-  {%- comment -%} Fonts {%- endcomment -%}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  {%- comment -%} Icons sind Inline-SVG (snippets/icon.liquid), keine Icon-Schrift mehr. {%- endcomment -%}
+  {%- comment -%}
+    Fonts: Inter lokal aus dem Theme (snippets/fonts.liquid), keine Anfrage an Google Fonts.
+    Icons sind Inline-SVG (snippets/icon.liquid), keine Icon-Schrift.
+  {%- endcomment -%}
+  {% render 'fonts' %}
 
   {%- comment -%} Styles {%- endcomment -%}
   {{ 'base.css' | asset_url | stylesheet_tag }}

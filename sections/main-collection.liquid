@@ -151,7 +151,7 @@
             {%- if collections[tier_handle].all_products_count > 0 -%}
               <a href="{{ tier_url }}" class="filter-chip{% if active_tier == tier_handle %} is-active{% endif %}">{{ tier_names[forloop.index0] }}</a>
             {%- else -%}
-              <span class="filter-chip filter-chip--disabled" aria-disabled="true">{{ tier_names[forloop.index0] }} <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></span>
+              <span class="filter-chip filter-chip--disabled" aria-disabled="true">{{ tier_names[forloop.index0] }} <span class="soon-pill">{% if tier_handle == 'tier-smart-plus' %}{{ 'general.smart_plus_launch' | t }}{% else %}{{ 'general.coming_soon' | t }}{% endif %}</span></span>
             {%- endif -%}
           {%- endfor -%}
         </div>
