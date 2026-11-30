@@ -95,9 +95,19 @@ Standard-Shopify-Layout: `assets/`, `config/`, `layout/`, `locales/`, `sections/
   beginnen mit einem `/* … */`-Kommentarblock → **kein striktes JSON**; vor dem
   Validieren mit strengen Parsern den Header bis zur ersten `{` abschneiden.
   DE- und EN-Keys **symmetrisch** halten (sonst `MatchingTranslations`-Fehler).
-- **Homepage-Section-Settings** (Hero-Bild, Atmosphäre-Bilder, Featured
-  Collection) liegen in **`templates/index.json`**, NICHT in
-  `config/settings_data.json` (dort ist `content_for_index` leer).
+- **Startseite (Facelift C):** `templates/index.json` mit den Sektionen
+  `home-hero` (Szenen-Blöcke), `home-range` (Reiter-Blöcke, Karten aus
+  `snippets/product-card-c.liquid`), `home-rooms`, `home-tiers` (Stufenleiter +
+  SMART+-Warteliste, Kundenformular-Tag `smart-plus-waitlist`) und `home-compat`.
+  `main-index.liquid` ist nicht mehr eingebunden (Altbestand). Leere Texte in
+  Sektionen/Blöcken fallen auf Sprachschlüssel zurück (`home_c.*`, `nav_c.*`,
+  `announcement.*`), so funktionieren DE und EN ohne Translate & Adapt.
+- **Header** (`sections/header.liquid`): Mega-Menü mit Kategorie- und Link-Blöcken
+  (in `config/settings_data.json`), Status der Produktlinien aus
+  Theme-Einstellungen > Produktlinien über `snippets/tier-status.liquid`
+  (dieselbe Quelle wie die Stufenleiter). Gemeinsame Werte und Bausteine
+  (Farben, Abstände, Buttons, Karten) in `assets/facelift.css`.
+- Section- und Block-Namen im Schema: **max. 25 Zeichen** (deshalb "Start: …").
 - **Bilder** werden als `shopify://shop_images/<dateiname>` referenziert. Die
   Dateien selbst liegen in **Shopify Files (Admin)**, nicht im Repo. Dateinamen
   **nicht raten** — beim Nutzer erfragen oder er weist im Editor zu.

@@ -1,0 +1,35 @@
+{%- comment -%}
+  Gibt den Status einer Produktlinie aus: active | soon | launch.
+  tier: classic | classic_plus | smart | smart_plus
+  Quelle: Theme-Einstellungen > Produktlinien (Automatisch = Kollektion hat Produkte).
+  SMART+ ist fest "launch" (traegt "Kommt 2027.").
+  Aufruf: per capture um render 'tier-status', tier: 'classic_plus'
+{%- endcomment -%}
+{%- liquid
+  assign ts_mode = 'auto'
+  assign ts_handle = ''
+  case tier
+    when 'classic'
+      assign ts_mode = settings.tier_classic_status
+      assign ts_handle = 'tier-classic'
+    when 'classic_plus'
+      assign ts_mode = settings.tier_classic_plus_status
+      assign ts_handle = 'tier-classic-plus'
+    when 'smart'
+      assign ts_mode = settings.tier_smart_status
+      assign ts_handle = 'tier-smart'
+    when 'smart_plus'
+      assign ts_mode = 'launch'
+  endcase
+  if ts_mode == 'launch'
+    echo 'launch'
+  elsif ts_mode == 'active'
+    echo 'active'
+  elsif ts_mode == 'soon'
+    echo 'soon'
+  elsif collections[ts_handle].all_products_count > 0
+    echo 'active'
+  else
+    echo 'soon'
+  endif
+-%}

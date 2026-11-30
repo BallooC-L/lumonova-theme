@@ -62,7 +62,7 @@
     "aria_label": "Hauptnavigation",
     "logo_aria": "Startseite",
     "products": "Produkte",
-    "about": "Über Uns",
+    "about": "Über uns",
     "support": "Support",
     "lang_switcher_aria": "Sprache wechseln",
     "switch_lang_aria": "Sprache wechseln zu {{ lang }}",
@@ -451,6 +451,120 @@
       "marketing": {
         "accept_marketing_checkbox_label": "Exklusive Angebote & Rabatte sichern!"
       }
+    }
+  },
+  "announcement": {
+    "item_1": "3 Jahre Garantie",
+    "item_2": "Support aus Willich",
+    "item_3": "Ohne Hub, direkt per Wi-Fi"
+  },
+  "nav_c": {
+    "col_categories": "Kategorien",
+    "col_tiers": "Produktlinien",
+    "col_more": "Mehr",
+    "cat_smart_bulbs": "Smart Bulbs",
+    "cat_smart_bulbs_sub": "E27, E14, GU10",
+    "cat_filament": "Filament",
+    "cat_filament_sub": "E27 und E14",
+    "cat_panels": "Panels",
+    "cat_panels_sub": "62 × 62, 30 × 120",
+    "cat_ceiling": "Deckenleuchten",
+    "cat_ceiling_sub": "Ø 30 und 40 cm",
+    "cat_triproof": "Tri-Proof",
+    "tier_classic_sub": "Per Lichtschalter",
+    "tier_classic_plus_sub": "Farbtemperatur wählbar",
+    "tier_smart_sub": "Tuya App, Alexa, Google Home",
+    "tier_smart_plus_sub": "Kommt 2027.",
+    "highlight_eyebrow": "Smart Bulbs",
+    "highlight_heading_html": "16 Millionen Farben.<br>Ohne Hub.",
+    "product_count": "{{ count }} Produkte im Sortiment"
+  },
+  "card_c": {
+    "pack": "{{ count }}er-Pack",
+    "on_request": "Auf Anfrage"
+  },
+  "home_c": {
+    "hero": {
+      "heading": "Licht, das einfach funktioniert.",
+      "text": "Per App, per Stimme oder ganz klassisch per Schalter. Ohne Hub, ohne Zusatzgerät, ohne Umwege.",
+      "btn1": "Smart Bulbs entdecken",
+      "btn2": "Alle Produkte",
+      "thumbs_aria": "Lichtszene wählen",
+      "caption_1": "Szene: jede Zone in ihrer Farbe",
+      "caption_2": "Szene: Wohnzimmer am Abend, 2700 K",
+      "caption_3": "Szene: Esstisch im Kerzenschein, Licht ganz warm und leise",
+      "caption_4": "Szene: Schlafzimmer in Violett",
+      "caption_5": "Szene: Farbakzente im Wohnzimmer",
+      "thumb_1": "Szene Farbe",
+      "thumb_2": "Szene Abend",
+      "thumb_3": "Szene Dinner",
+      "thumb_4": "Szene Entspannen",
+      "thumb_5": "Szene Akzente",
+      "alt_1": "Wohnraum, in dem jede Zone in einer anderen Lichtfarbe leuchtet",
+      "alt_2": "Wohnzimmer am Abend in warmweißem Licht",
+      "alt_3": "Gedeckter Esstisch in sanftem rotem Licht",
+      "alt_4": "Schlafzimmer in violettem Licht",
+      "alt_5": "Wohnzimmer mit violetten und blauen Lichtakzenten"
+    },
+    "range": {
+      "heading": "Unser Sortiment",
+      "tabs_aria": "Produktfamilie wählen",
+      "tab_1": "Smart Bulbs",
+      "tab_2": "Filament und Classic",
+      "tab_3": "Decke und Panels",
+      "all": "Alle {{ count }} Produkte",
+      "empty_editor": "Diesem Reiter ist noch keine Kollektion und kein Produkt zugewiesen."
+    },
+    "rooms": {
+      "heading": "Licht für jeden Raum",
+      "subline": "Vom Kaminabend bis zum Schreibtisch.",
+      "title_1": "Wohnzimmer",
+      "sub_1": "Smart Bulbs, 2700 K am Abend",
+      "alt_1": "Wohnzimmer am Abend in warmweißem Licht",
+      "title_2": "Esstisch",
+      "sub_2": "Filament, warmweiß ohne App",
+      "alt_2": "Filament Leuchtmittel über einem Esstisch",
+      "title_3": "Schlafzimmer",
+      "sub_3": "Smart Bulbs, Farbe zum Runterkommen",
+      "alt_3": "Schlafzimmer in violettem Licht",
+      "title_4": "Büro",
+      "sub_4": "Panels, 4000 K blendfrei",
+      "alt_4": "Büro mit LED Panels in der Rasterdecke",
+      "title_5": "Akzentlicht",
+      "sub_5": "Farbwechsel per Sprachbefehl",
+      "alt_5": "Regal mit magentafarbenem Akzentlicht"
+    },
+    "tiers": {
+      "heading": "So smart, wie du willst.",
+      "image_alt": "Frau auf dem Sofa steuert das Licht mit dem Smartphone",
+      "classic_claim": "Einschrauben, einschalten, vergessen.",
+      "classic_control": "Lichtschalter",
+      "classic_plus_claim": "Ein bisschen mehr als Standard, ohne den Aufwand dafür.",
+      "classic_plus_control": "Lichtschalter, Farbtemperatur wählbar",
+      "smart_claim": "Per App, per Stimme, per Zeitplan. Direkt über Wi-Fi, ohne Hub.",
+      "smart_control": "Tuya App, Alexa, Google Home",
+      "smart_plus_claim": "Kommt 2027.",
+      "smart_plus_control": "Matter, Apple Home, SmartThings"
+    },
+    "waitlist": {
+      "open": "Zum Launch benachrichtigen",
+      "close": "Schließen",
+      "title": "SMART+ kommt 2027.",
+      "lead": "Wir sagen dir Bescheid, sobald es losgeht.",
+      "email": "E-Mail-Adresse",
+      "consent_html": "Ja, ich möchte eine E-Mail bekommen, sobald SMART+ erhältlich ist. Abmeldung jederzeit möglich. Mehr dazu in der <a href=\"{{ privacy_url }}\">Datenschutzerklärung</a>.",
+      "submit": "Benachrichtigen",
+      "success": "Danke. Bitte bestätige deine Anmeldung über den Link in der E-Mail, die wir dir gerade geschickt haben.",
+      "error": "Das hat nicht geklappt. Bitte prüfe die E-Mail-Adresse und versuche es noch einmal."
+    },
+    "compat": {
+      "eyebrow": "Funktioniert mit",
+      "heading": "Amazon Alexa, Google Home und der Tuya App",
+      "text": "Apple Home und SmartThings folgen mit SMART+ im Jahr 2027.",
+      "check_1": "3 Jahre Garantie auf alle Produkte",
+      "check_2": "Support aus Willich, Montag bis Freitag",
+      "check_3": "CE, WEEE und RoHS",
+      "image_alt": "Wohnzimmer mit violetten und blauen Lichtakzenten"
     }
   }
 }

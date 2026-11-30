@@ -444,5 +444,119 @@
       "privacy_link": "Privacy Policy",
       "submit": "Send Message"
     }
+  },
+  "announcement": {
+    "item_1": "3-year warranty",
+    "item_2": "Support from Willich",
+    "item_3": "No hub, straight over Wi-Fi"
+  },
+  "nav_c": {
+    "col_categories": "Categories",
+    "col_tiers": "Product lines",
+    "col_more": "More",
+    "cat_smart_bulbs": "Smart Bulbs",
+    "cat_smart_bulbs_sub": "E27, E14, GU10",
+    "cat_filament": "Filament",
+    "cat_filament_sub": "E27 and E14",
+    "cat_panels": "Panels",
+    "cat_panels_sub": "62 × 62, 30 × 120",
+    "cat_ceiling": "Ceiling lights",
+    "cat_ceiling_sub": "Ø 30 and 40 cm",
+    "cat_triproof": "Tri-Proof",
+    "tier_classic_sub": "By light switch",
+    "tier_classic_plus_sub": "Selectable color temperature",
+    "tier_smart_sub": "Tuya app, Alexa, Google Home",
+    "tier_smart_plus_sub": "Coming 2027.",
+    "highlight_eyebrow": "Smart Bulbs",
+    "highlight_heading_html": "16 million colors.<br>No hub.",
+    "product_count": "{{ count }} products in our range"
+  },
+  "card_c": {
+    "pack": "Pack of {{ count }}",
+    "on_request": "On request"
+  },
+  "home_c": {
+    "hero": {
+      "heading": "Light that simply works.",
+      "text": "Control it by app, by voice, or just flip the switch. No hub, no extra device, no detours.",
+      "btn1": "Discover Smart Bulbs",
+      "btn2": "All products",
+      "thumbs_aria": "Choose a light scene",
+      "caption_1": "Scene: every zone in its own color",
+      "caption_2": "Scene: living room in the evening, 2700 K",
+      "caption_3": "Scene: dinner by candlelight, light very warm and soft",
+      "caption_4": "Scene: bedroom in violet",
+      "caption_5": "Scene: color accents in the living room",
+      "thumb_1": "Scene color",
+      "thumb_2": "Scene evening",
+      "thumb_3": "Scene dinner",
+      "thumb_4": "Scene unwind",
+      "thumb_5": "Scene accents",
+      "alt_1": "Living space where every zone glows in a different light color",
+      "alt_2": "Living room in the evening in warm white light",
+      "alt_3": "Set dinner table in soft red light",
+      "alt_4": "Bedroom in violet light",
+      "alt_5": "Living room with violet and blue light accents"
+    },
+    "range": {
+      "heading": "Our range",
+      "tabs_aria": "Choose a product family",
+      "tab_1": "Smart Bulbs",
+      "tab_2": "Filament and Classic",
+      "tab_3": "Ceiling and panels",
+      "all": "All {{ count }} products",
+      "empty_editor": "No collection or product is assigned to this tab yet."
+    },
+    "rooms": {
+      "heading": "Light for every room",
+      "subline": "From fireside evenings to the desk.",
+      "title_1": "Living room",
+      "sub_1": "Smart Bulbs, 2700 K in the evening",
+      "alt_1": "Living room in the evening in warm white light",
+      "title_2": "Dining table",
+      "sub_2": "Filament, warm white without an app",
+      "alt_2": "Filament bulbs above a dining table",
+      "title_3": "Bedroom",
+      "sub_3": "Smart Bulbs, color to unwind",
+      "alt_3": "Bedroom in violet light",
+      "title_4": "Office",
+      "sub_4": "Panels, 4000 K glare-free",
+      "alt_4": "Office with LED panels in the grid ceiling",
+      "title_5": "Accent lighting",
+      "sub_5": "Change colors by voice command",
+      "alt_5": "Shelf with magenta accent light"
+    },
+    "tiers": {
+      "heading": "As smart as you want.",
+      "image_alt": "Woman on the sofa controlling the light with her smartphone",
+      "classic_claim": "Screw in, switch on, forget about it.",
+      "classic_control": "Light switch",
+      "classic_plus_claim": "A little more than standard, without the extra effort.",
+      "classic_plus_control": "Light switch, selectable color temperature",
+      "smart_claim": "By app, by voice, by schedule. Straight over Wi-Fi, no hub.",
+      "smart_control": "Tuya app, Alexa, Google Home",
+      "smart_plus_claim": "Coming 2027.",
+      "smart_plus_control": "Matter, Apple Home, SmartThings"
+    },
+    "waitlist": {
+      "open": "Notify me at launch",
+      "close": "Close",
+      "title": "SMART+ is coming in 2027.",
+      "lead": "We will let you know as soon as it starts.",
+      "email": "Email address",
+      "consent_html": "Yes, I would like an email as soon as SMART+ is available. Unsubscribe at any time. More in our <a href=\"{{ privacy_url }}\">privacy policy</a>.",
+      "submit": "Notify me",
+      "success": "Thank you. Please confirm your sign-up via the link in the email we just sent you.",
+      "error": "That did not work. Please check the email address and try again."
+    },
+    "compat": {
+      "eyebrow": "Works with",
+      "heading": "Amazon Alexa, Google Home and the Tuya app",
+      "text": "Apple Home and SmartThings will follow with SMART+ in 2027.",
+      "check_1": "3-year warranty on all products",
+      "check_2": "Support from Willich, Monday to Friday",
+      "check_3": "CE, WEEE and RoHS",
+      "image_alt": "Living room with violet and blue light accents"
+    }
   }
 }

@@ -1,449 +1,479 @@
-{%- assign locale_prefix = "" -%}
-{%- unless localization.language.iso_code == "de" -%}
-  {%- assign locale_prefix = "/" | append: localization.language.iso_code -%}
-{%- endunless -%}
-<header class="site-header" id="site-header">
-  <nav class="site-nav" aria-label="{{ 'nav.aria_label' | t }}">
-    <div class="container site-nav__inner">
+{%- comment -%}
+  Header mit Mega-Menü (Facelift C, Paket 2).
+  Aufbau und Inhalte wie live (Kategorien, Produktlinien, Mehr, Fußzeile mit Produktzahl),
+  Aussehen und Verhalten nach Referenz:
+  - Desktop: Hover über "Produkte" öffnet, Verlassen von Header und Panel schließt nach 150 ms.
+    Klick oder Enter hält offen; schließen mit zweitem Klick, Esc, Klick auf die abgedunkelte Seite
+    oder wenn der Fokus das Menü verlässt.
+  - Mobil unter 760 px: Menü-Knopf öffnet dasselbe Panel, am Bildschirm fixiert, scrollt in sich,
+    die Seite dahinter scrollt nicht mit.
+  - Geschlossen ist das Panel visibility:hidden, seine Links sind nicht per Tab erreichbar.
+  Kategorien und Links der Spalte "Mehr" sind Blöcke; leere Texte fallen auf die Sprachdateien zurück.
+  Status der Produktlinien: snippets/tier-status.liquid (Theme-Einstellungen > Produktlinien).
+{%- endcomment -%}
+{%- liquid
+  assign locale_prefix = ''
+  unless localization.language.iso_code == 'de'
+    assign locale_prefix = '/' | append: localization.language.iso_code
+  endunless
 
-      {%- comment -%} Logo {%- endcomment -%}
-      <a href="{{ routes.root_url }}" class="site-nav__logo" aria-label="{{ shop.name }} – {{ 'nav.logo_aria' | t }}">
+  assign warranty_url = locale_prefix | append: '/pages/ueber-uns'
+  if pages['garantie'].url != blank
+    assign warranty_url = pages['garantie'].url
+  endif
+
+  assign cat_blocks = section.blocks | where: 'type', 'category'
+  assign link_blocks = section.blocks | where: 'type', 'link'
+-%}
+
+<div class="c-hdr-wrap c-scope" id="site-header" data-header>
+  <header class="c-hdr">
+    <div class="c-hdr__side">
+      <a href="{{ routes.root_url }}" class="c-hdr__logo c-focus" aria-label="{{ shop.name }}, {{ 'nav.logo_aria' | t }}">
         {%- if section.settings.logo != blank -%}
-          <img src="{{ section.settings.logo | img_url: '200x' }}" alt="{{ shop.name }}" loading="eager">
+          {%- liquid
+            assign logo = section.settings.logo
+            assign logo_w = 120
+            if logo.height > 0
+              assign logo_w = logo.width | times: 36 | divided_by: logo.height
+            endif
+          -%}
+          <img src="{{ logo | image_url: width: 400 }}" alt="{{ shop.name }}" width="{{ logo_w }}" height="36" class="c-hdr__logo-img" loading="eager">
         {%- else -%}
-          <span style="font-size:18px; font-weight:700; color:var(--fg-primary); letter-spacing:var(--tracking-logo);">{{ shop.name }}</span>
+          <span class="c-hdr__logo-text">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-
-      {%- comment -%} Desktop links {%- endcomment -%}
-      <ul class="site-nav__links" role="list">
-        <li>
-          <button
-            type="button"
-            class="site-nav__link"
-            id="mega-trigger"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="mega-menu"
-          >
-            {{ 'nav.products' | t }}
-            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'expand_more' %}</span>
-          </button>
-        </li>
-        <li><a href="{{ locale_prefix }}/pages/ueber-uns" class="site-nav__link">{{ 'nav.about' | t }}</a></li>
-        <li><a href="{{ locale_prefix }}/pages/support" class="site-nav__link">{{ 'nav.support' | t }}</a></li>
-      </ul>
-
-      {%- comment -%} Right side {%- endcomment -%}
-      <div class="site-nav__right">
-        {%- comment -%} Language switcher via Shopify Localization API {%- endcomment -%}
-        {%- if localization.available_languages.size > 1 -%}
-          <div class="site-nav__lang" aria-label="{{ 'nav.lang_switcher_aria' | t }}">
-            {%- for language in localization.available_languages -%}
-              {%- if language.iso_code == localization.language.iso_code -%}
-                <span class="text-amber" style="font-size:12px;letter-spacing:0.10em;font-weight:600;">{{ language.iso_code | upcase }}</span>
-              {%- else -%}
-                <span class="fg-ghost">|</span>
-                {%- form 'localization' -%}
-                  <input type="hidden" name="locale_code" value="{{ language.iso_code }}">
-                  {%- assign current_path = request.path -%}
-                  {%- assign path_parts = current_path | split: '/' -%}
-                  {%- assign first_part = path_parts[1] -%}
-                  {%- assign is_locale_prefix = false -%}
-                  {%- for lang in localization.available_languages -%}
-                    {%- if lang.iso_code == first_part -%}
-                      {%- assign is_locale_prefix = true -%}
-                    {%- endif -%}
-                  {%- endfor -%}
-                  {%- if is_locale_prefix -%}
-                    {%- assign stripped_path = current_path | remove_first: '/' | remove_first: first_part -%}
-                    {%- if stripped_path == blank -%}{%- assign stripped_path = '/' -%}{%- endif -%}
-                  {%- else -%}
-                    {%- assign stripped_path = current_path -%}
-                  {%- endif -%}
-                  {%- if language.iso_code == 'de' -%}
-                    {%- assign return_path = stripped_path -%}
-                  {%- else -%}
-                    {%- assign return_path = '/' | append: language.iso_code | append: stripped_path -%}
-                  {%- endif -%}
-                  <input type="hidden" name="return_to" value="{{ return_path }}">
-                  <button
-                    type="submit"
-                    class="fg-mid"
-                    style="background:none;border:none;font-size:12px;letter-spacing:0.10em;cursor:pointer;padding:0;"
-                    aria-label="{{ 'nav.switch_lang_aria' | t: lang: language.endonym_name }}"
-                  >{{ language.iso_code | upcase }}</button>
-                {%- endform -%}
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-
-        {%- comment -%} Cart — opens drawer {%- endcomment -%}
-        <button
-          type="button"
-          onclick="openCartDrawer()"
-          aria-label="{{ 'nav.cart_aria' | t: count: cart.item_count }}"
-          style="position:relative; color:var(--fg-high); display:flex; align-items:center; background:none; border:none;"
-        >
-          <span class="material-symbols-outlined" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'shopping_bag' %}</span>
-          <span
-            data-cart-count
-            style="position:absolute; top:-6px; right:-6px; width:16px; height:16px; border-radius:50%; background:var(--color-amber); color:#141210; font-size:9px; font-weight:700; display:{% if cart.item_count > 0 %}flex{% else %}none{% endif %}; align-items:center; justify-content:center;"
-          >{{ cart.item_count }}</span>
-        </button>
-
-        {%- comment -%} Mobile burger {%- endcomment -%}
-        <button
-          type="button"
-          class="site-nav__burger"
-          id="mobile-menu-toggle"
-          aria-label="{{ 'nav.menu_open_aria' | t }}"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <span class="material-symbols-outlined" style="font-size:24px;" aria-hidden="true">{% render 'icon', name: 'menu', class: 'icon--closed' %}{% render 'icon', name: 'close', class: 'icon--open' %}</span>
-        </button>
-      </div>
     </div>
 
-    {%- comment -%} Mobile nav {%- endcomment -%}
-    <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
-      <button type="button" class="mobile-nav__link" id="mobile-mega-trigger" aria-haspopup="true" aria-expanded="false">
-        {{ 'nav.products' | t }}
-        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">{% render 'icon', name: 'expand_more' %}</span>
+    <nav class="c-hdr__nav" aria-label="{{ 'nav.aria_label' | t }}">
+      <button type="button" class="c-hdr__trigger c-focus" id="mega-trigger" aria-expanded="false" aria-controls="mega-menu" data-mega-trigger>
+        <span class="c-hdr__trigger-label">{{ 'nav.products' | t }}</span>
+        <svg class="c-hdr__chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <a href="{{ locale_prefix }}/pages/ueber-uns" class="mobile-nav__link">{{ 'nav.about' | t }}</a>
-      <a href="{{ locale_prefix }}/pages/support" class="mobile-nav__link">{{ 'nav.support' | t }}</a>
+      <a href="{{ locale_prefix }}/pages/ueber-uns" class="c-hdr__link c-focus">{{ 'nav.about' | t }}</a>
+      <a href="{{ locale_prefix }}/pages/support" class="c-hdr__link c-focus">{{ 'nav.support' | t }}</a>
+    </nav>
+
+    <div class="c-hdr__side c-hdr__side--end">
+      <div class="c-hdr__lang">{% render 'lang-switch' %}</div>
+      <button type="button" class="c-hdr__icon-btn c-focus" onclick="openCartDrawer()" aria-label="{{ 'nav.cart_aria' | t: count: cart.item_count }}">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="c-hdr__bag"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-cart-count class="c-hdr__count" style="display:{% if cart.item_count > 0 %}flex{% else %}none{% endif %};">{{ cart.item_count }}</span>
+      </button>
+      <button type="button" class="c-hdr__icon-btn c-hdr__burger c-focus" aria-label="{{ 'nav.menu_open_aria' | t }}" aria-expanded="false" aria-controls="mega-menu" data-mega-burger>
+        <svg class="c-hdr__burger-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg class="c-hdr__burger-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  {%- comment -%} MEGA MENU {%- endcomment -%}
-  <div id="mega-menu" class="mega-menu" role="menu" aria-hidden="true" aria-labelledby="mega-trigger">
-    <div class="container">
-      <div class="mega-menu__grid">
+  <div id="mega-menu" class="c-mega" data-mega>
+    <div class="c-mega__cols">
 
-        {%- comment -%}
-          Column 1: Kategorien
-          Eine Kategorie ist ein echter Link, sobald ihre Collection
-          mindestens ein storefront-sichtbares Produkt enthält — sonst
-          "Demnächst". Drafts sind in Liquid nicht sichtbar und zählen
-          damit korrekterweise nicht mit. all_products_count statt
-          products_count, weil letzteres filterabhängig ist.
-          Collections: smart-bulbs, filament, panels, ceiling-lights, tri-proof,
-                       tier-classic, tier-classic-plus, tier-smart, tier-smart-plus
-        {%- endcomment -%}
-        <div>
-          <p class="mega-menu__col-label">{{ 'nav.mega.col_categories' | t }}</p>
-          <div class="mega-menu__categories">
-
-            {%- comment -%} Smart Bulbs {%- endcomment -%}
-            {%- if collections['smart-bulbs'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/smart-bulbs" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
-                <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'lightbulb' %}</span>
+      {%- comment -%} Spalte 1: Kategorien {%- endcomment -%}
+      <div class="c-mega__col c-mega__col--cats">
+        <span class="c-mega__label">{{ 'nav_c.col_categories' | t }}</span>
+        <div class="c-mega__cats">
+          {%- for block in cat_blocks -%}
+            {%- liquid
+              assign col = block.settings.collection
+              assign handle = col.handle
+              assign title = block.settings.title
+              assign sub = block.settings.subline
+              case handle
+                when 'smart-bulbs'
+                  assign def_title = 'nav_c.cat_smart_bulbs' | t
+                  assign def_sub = 'nav_c.cat_smart_bulbs_sub' | t
+                when 'filament'
+                  assign def_title = 'nav_c.cat_filament' | t
+                  assign def_sub = 'nav_c.cat_filament_sub' | t
+                when 'panels'
+                  assign def_title = 'nav_c.cat_panels' | t
+                  assign def_sub = 'nav_c.cat_panels_sub' | t
+                when 'ceiling-lights'
+                  assign def_title = 'nav_c.cat_ceiling' | t
+                  assign def_sub = 'nav_c.cat_ceiling_sub' | t
+                when 'tri-proof'
+                  assign def_title = 'nav_c.cat_triproof' | t
+                  assign def_sub = ''
+                else
+                  assign def_title = col.title
+                  assign def_sub = ''
+              endcase
+              if title == blank
+                assign title = def_title
+              endif
+              if sub == blank
+                assign sub = def_sub
+              endif
+              assign img = block.settings.image
+              if img == blank
+                assign img = col.featured_image
+              endif
+              assign is_live = false
+              if col != blank and col.all_products_count > 0 and block.settings.soon == false
+                assign is_live = true
+              endif
+            -%}
+            {%- if is_live -%}
+              <a href="{{ col.url }}" class="c-mega__cat mm-item c-focus" {{ block.shopify_attributes }}>
+                <span class="c-mega__cat-img">
+                  {%- if img != blank -%}
+                    {{ img | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 64, height: 64 }}
+                  {%- endif -%}
                 </span>
-                <div>
-                  <p class="mega-menu__cat-name">Smart Bulbs</p>
-                </div>
+                <span class="c-mega__cat-text">
+                  <span class="c-mega__cat-name">{{ title }}</span>
+                  {%- if sub != blank -%}<span class="c-mega__sub">{{ sub }}</span>{%- endif -%}
+                </span>
               </a>
             {%- else -%}
-              <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
-                <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:22px;" aria-hidden="true">{% render 'icon', name: 'lightbulb' %}</span>
+              <div class="c-mega__cat c-mega__cat--soon" aria-disabled="true" {{ block.shopify_attributes }}>
+                <span class="c-mega__cat-img c-mega__cat-img--outline">
+                  <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 9.5v5"/><path d="M17.5 9.5v5"/></svg>
                 </span>
-                <div>
-                  <p class="mega-menu__cat-name">Smart Bulbs <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                </div>
+                <span class="c-mega__cat-text c-mega__cat-text--soon">
+                  <span class="c-mega__cat-name">{{ title }}</span>
+                  <span class="c-mega__soon">{{ 'general.coming_soon' | t }}</span>
+                </span>
               </div>
             {%- endif -%}
-
-            {%- comment -%} Filament {%- endcomment -%}
-            {%- if collections['filament'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/filament" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
-                <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'emoji_objects' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Filament</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
-                <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'emoji_objects' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Filament <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} Panels {%- endcomment -%}
-            {%- if collections['panels'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/panels" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
-                <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'grid_on' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Panels</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
-                <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'grid_on' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Panels <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} Ceiling Lights {%- endcomment -%}
-            {%- if collections['ceiling-lights'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/ceiling-lights" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
-                <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'light_mode' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Ceiling Lights</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
-                <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'light_mode' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Ceiling Lights <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} Tri-Proof {%- endcomment -%}
-            {%- if collections['tri-proof'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/tri-proof" class="mega-menu__cat-tile" onclick="closeMegaMenu()">
-                <span class="mega-menu__cat-icon">
-                  <span class="material-symbols-outlined text-amber" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'fluorescent' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Tri-Proof</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__cat-tile mega-menu__cat-tile--disabled" aria-disabled="true">
-                <span class="mega-menu__cat-icon mega-menu__cat-icon--disabled">
-                  <span class="material-symbols-outlined fg-minimal" style="font-size:19px;" aria-hidden="true">{% render 'icon', name: 'fluorescent' %}</span>
-                </span>
-                <div>
-                  <p class="mega-menu__cat-name">Tri-Proof <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                </div>
-              </div>
-            {%- endif -%}
-          </div>
-        </div>
-
-        {%- comment -%}
-          Column 2: Tiers
-          A tier is a real link when a product carries the matching tag
-          (tier-classic, tier-classic-plus, tier-smart, tier-smart-plus);
-          otherwise it shows "coming soon".
-        {%- endcomment -%}
-        <div>
-          <p class="mega-menu__col-label">{{ 'nav.mega.col_tiers' | t }}</p>
-          <div class="mega-menu__tiers">
-
-            {%- comment -%} CLASSIC {%- endcomment -%}
-            {%- if collections['tier-classic'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/tier-classic" class="mega-menu__tier-row" onclick="closeMegaMenu()">
-                <span class="mega-menu__tier-num">01</span>
-                <div>
-                  <p class="mega-menu__tier-name">CLASSIC</p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.classic_desc' | t }}</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__tier-row mega-menu__tier-row--disabled" aria-disabled="true">
-                <span class="mega-menu__tier-num mega-menu__tier-num--disabled">01</span>
-                <div>
-                  <p class="mega-menu__tier-name">CLASSIC <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.classic_desc' | t }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} CLASSIC+ {%- endcomment -%}
-            {%- if collections['tier-classic-plus'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/tier-classic-plus" class="mega-menu__tier-row" onclick="closeMegaMenu()">
-                <span class="mega-menu__tier-num">02</span>
-                <div>
-                  <p class="mega-menu__tier-name">CLASSIC+</p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.classic_plus_desc' | t }}</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__tier-row mega-menu__tier-row--disabled" aria-disabled="true">
-                <span class="mega-menu__tier-num mega-menu__tier-num--disabled">02</span>
-                <div>
-                  <p class="mega-menu__tier-name">CLASSIC+ <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.classic_plus_desc' | t }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} SMART {%- endcomment -%}
-            {%- if collections['tier-smart'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/tier-smart" class="mega-menu__tier-row mega-menu__tier-row--smart" onclick="closeMegaMenu()">
-                <span class="mega-menu__tier-num">03</span>
-                <div>
-                  <p class="mega-menu__tier-name">SMART</p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.smart_desc' | t }}</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__tier-row mega-menu__tier-row--disabled" aria-disabled="true">
-                <span class="mega-menu__tier-num mega-menu__tier-num--disabled">03</span>
-                <div>
-                  <p class="mega-menu__tier-name">SMART <span class="soon-pill">{{ 'general.coming_soon' | t }}</span></p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.smart_desc' | t }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- comment -%} SMART+ {%- endcomment -%}
-            {%- if collections['tier-smart-plus'].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/tier-smart-plus" class="mega-menu__tier-row mega-menu__tier-row--smart" onclick="closeMegaMenu()">
-                <span class="mega-menu__tier-num">04</span>
-                <div>
-                  <p class="mega-menu__tier-name">SMART+</p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.smart_plus_desc' | t }}</p>
-                </div>
-              </a>
-            {%- else -%}
-              <div class="mega-menu__tier-row mega-menu__tier-row--disabled" aria-disabled="true">
-                <span class="mega-menu__tier-num mega-menu__tier-num--disabled">04</span>
-                <div>
-                  <p class="mega-menu__tier-name">SMART+ <span class="soon-pill">{{ 'general.smart_plus_launch' | t }}</span></p>
-                  <p class="mega-menu__tier-desc">{{ 'nav.mega.smart_plus_desc' | t }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-          </div>
-        </div>
-
-        {%- comment -%} Column 3: Quick links {%- endcomment -%}
-        <div class="mega-menu__quick">
-          <p class="mega-menu__col-label">{{ 'nav.mega.col_more' | t }}</p>
-          <nav aria-label="{{ 'nav.mega.quick_nav_aria' | t }}">
-            <a href="{{ locale_prefix }}/collections/all" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'star' %}</span>
-              {{ 'nav.mega.bestseller' | t }}
-            </a>
-            <a href="{{ locale_prefix }}/pages/support" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'info' %}</span>
-              {{ 'nav.mega.smart_home_guide' | t }}
-            </a>
-            <a href="{{ locale_prefix }}/pages/support" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'help_outline' %}</span>
-              {{ 'nav.support' | t }}
-            </a>
-            <a href="{{ locale_prefix }}/pages/ueber-uns" class="mega-menu__quick-link" onclick="closeMegaMenu()">
-              <span class="material-symbols-outlined" style="font-size:15px; color:rgba(232,160,96,0.50);" aria-hidden="true">{% render 'icon', name: 'verified' %}</span>
-              {{ 'nav.mega.warranty_link' | t }}
-            </a>
-          </nav>
+          {%- endfor -%}
         </div>
       </div>
 
-      {%- comment -%} Mega footer {%- endcomment -%}
-      <div class="mega-menu__footer">
-        <a href="{{ locale_prefix }}/collections/all" class="mega-menu__view-all" onclick="closeMegaMenu()">
-          {{ 'nav.mega.view_all' | t }}
-          <span class="material-symbols-outlined text-amber" style="font-size:15px;" aria-hidden="true">{% render 'icon', name: 'arrow_forward' %}</span>
+      {%- comment -%} Spalte 2: Produktlinien (fest), Status aus den Theme-Einstellungen {%- endcomment -%}
+      <div class="c-mega__col c-mega__col--tiers">
+        <span class="c-mega__label">{{ 'nav_c.col_tiers' | t }}</span>
+        <div class="c-mega__tiers">
+          {%- assign tier_slugs = 'classic,classic_plus,smart,smart_plus' | split: ',' -%}
+          {%- assign tier_names = 'CLASSIC,CLASSIC+,SMART,SMART+' | split: ',' -%}
+          {%- assign tier_handles = 'tier-classic,tier-classic-plus,tier-smart,tier-smart-plus' | split: ',' -%}
+          {%- for slug in tier_slugs -%}
+            {%- capture status -%}{% render 'tier-status', tier: slug %}{%- endcapture -%}
+            {%- assign status = status | strip -%}
+            {%- assign idx = forloop.index0 -%}
+            {%- assign dots_on = forloop.index -%}
+            {%- assign sub_key = 'nav_c.tier_' | append: slug | append: '_sub' -%}
+            {%- capture tier_inner -%}
+              <span class="c-dots{% if status != 'active' %} c-dots--muted{% endif %}" aria-hidden="true">
+                {%- for d in (1..4) -%}<span{% if d <= dots_on %} class="is-on"{% endif %}></span>{%- endfor -%}
+              </span>
+              <span class="c-mega__tier-text">
+                <span class="c-mega__tier-name">{{ tier_names[idx] }}</span>
+                <span class="c-mega__sub">
+                  {%- if status == 'launch' -%}{{ 'general.smart_plus_launch' | t }}{%- elsif status == 'soon' -%}{{ 'general.coming_soon' | t }}{%- else -%}{{ sub_key | t }}{%- endif -%}
+                </span>
+              </span>
+            {%- endcapture -%}
+            {%- if status == 'active' -%}
+              <a href="{{ locale_prefix }}/collections/{{ tier_handles[idx] }}" class="c-mega__tier mm-item c-focus{% if slug == 'smart' %} c-mega__tier--framed{% endif %}">{{ tier_inner }}</a>
+            {%- else -%}
+              <div class="c-mega__tier c-mega__tier--muted" aria-disabled="true">{{ tier_inner }}</div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Spalte 3: Mehr {%- endcomment -%}
+      <div class="c-mega__col c-mega__col--more">
+        <span class="c-mega__label">{{ 'nav_c.col_more' | t }}</span>
+        <div class="c-mega__more">
+          {%- for block in link_blocks -%}
+            {%- liquid
+              assign l_label = block.settings.label
+              assign l_url = block.settings.url
+              case block.settings.preset
+                when 'bestseller'
+                  assign d_label = 'nav.mega.bestseller' | t
+                  assign d_url = locale_prefix | append: '/collections/all?sort_by=best-selling'
+                when 'guide'
+                  assign d_label = 'nav.mega.smart_home_guide' | t
+                  assign d_url = locale_prefix | append: '/pages/support'
+                when 'support'
+                  assign d_label = 'nav.support' | t
+                  assign d_url = locale_prefix | append: '/pages/support'
+                when 'warranty'
+                  assign d_label = 'nav.mega.warranty_link' | t
+                  assign d_url = warranty_url
+                when 'about'
+                  assign d_label = 'nav.about' | t
+                  assign d_url = locale_prefix | append: '/pages/ueber-uns'
+                else
+                  assign d_label = ''
+                  assign d_url = ''
+              endcase
+              if l_label == blank
+                assign l_label = d_label
+              endif
+              if l_url == blank
+                assign l_url = d_url
+              endif
+            -%}
+            {%- if l_label != blank and l_url != blank -%}
+              <a href="{{ l_url }}" class="c-mega__more-link mm-item c-focus{% if block.settings.mobile_only %} c-mega__more-link--mobile{% endif %}" {{ block.shopify_attributes }}>{{ l_label }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Highlight-Kachel: ab 1180 px und mobil sichtbar {%- endcomment -%}
+      {%- if section.settings.highlight_enabled -%}
+        {%- liquid
+          assign hl_eyebrow = section.settings.highlight_eyebrow
+          if hl_eyebrow == blank
+            assign hl_eyebrow = 'nav_c.highlight_eyebrow' | t
+          endif
+          assign hl_heading = section.settings.highlight_heading
+          if hl_heading == blank
+            assign hl_heading = 'nav_c.highlight_heading_html' | t
+          endif
+          assign hl_url = section.settings.highlight_link | default: '/collections/smart-bulbs'
+        -%}
+        <a href="{{ hl_url }}" class="c-mega__highlight c-focus">
+          {%- if section.settings.highlight_image != blank -%}
+            {{ section.settings.highlight_image | image_url: width: 900 | image_tag: alt: section.settings.highlight_image_alt, loading: 'lazy', sizes: '(min-width: 1180px) 300px, 100vw', widths: '400, 600, 900', class: 'c-cover', style: '--pos: 62% 50%' }}
+          {%- endif -%}
+          <span class="c-mega__highlight-shade" aria-hidden="true"></span>
+          <span class="c-mega__highlight-text">
+            <span class="c-mega__highlight-eyebrow">{{ hl_eyebrow }}</span>
+            <span class="c-mega__highlight-heading">{{ hl_heading }}</span>
+          </span>
         </a>
-        <p style="font-size:13px; color:var(--fg-minimal);">
-          {{ 'nav.mega.product_count' | t: count: collections.all.products_count }}
-        </p>
-      </div>
+      {%- endif -%}
+    </div>
+
+    <div class="c-mega__foot">
+      <a href="{{ locale_prefix }}/collections/all" class="c-mega__all c-focus">
+        {{ 'nav.mega.view_all' | t }}
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+      <span class="c-mega__count">{{ 'nav_c.product_count' | t: count: collections.all.all_products_count }}</span>
+      <div class="c-mega__lang-mobile">{% render 'lang-switch' %}</div>
     </div>
   </div>
-</header>
+
+  <div class="c-mega-shade" data-mega-shade aria-hidden="true"></div>
+</div>
+
+<style>
+  .c-hdr-wrap { position: sticky; top: 0; z-index: 50; }
+  .c-hdr {
+    position: relative; z-index: 3; display: flex; align-items: center;
+    padding: 14px var(--c-gutter); background: var(--c-page);
+  }
+  .c-hdr__side { flex: 1 1 0; display: flex; align-items: center; min-width: 0; }
+  .c-hdr__side--end { justify-content: flex-end; gap: 4px; }
+  .c-hdr__logo { display: flex; align-items: center; min-height: 44px; }
+  .c-hdr__logo-img { display: block; height: 36px; width: auto; }
+  .c-hdr__logo-text { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--c-text); }
+  .c-hdr__nav { flex: 0 1 auto; display: flex; align-items: center; gap: 36px; font-weight: 500; white-space: nowrap; }
+  .c-hdr__trigger {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0;
+    border: 0; background: none; color: var(--c-text); font: inherit; font-weight: 500; cursor: pointer;
+  }
+  .c-hdr__trigger-label { padding: 8px 0 6px; border-bottom: 2px solid transparent; transition: border-color 0.2s ease; }
+  .c-hdr__chevron { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+  .c-hdr-wrap.is-open .c-hdr__trigger-label { border-bottom-color: var(--c-accent); }
+  .c-hdr-wrap.is-open .c-hdr__chevron { transform: rotate(180deg); }
+  .c-hdr__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-text); text-decoration: none; }
+  .c-hdr__link:hover, .c-hdr__trigger:hover { color: #fff; }
+  .c-hdr__icon-btn {
+    position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--c-text); cursor: pointer;
+  }
+  .c-hdr__icon-btn svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .c-hdr__count {
+    position: absolute; top: 4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+    align-items: center; justify-content: center; background: var(--c-text); color: var(--c-on-accent);
+    font-size: 10px; font-weight: 700; line-height: 1;
+  }
+  .c-hdr__burger { display: none; margin-left: 4px; }
+  .c-hdr__burger-close { position: absolute; opacity: 0; transition: opacity 0.15s ease; }
+  .c-hdr__burger-open { transition: opacity 0.15s ease; }
+  .c-hdr-wrap.is-open .c-hdr__burger-open { opacity: 0; }
+  .c-hdr-wrap.is-open .c-hdr__burger-close { opacity: 1; }
+
+  /* Sprachumschalter */
+  .c-lang { display: flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+  .c-lang__form { display: contents; }
+  .c-lang__item {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px;
+    padding: 0; border: 0; background: none; font: inherit; color: var(--c-text-3); cursor: pointer; text-decoration: none;
+  }
+  .c-lang__item:hover { color: var(--c-text); }
+  .c-lang__item--active { color: var(--c-text); font-weight: 600; cursor: default; }
+  .c-lang__sep { flex: none; width: 1px; height: 14px; background: rgba(246, 243, 238, 0.28); }
+  .c-hdr__lang { margin-right: 8px; }
+
+  /* Panel */
+  .c-mega {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 2;
+    padding: clamp(20px, 2.2vw, 32px) var(--c-gutter) clamp(12px, 1.4vw, 20px);
+    border-top: 1px solid var(--c-line); background: var(--c-page);
+    box-shadow: 0 32px 48px -24px rgba(0, 0, 0, 0.75);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .c-hdr-wrap.is-open .c-mega { visibility: visible; opacity: 1; transform: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s; }
+  .c-mega-shade {
+    position: fixed; inset: 0; z-index: 1; background: var(--c-shade);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .c-hdr-wrap.is-open .c-mega-shade { opacity: 1; pointer-events: auto; }
+
+  .c-mega__cols { display: flex; flex-wrap: wrap; align-items: stretch; gap: 28px clamp(20px, 2.4vw, 40px); }
+  .c-mega__col { display: flex; flex-direction: column; gap: 10px; }
+  .c-mega__col--cats { flex: 5 1 420px; margin: 0 -8px; }
+  .c-mega__col--tiers { flex: 3 1 278px; margin: 0 -12px; }
+  .c-mega__col--more { flex: 2 1 164px; margin: 0 -12px; }
+  .c-mega__label { padding: 0 8px; font-size: 14px; color: var(--c-text-3); }
+  .c-mega__col--tiers .c-mega__label, .c-mega__col--more .c-mega__label { padding: 0 12px; }
+  .mm-item { transition: background-color 0.15s ease; }
+  .mm-item:hover { background-color: var(--c-panel); }
+
+  .c-mega__cats { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .c-mega__cat {
+    flex: 1 1 46%; display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 14px;
+    color: var(--c-text); text-decoration: none;
+  }
+  .c-mega__cat--soon { color: var(--c-text-3); }
+  .c-mega__cat-img { flex: none; width: 56px; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--c-card); }
+  .c-mega__cat-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 15%; }
+  .c-mega__cat-img--outline {
+    display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--c-line);
+  }
+  .c-mega__cat-img--outline svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .c-mega__cat-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .c-mega__cat-text--soon { align-items: flex-start; gap: 4px; }
+  .c-mega__cat-name { font-weight: 600; line-height: 1.3; }
+  .c-mega__sub { font-size: 14px; color: var(--c-text-3); }
+  .c-mega__soon {
+    padding: 2px 8px; border-radius: 999px; background: rgba(246, 243, 238, 0.1);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  }
+
+  .c-mega__tiers { display: flex; flex-direction: column; gap: 4px; }
+  .c-mega__tier {
+    display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 8px 12px;
+    border: 1px solid transparent; border-radius: 12px; color: var(--c-text); text-decoration: none;
+  }
+  .c-mega__tier--framed { border-color: var(--c-line); }
+  .c-mega__tier--muted { color: var(--c-text-3); }
+  .c-mega__tier-text { display: flex; flex-direction: column; min-width: 0; }
+  .c-mega__tier-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.3; }
+
+  .c-mega__more { display: flex; flex-direction: column; }
+  .c-mega__more-link {
+    display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px;
+    color: var(--c-text); text-decoration: none;
+  }
+  .c-mega__more-link--mobile { display: none; }
+
+  .c-mega__highlight {
+    position: relative; flex: 3 1 200px; min-height: clamp(168px, 15.3vw, 220px);
+    border-radius: var(--c-radius); overflow: hidden; background: var(--c-card); color: var(--c-text); text-decoration: none;
+  }
+  .c-mega__highlight-shade { position: absolute; inset: 30% 0 0 0; background: linear-gradient(to top, rgba(8, 6, 5, 0.86), rgba(8, 6, 5, 0)); }
+  .c-mega__highlight-text { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; }
+  .c-mega__highlight-eyebrow { font-size: 14px; color: var(--c-on-image); }
+  .c-mega__highlight-heading { font-family: var(--font-display); font-size: clamp(18px, 1.4vw, 20px); font-weight: 600; line-height: 1.2; }
+
+  .c-mega__foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px;
+    margin-top: clamp(16px, 1.7vw, 24px); padding-top: 8px; border-top: 1px solid var(--c-line);
+  }
+  .c-mega__all { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--c-text); font-weight: 500; text-decoration: none; }
+  .c-mega__all svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .c-mega__count { font-size: 14px; color: var(--c-text-3); }
+  .c-mega__lang-mobile { display: none; flex: 1 0 100%; margin-left: -8px; }
+
+  /* Highlight zwischen 760 und 1179 px ausblenden */
+  @media (min-width: 760px) and (max-width: 1179px) { .c-mega__highlight { display: none; } }
+
+  /* Mobil */
+  @media (max-width: 759px) {
+    .c-hdr__nav, .c-hdr__lang { display: none; }
+    .c-hdr__burger { display: inline-flex; }
+    .c-mega {
+      position: fixed; top: var(--mega-top, 72px); bottom: 0; overflow-y: auto; overscroll-behavior: contain;
+      box-shadow: none;
+    }
+    .c-mega__cat { flex-basis: 100%; }
+    .c-mega__cat-img { width: 64px; }
+    .c-mega__more-link--mobile { display: flex; }
+    .c-mega__highlight { flex-basis: 100%; min-height: 168px; }
+    .c-mega__lang-mobile { display: block; }
+  }
+  html.c-scroll-lock, html.c-scroll-lock body { overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-mega, .c-hdr-wrap.is-open .c-mega, .c-mega-shade, .c-hdr__chevron, .c-hdr__burger-open, .c-hdr__burger-close { transition: none; transform: none; }
+  }
+</style>
 
 <script>
-  (function() {
-    var trigger = document.getElementById('mega-trigger');
-    var menu = document.getElementById('mega-menu');
-    var header = document.getElementById('site-header');
-    var mobileToggle = document.getElementById('mobile-menu-toggle');
-    var mobileNav = document.getElementById('mobile-nav');
-    var mobileMegaTrigger = document.getElementById('mobile-mega-trigger');
+  (function () {
+    var wrap = document.querySelector('[data-header]');
+    if (!wrap) return;
+    var trigger = wrap.querySelector('[data-mega-trigger]');
+    var burger = wrap.querySelector('[data-mega-burger]');
+    var shade = wrap.querySelector('[data-mega-shade]');
+    var panel = wrap.querySelector('[data-mega]');
+    var mode = 'off';            // off | hover | pin
+    var opener = null;           // Button, der zuletzt geöffnet hat (Fokus-Rückgabe)
     var closeTimer = null;
+    var mobile = window.matchMedia('(max-width: 759px)');
 
-    function openMega() {
+    function setState(next, by) {
       clearTimeout(closeTimer);
-      menu.classList.add('is-open');
-      menu.setAttribute('aria-hidden', 'false');
-      trigger.setAttribute('aria-expanded', 'true');
-      var icon = trigger.querySelector('.material-symbols-outlined');
-      if (icon) icon.style.transform = 'rotate(180deg)';
+      mode = next;
+      var open = next !== 'off';
+      if (by) opener = by;
+      wrap.classList.toggle('is-open', open);
+      [trigger, burger].forEach(function (b) { if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+      if (open && mobile.matches) {
+        panel.style.setProperty('--mega-top', Math.max(0, wrap.querySelector('.c-hdr').getBoundingClientRect().bottom) + 'px');
+      }
+      document.documentElement.classList.toggle('c-scroll-lock', open && mobile.matches);
     }
-
-    function scheduleMegaClose() {
-      closeTimer = setTimeout(function() {
-        closeMegaMenu();
-      }, 150);
+    function close(returnFocus) {
+      if (mode === 'off') return;
+      setState('off');
+      if (returnFocus && opener) opener.focus();
     }
-
-    function cancelClose() { clearTimeout(closeTimer); }
-
-    window.closeMegaMenu = function() {
-      menu.classList.remove('is-open');
-      menu.setAttribute('aria-hidden', 'true');
-      if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      var icon = trigger && trigger.querySelector('.material-symbols-outlined');
-      if (icon) icon.style.transform = 'rotate(0deg)';
-    };
+    window.closeMegaMenu = function () { close(false); };
 
     if (trigger) {
-      trigger.addEventListener('mouseenter', openMega);
-      trigger.addEventListener('click', function() {
-        if (menu.classList.contains('is-open')) { closeMegaMenu(); } else { openMega(); }
-      });
+      trigger.addEventListener('mouseenter', function () { if (!mobile.matches && mode === 'off') setState('hover', trigger); });
+      trigger.addEventListener('click', function () { mode === 'pin' ? close(false) : setState('pin', trigger); });
     }
+    if (burger) burger.addEventListener('click', function () { mode === 'pin' ? close(false) : setState('pin', burger); });
 
-    if (header) {
-      header.addEventListener('mouseleave', scheduleMegaClose);
-      header.addEventListener('mouseenter', cancelClose);
+    // Hover-Modus: Header-Leiste und Panel halten offen; die abgedunkelte Flaeche
+    // (liegt im selben Container) oder das Verlassen des Fensters schliesst nach 150 ms.
+    function scheduleClose() {
+      if (mode !== 'hover') return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { if (mode === 'hover') setState('off'); }, 150);
     }
-
-    if (menu) {
-      menu.addEventListener('mouseenter', cancelClose);
-      menu.addEventListener('mouseleave', scheduleMegaClose);
+    function keepOpen() { clearTimeout(closeTimer); }
+    wrap.querySelector('.c-hdr').addEventListener('mouseenter', keepOpen);
+    panel.addEventListener('mouseenter', keepOpen);
+    wrap.addEventListener('mouseleave', scheduleClose);
+    if (shade) {
+      shade.addEventListener('mouseenter', scheduleClose);
+      shade.addEventListener('click', function () { close(false); });
     }
-
-    document.addEventListener('mousedown', function(e) {
-      if (menu && menu.classList.contains('is-open')) {
-        if (!header.contains(e.target)) { closeMegaMenu(); }
-      }
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mode !== 'off') { e.preventDefault(); close(true); }
     });
-
-    if (mobileToggle && mobileNav) {
-      mobileToggle.addEventListener('click', function() {
-        var open = mobileNav.classList.toggle('is-open');
-        mobileToggle.setAttribute('aria-expanded', String(open));
-        mobileNav.setAttribute('aria-hidden', String(!open));
-        // Burger/Schliessen-Icon schaltet per CSS ueber aria-expanded (base.css, Abschnitt Icons)
-        if (open) closeMegaMenu();
-      });
-    }
-
-    if (mobileMegaTrigger) {
-      mobileMegaTrigger.addEventListener('click', function() {
-        mobileNav.classList.remove('is-open');
-        openMega();
-      });
-    }
+    wrap.addEventListener('focusout', function (e) {
+      if (mode === 'off') return;
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
+    });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });
+    mobile.addEventListener('change', function () { close(false); });
   })();
 </script>
 
@@ -451,10 +481,48 @@
 {
   "name": "Header",
   "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "header", "content": "Highlight-Kachel im Mega-Menü" },
+    { "type": "checkbox", "id": "highlight_enabled", "label": "Highlight-Kachel zeigen", "default": true },
+    { "type": "image_picker", "id": "highlight_image", "label": "Bild" },
+    { "type": "text", "id": "highlight_image_alt", "label": "Alt-Text" },
+    { "type": "text", "id": "highlight_eyebrow", "label": "Zeile", "info": "Leer = Standard aus den Sprachdateien (Smart Bulbs)" },
+    { "type": "text", "id": "highlight_heading", "label": "Überschrift", "info": "Leer = Standard (16 Millionen Farben. Ohne Hub.)" },
+    { "type": "url", "id": "highlight_link", "label": "Link" }
+  ],
+  "blocks": [
     {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Logo"
+      "type": "category",
+      "name": "Kategorie",
+      "limit": 8,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Kollektion" },
+        { "type": "text", "id": "title", "label": "Name", "info": "Leer = Standardname (Sprachdateien) oder Name der Kollektion" },
+        { "type": "text", "id": "subline", "label": "Unterzeile", "info": "Sockel oder Formate, z. B. E27, E14, GU10" },
+        { "type": "image_picker", "id": "image", "label": "Bild", "info": "Leer = Hauptbild der Kollektion bzw. ihres ersten Produkts" },
+        { "type": "checkbox", "id": "soon", "label": "Status Demnächst (ohne Link)", "default": false, "info": "Ohne Haken wird die Kategorie automatisch zum Link, sobald die Kollektion Produkte hat." }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link (Spalte Mehr)",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select", "id": "preset", "label": "Vorlage", "default": "custom",
+          "options": [
+            { "value": "bestseller", "label": "Bestseller" },
+            { "value": "guide", "label": "Smart Home Guide" },
+            { "value": "support", "label": "Support" },
+            { "value": "warranty", "label": "3 Jahre Garantie" },
+            { "value": "about", "label": "Über uns" },
+            { "value": "custom", "label": "Eigener Link" }
+          ]
+        },
+        { "type": "text", "id": "label", "label": "Text", "info": "Leer = Text der Vorlage" },
+        { "type": "url", "id": "url", "label": "Ziel", "info": "Leer = Ziel der Vorlage" },
+        { "type": "checkbox", "id": "mobile_only", "label": "Nur mobil zeigen", "default": false }
+      ]
     }
   ]
 }

@@ -1,0 +1,66 @@
+{%- comment -%}
+  Produktkarte Facelift C (Startseite "Unser Sortiment", A60 "Passt dazu"; spaeter Kollektionsseite).
+  Aufruf: {% render 'product-card-c', product: product %}
+  - Freigestelltes Hauptbild auf dunkler Kachel, 15 % Innenabstand
+  - Tier-Badge oben links (Metafeld custom.tier), daneben Packungsgroesse (custom.pack_size > 1)
+  - Datenzeile: Metafeld custom.card_specs; leer = aus den Datenzeilen (Sockel, Leistung,
+    Lichtstrom, Farbtemperatur), hoechstens drei Werte
+  - Fuenf Farbpunkte nur bei Produkttyp "Smart Bulbs"
+  - Preis aus Shopify; Preis 0 = "Auf Anfrage"
+  - Energielabel von Daniel (Pflichtangabe beim Preis, EU 2019/2015), Kartenvariante
+    ohne verschachtelte Links
+{%- endcomment -%}
+{%- liquid
+  assign tier = product.metafields.custom.tier | default: ''
+  assign pack = product.metafields.custom.pack_size.value | default: product.metafields.custom.pack_size | plus: 0
+
+  assign specs_line = product.metafields.custom.card_specs | strip
+  if specs_line == blank
+    assign spec_rows = product.metafields.custom.spec_rows.value
+    assign wanted = 'sockel,plinth,base,leistung,performance,power,lichtstrom,luminous flux,farbtemperatur,color temperature,colour temperature' | split: ','
+    assign parts = ''
+    assign n = 0
+    for w in wanted
+      for spec in spec_rows
+        assign l = spec.label | downcase | strip
+        if l == w and n < 3
+          assign v = spec.value | split: ' (' | first | strip
+          if v != blank
+            assign parts = parts | append: v | append: '|'
+            assign n = n | plus: 1
+          endif
+        endif
+      endfor
+    endfor
+    assign specs_line = parts | split: '|' | join: ' · '
+  endif
+
+  assign img = product.featured_media.preview_image | default: product.featured_image
+-%}
+<a href="{{ product.url }}" class="c-card">
+  <span class="c-card__media">
+    {%- if img != blank -%}
+      {{ img | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1440px) 320px, (min-width: 760px) 25vw, 70vw', class: 'c-card__img' }}
+    {%- endif -%}
+    {%- if tier != blank or pack > 1 -%}
+      <span class="c-card__badges">
+        {%- if tier != blank -%}<span class="c-badge">{{ tier }}</span>{%- endif -%}
+        {%- if pack > 1 -%}<span class="c-badge">{{ 'card_c.pack' | t: count: pack }}</span>{%- endif -%}
+      </span>
+    {%- endif -%}
+  </span>
+  <span class="c-card__body">
+    <span class="c-card__name">{{ product.title }}</span>
+    {%- if specs_line != blank -%}<span class="c-card__specs">{{ specs_line }}</span>{%- endif -%}
+    {%- if product.type == 'Smart Bulbs' -%}
+      <span class="c-card__dots" aria-hidden="true"><span style="background:#FFB45A"></span><span style="background:#FF4D6D"></span><span style="background:#C84BFF"></span><span style="background:#3D7BFF"></span><span style="background:#2ED47A"></span></span>
+    {%- endif -%}
+    <span class="c-card__foot">
+      <span class="c-card__price">
+        {%- if product.price == 0 -%}{{ 'card_c.on_request' | t }}{%- else -%}{{ product.price | money }}{%- endif -%}
+      </span>
+      <span class="c-arrow c-arrow--accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+    </span>
+    {% render 'energy-label', product: product, variant: 'card' %}
+  </span>
+</a>

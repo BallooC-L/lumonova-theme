@@ -1,0 +1,45 @@
+{%- comment -%}
+  Sprachumschalter DE | EN (Facelift C). Logik wie bisher im Header:
+  Shopify-Localization-Formular, Ruecksprung auf dieselbe Seite in der anderen Sprache.
+  Aktive Sprache hell und fett, die andere gedaempft. Jedes Ziel mindestens 44 px hoch.
+{%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+  <div class="c-lang" role="group" aria-label="{{ 'nav.lang_switcher_aria' | t }}">
+    {%- for language in localization.available_languages -%}
+      {%- unless forloop.first -%}<span class="c-lang__sep" aria-hidden="true"></span>{%- endunless -%}
+      {%- if language.iso_code == localization.language.iso_code -%}
+        <span class="c-lang__item c-lang__item--active" aria-current="true" lang="{{ language.iso_code }}">{{ language.iso_code | upcase }}</span>
+      {%- else -%}
+        {%- form 'localization', class: 'c-lang__form' -%}
+          <input type="hidden" name="locale_code" value="{{ language.iso_code }}">
+          {%- liquid
+            assign current_path = request.path
+            assign path_parts = current_path | split: '/'
+            assign first_part = path_parts[1]
+            assign is_locale_prefix = false
+            for lang in localization.available_languages
+              if lang.iso_code == first_part
+                assign is_locale_prefix = true
+              endif
+            endfor
+            if is_locale_prefix
+              assign stripped_path = current_path | remove_first: '/' | remove_first: first_part
+              if stripped_path == blank
+                assign stripped_path = '/'
+              endif
+            else
+              assign stripped_path = current_path
+            endif
+            if language.iso_code == 'de'
+              assign return_path = stripped_path
+            else
+              assign return_path = '/' | append: language.iso_code | append: stripped_path
+            endif
+          -%}
+          <input type="hidden" name="return_to" value="{{ return_path }}">
+          <button type="submit" class="c-lang__item c-focus" lang="{{ language.iso_code }}" aria-label="{{ 'nav.switch_lang_aria' | t: lang: language.endonym_name }}">{{ language.iso_code | upcase }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

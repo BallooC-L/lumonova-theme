@@ -1,22 +1,99 @@
 {
   "sections": {
-    "main": {
-      "type": "main-index",
+    "hero": {
+      "type": "home-hero",
+      "blocks": {
+        "scene_color": {
+          "type": "scene",
+          "settings": { "image": "shopify://shop_images/Farbvielfalt_3.webp", "position": "60% 50%" }
+        },
+        "scene_evening": {
+          "type": "scene",
+          "settings": { "image": "shopify://shop_images/Familienmoment.webp", "position": "50% 50%" }
+        },
+        "scene_dinner": {
+          "type": "scene",
+          "settings": { "image": "shopify://shop_images/Romantik-Dinner_edit.webp", "position": "70% 50%" }
+        },
+        "scene_relax": {
+          "type": "scene",
+          "settings": { "image": "shopify://shop_images/Schlafzimmer-Entspannung.webp", "position": "75% 50%" }
+        },
+        "scene_accents": {
+          "type": "scene",
+          "settings": { "image": "shopify://shop_images/Farbvielfalt.webp", "position": "60% 50%" }
+        }
+      },
+      "block_order": ["scene_color", "scene_evening", "scene_dinner", "scene_relax", "scene_accents"],
       "settings": {
-        "hero_image": "shopify://shop_images/Hero-Brand-169.webp",
-        "hero_cta_primary_url": "/collections/all",
-        "hero_ghost_tier": "auto",
-        "atmosphere_img_1": "shopify://shop_images/Familienmoment.webp",
-        "atmosphere_img_2": "shopify://shop_images/Romantik-Dinner_edit.webp",
-        "atmosphere_img_3": "shopify://shop_images/Schlafzimmer-Entspannung.webp",
-        "atmosphere_img_4": "shopify://shop_images/Filament_Atmo.webp",
-        "atmosphere_img_5": "shopify://shop_images/Office_Atmo.webp",
-        "atmosphere_img_6": "shopify://shop_images/RGB_Atmo.webp",
-        "featured_collection": ""
+        "btn1_link": "shopify://collections/smart-bulbs",
+        "btn2_link": "shopify://collections/all",
+        "autoplay": false
       }
+    },
+    "range": {
+      "type": "home-range",
+      "blocks": {
+        "tab_smart": {
+          "type": "tab",
+          "settings": {
+            "collection": "smart-bulbs",
+            "products": ["smart-bulb-a60-e27", "smart-bulb-a70-e27", "smart-bulb-g45-e14", "smart-bulb-gu10"]
+          }
+        },
+        "tab_classic": {
+          "type": "tab",
+          "settings": {
+            "collection": "filament",
+            "products": ["classic-filament-a60-3er-pack", "classic-filament-c35-4er-pack", "classic-filament-g95-1er-pack", "classic-home-a60-6er-pack"]
+          }
+        },
+        "tab_ceiling": {
+          "type": "tab",
+          "settings": {
+            "collection": "ceiling-lights",
+            "products": ["classic-ceiling-cr30", "classic-ceiling-cr40", "classic-panel-62-x-62", "classic-panel-30-x-120"]
+          }
+        }
+      },
+      "block_order": ["tab_smart", "tab_classic", "tab_ceiling"],
+      "settings": { "limit": 4 }
+    },
+    "rooms": {
+      "type": "home-rooms",
+      "blocks": {
+        "room_living": {
+          "type": "room",
+          "settings": { "image": "shopify://shop_images/Familienmoment.webp", "link": "shopify://collections/smart-bulbs", "position": "50% 50%" }
+        },
+        "room_dining": {
+          "type": "room",
+          "settings": { "image": "shopify://shop_images/Filament_Atmo.webp", "link": "shopify://collections/filament", "position": "50% 50%" }
+        },
+        "room_bedroom": {
+          "type": "room",
+          "settings": { "image": "shopify://shop_images/Schlafzimmer-Entspannung.webp", "link": "shopify://collections/smart-bulbs", "position": "78% 50%" }
+        },
+        "room_office": {
+          "type": "room",
+          "settings": { "image": "shopify://shop_images/Office_Atmo.webp", "link": "shopify://collections/panels", "position": "50% 30%" }
+        },
+        "room_accent": {
+          "type": "room",
+          "settings": { "image": "shopify://shop_images/RGB_Atmo.webp", "link": "shopify://collections/smart-bulbs", "position": "50% 50%" }
+        }
+      },
+      "block_order": ["room_living", "room_dining", "room_bedroom", "room_office", "room_accent"],
+      "settings": {}
+    },
+    "tiers": {
+      "type": "home-tiers",
+      "settings": { "image": "shopify://shop_images/Smart-Control.webp", "position": "72% 50%" }
+    },
+    "compat": {
+      "type": "home-compat",
+      "settings": { "image": "shopify://shop_images/Farbvielfalt.webp", "position": "62% 50%" }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["hero", "range", "rooms", "tiers", "compat"]
 }

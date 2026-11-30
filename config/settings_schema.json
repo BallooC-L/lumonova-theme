@@ -18,5 +18,47 @@
         "default": false
       }
     ]
+  },
+  {
+    "name": "Produktlinien",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Status der Stufen für Mega-Menü und Stufenleiter. Automatisch: aktiv, sobald die Kollektion der Stufe Produkte hat. SMART+ trägt fest \"Kommt 2027.\""
+      },
+      {
+        "type": "select",
+        "id": "tier_classic_status",
+        "label": "CLASSIC",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Automatisch" },
+          { "value": "active", "label": "Aktiv" },
+          { "value": "soon", "label": "Demnächst" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "tier_classic_plus_status",
+        "label": "CLASSIC+",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Automatisch" },
+          { "value": "active", "label": "Aktiv" },
+          { "value": "soon", "label": "Demnächst" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "tier_smart_status",
+        "label": "SMART",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Automatisch" },
+          { "value": "active", "label": "Aktiv" },
+          { "value": "soon", "label": "Demnächst" }
+        ]
+      }
+    ]
   }
 ]
