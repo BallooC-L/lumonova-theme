@@ -518,10 +518,10 @@
 }
 .tier-card--recommended .tier-card__cta {
   background: var(--color-amber);
-  color: #fff;
+  color: #141210;
   border-color: transparent;
 }
-.tier-card__cta:hover { background: var(--color-amber); color: #fff; border-color: transparent; }
+.tier-card__cta:hover { background: var(--color-amber); color: #141210; border-color: transparent; }
 .tier-card--recommended .tier-card__cta:hover { box-shadow: 0 0 30px rgba(232, 160, 96, 0.35); }
 
 /* ── ATMOSPHERE GRID (6 Szenen, zwei gespiegelte Reihen) ─────── */

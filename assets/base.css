@@ -140,7 +140,7 @@ body { overflow-x: hidden; }
   gap: 0.5rem;
   padding: 0.875rem 2rem;
   background: var(--color-amber);
-  color: #fff;
+  color: #141210;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: var(--tracking-btn);
@@ -184,7 +184,7 @@ body { overflow-x: hidden; }
 .btn-ghost:hover {
   background: var(--color-amber);
   border-color: transparent;
-  color: #fff;
+  color: #141210;
 }
 
 /* ── Tier pill ──────────────────────────────────────────────── */

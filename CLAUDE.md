@@ -38,6 +38,9 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
   (Commits "Add files via upload").
 - Sauber in **thematisch getrennten Commits** arbeiten (Bugs / Compliance /
   Texte / Layout), damit Einzelnes gezielt zurückgenommen werden kann.
+- **Koordination:** Vor jedem Paket die neuen Kommentare in Issue #1
+  (`gh api repos/BallooC-L/lumonova-theme/issues/1/comments`) lesen. Übergaben und
+  Fragen dort nach Vorlage. Das Repo ist öffentlich: dort nur Technik.
 
 ## Brand-Regeln (nicht verhandelbar)
 
@@ -61,8 +64,10 @@ Das Theme deployt über die **Shopify-GitHub-Integration, gebunden an `main`**
 - **Fünf Produktfamilien:** Smart Bulbs, Filament, Panels, Ceiling Lights,
   **Tri-Proof** (IP65-Feuchtraumleuchten, CLASSIC, ohne Smart-/Matter-Claims —
   dort nichts "smart" ergänzen).
-- **Amber `#E8A060`** ist die einzige Akzentfarbe. Grün `#4CAF8A` nur für
-  Checkmarks / Logo-Tagline.
+- **Amber `#E8A060`** ist die einzige Akzentfarbe, auch für Häkchen in Listen.
+  Grün `#4CAF8A` nur in der Logo-Tagline.
+- **Schrift auf Amber-Flächen ist `#141210`**, nie Weiß (Weiß auf Amber hat nur
+  rund 2,2 zu 1). Gilt für Buttons, Hover-Zustände und Badges (Leon 30.11.2026).
 - **Lichtbogen aus dem Logo:** nur im Footer-Hintergrund (Entscheidung Leon
   22.11.2026). Die frühere Regel "kein Lichtbogen" gilt weiter für alle anderen Stellen.
 - **Standort Willich (NRW)** — nicht Hamburg, nicht Berlin.
