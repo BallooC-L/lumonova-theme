@@ -114,11 +114,21 @@ Standard-Shopify-Layout: `assets/`, `config/`, `layout/`, `locales/`, `sections/
   Optionale Metafelder: `custom.key_facts` (Liste "Titel | Unterzeile", sonst
   `custom.usps`), `custom.related_products` ("Passt dazu", sonst erste
   Kategorie-Kollektion), `custom.pack_size` (Zahl, Badge ab 2), `custom.card_specs`
-  (Datenzeile der Karte). Block-Vorlage `product.blocks` (A60): RGB-Slider und
-  Szenen-Umschalter mit Setting "Darstellung" (seitenbreit), Blocktyp
-  "Kachel-Raster" (`snippets/pdp-tile-grid.liquid`, Kelvin-Kachel nutzt die
-  CCT-Hooks). Logik der dynamischen Blöcke (initRGB, initCCT, initScene) gehört dem
-  Chat für dynamische Inhalte; Facelift-Zusätze lesen nur.
+  (Datenzeile der Karte). **Shop-Status:** Das Theme liest nur `variant.available`
+  (Shop aus = Bestand 0 ohne Weiterverkauf). Nicht kaufbar: grauer Punkt und
+  deaktivierter Button, beide "Derzeit nicht verfügbar"; Preis 0 bleibt Anfrage per Mail.
+  Block-Vorlage `product.blocks` (A60): RGB-Slider nur noch seitenbreit (mobil Bild
+  oben, Bedienung darunter), Szenen-Umschalter mit Setting "Darstellung", Blocktyp
+  "Kachel-Raster" (`snippets/pdp-tile-grid.liquid`).
+- **Dynamische Blöcke (Paket 3b, nach Rückmeldung des Dynamik-Chats 30.11.2026):**
+  Kelvin-Regler mit zwei Bildebenen (`snippets/fb-cct-layers.liquid`, 2700 K unten,
+  6500 K darüber, ohne eigenes 6500-K-Bild der kühle Filter der Vorlage), Anzeige
+  ohne Tausenderpunkt. Szenen als Buttons mit `aria-pressed`. Regler: Klasse
+  `fb-range` (Feld 44 px, Spur 12 px; nicht `c-range`, die gehört der Startseite).
+  Videos nur über `snippets/fb-video-loop.liquid` + `assets/fb-video-loop.js`
+  (Hero, Banner, Bild + Text, Video-Loop): `preload="none"`, Start nahe am
+  Sichtfeld, Standbild darunter, bei reduzierter Bewegung kein Video. Logik-Änderungen
+  an initRGB/initCCT/initScene mit dem Dynamik-Chat abstimmen.
 - **Bilder** werden als `shopify://shop_images/<dateiname>` referenziert. Die
   Dateien selbst liegen in **Shopify Files (Admin)**, nicht im Repo. Dateinamen
   **nicht raten** — beim Nutzer erfragen oder er weist im Editor zu.

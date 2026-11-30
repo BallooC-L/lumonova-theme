@@ -1,0 +1,45 @@
+{%- comment -%}
+  Gemeinsames Video-Snippet (Paket 3b, L3). Eine Logik für Hero, Banner, Bild + Text und den Block Video-Loop.
+  Aufruf: render 'fb-video-loop', video: <Video-Setting>, cover: true, still: true|false, pos: '--pos: 50% 50%', poster: <Bild>
+    cover   true = füllt die Fläche (absolut, object-fit: cover), sonst im Fluss mit eigener Höhe.
+    still   true = darunter liegt das Standbild (aus dem das Video erzeugt wurde). Das Video liegt deckungsgleich
+            darüber, ist erst unsichtbar und blendet ein, sobald es läuft. Kein Sprung beim Start.
+    pos     Bildausschnitt wie beim Standbild.
+    poster  nur ohne Standbild: Poster-Attribut.
+  Regeln (assets/fb-video-loop.js): preload="none", Laden und Start erst nahe am Sichtfeld, Pause außerhalb,
+  bei prefers-reduced-motion bleibt das Standbild stehen, dekorativ (aria-hidden), mit Standbild startet das Video
+  erst, wenn das Standbild geladen ist. In Szenen mit [data-video-gate] läuft es nur, solange die Szene aktiv ist.
+  Quelle: die MP4-Fassung mit der größten Höhe bis 1080 px.
+{%- endcomment -%}
+{%- liquid
+  assign vl_src = nil
+  assign vl_h = 0
+  for s in video.sources
+    if s.mime_type == 'video/mp4' and s.height <= 1080 and s.height > vl_h
+      assign vl_src = s
+      assign vl_h = s.height
+    endif
+  endfor
+  if vl_src == nil
+    for s in video.sources
+      if s.mime_type == 'video/mp4' and vl_src == nil
+        assign vl_src = s
+      endif
+    endfor
+  endif
+  assign vl_class = 'fb-vloop'
+  if cover or still
+    assign vl_class = vl_class | append: ' c-cover fb-vloop--cover'
+  endif
+  if still
+    assign vl_class = vl_class | append: ' fb-vloop--over'
+  endif
+-%}
+{%- if vl_src != nil -%}
+  <video class="{{ vl_class }}" data-fb-video{% if still %} data-wait-still{% endif %}
+    muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
+    {%- if still != true and poster != blank %} poster="{{ poster | image_url: width: 1600 }}"{% endif -%}
+    {%- if pos != blank %} style="{{ pos }}"{% endif %}>
+    <source src="{{ vl_src.url }}" type="video/mp4">
+  </video>
+{%- endif -%}

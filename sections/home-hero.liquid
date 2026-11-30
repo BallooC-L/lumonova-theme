@@ -39,7 +39,7 @@
         assign pos = block.settings.position | default: '50% 50%'
         assign pos_style = '--pos: ' | append: pos
       -%}
-      <div class="c-hero__scene c-fade{% if forloop.first %} is-active{% endif %}" data-scene {{ block.shopify_attributes }}>
+      <div class="c-hero__scene c-fade{% if forloop.first %} is-active{% endif %}" data-scene data-video-gate {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           {%- if forloop.first -%}
             {{ block.settings.image | image_url: width: 2400 | image_tag: alt: alt, widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', preload: true, fetchpriority: 'high', loading: 'eager', class: 'c-cover', style: pos_style }}
@@ -48,7 +48,13 @@
           {%- endif -%}
         {%- endif -%}
         {%- if block.settings.video != blank -%}
-          {{ block.settings.video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, preload: 'none', class: 'c-cover c-hero__video', image_size: '2000x' }}
+          {%- liquid
+            assign has_still = false
+            if block.settings.image != blank
+              assign has_still = true
+            endif
+          -%}
+          {% render 'fb-video-loop', video: block.settings.video, cover: true, still: has_still, pos: pos_style %}
         {%- endif -%}
       </div>
     {%- endfor -%}
@@ -148,12 +154,9 @@
 
     function show(i) {
       current = i;
-      scenes.forEach(function (s, k) {
-        var on = k === i;
-        s.classList.toggle('is-active', on);
-        var v = s.querySelector('video');
-        if (v) { if (on && !reduce) { v.play().catch(function () {}); } else { v.pause(); } }
-      });
+      scenes.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      /* Videos: Start/Pause regelt assets/fb-video-loop.js (nur aktive Szene, nahe am Sichtfeld, nach dem Standbild) */
+      if (window.fbVideoLoop) window.fbVideoLoop.sync();
       thumbs.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       if (caption && thumbs[i]) caption.textContent = thumbs[i].dataset.captionText;
     }

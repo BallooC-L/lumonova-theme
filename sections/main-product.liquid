@@ -115,9 +115,12 @@
         {%- when 'banner' -%}
           {%- comment -%} Seitenbreites Banner (Facelift C): Bild, Verlauf von unten, Zeile + H2 unten links {%- endcomment -%}
           <div class="pdp-band">
+            {%- assign has_still = false -%}
             {%- if block.settings.image != blank -%}
+              {%- assign has_still = true -%}
               {{ block.settings.image | image_url: width: 2400 | image_tag: alt: block.settings.image_alt, widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'lazy', class: 'c-cover', style: '--pos: 50% 40%' }}
             {%- endif -%}
+            {%- if block.settings.video != blank -%}{% render 'fb-video-loop', video: block.settings.video, cover: true, still: has_still, pos: '--pos: 50% 40%' %}{%- endif -%}
             <div class="pdp-band__shade" aria-hidden="true"></div>
             <div class="pdp-band__text">
               {%- if block.settings.eyebrow != blank -%}<span class="pdp-band__eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
@@ -133,10 +136,13 @@
           {%- endcomment -%}
           <div class="pdp-split pdp-split--img-{{ block.settings.image_side }}">
             <div class="pdp-split__media">
+              {%- assign split_pos = '--pos: ' | append: block.settings.position -%}
+              {%- assign has_still = false -%}
               {%- if block.settings.image != blank -%}
-                {%- assign split_pos = '--pos: ' | append: block.settings.position -%}
+                {%- assign has_still = true -%}
                 {{ block.settings.image | image_url: width: 1600 | image_tag: alt: block.settings.image_alt, widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy', class: 'c-cover', style: split_pos }}
               {%- endif -%}
+              {%- if block.settings.video != blank -%}{% render 'fb-video-loop', video: block.settings.video, cover: true, still: has_still, pos: split_pos %}{%- endif -%}
             </div>
             <div class="pdp-split__text">
               {%- if block.settings.eyebrow != blank -%}<span class="c-small c-text-2">{{ block.settings.eyebrow }}</span>{%- endif -%}
@@ -171,24 +177,19 @@
                 {%- if block.settings.headline != blank -%}<h3 class="fb-headline fb-headline--sm">{{ block.settings.headline }}</h3>{%- endif -%}
               </div>
               <div class="fb-cct__stage">
-                {%- if block.settings.base_image != blank -%}
-                  <img class="fb-cct__base" src="{{ block.settings.base_image | image_url: width: 1600 }}" alt="{{ block.settings.headline | escape }}" loading="lazy">
-                {%- else -%}
-                  <div class="fb-cct__base fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
-                {%- endif -%}
-                <div class="fb-cct__veil fb-cct__veil--warm" aria-hidden="true"></div>
-                <div class="fb-cct__veil fb-cct__veil--cool" aria-hidden="true"></div>
+                {% render 'fb-cct-layers', warm: block.settings.base_image, cool: block.settings.image_cool, alt: block.settings.headline, pos: '50% 50%', sizes: '(min-width: 1200px) 1140px, 100vw', uid: block.id %}
                 <div class="fb-cct__readout" aria-hidden="true">
-                  <span class="fb-cct__kelvin">4000&thinsp;K</span>
-                  <span class="fb-cct__label">{{ 'feature_blocks.cct.neutral' | t }}</span>
+                  <span class="fb-cct__kelvin">2700&nbsp;K</span>
+                  <span class="fb-cct__label">{{ 'feature_blocks.cct.warm' | t }}</span>
                 </div>
               </div>
               <div class="fb-cct__control">
-                <span class="fb-cct__scale">2700&thinsp;K</span>
-                <input class="fb-cct__slider" type="range" min="2700" max="6500" step="100" value="4000"
+                <span class="fb-cct__scale">2700&nbsp;K</span>
+                <input class="fb-cct__slider fb-range" type="range" min="2700" max="6500" step="100" value="2700"
                        aria-label="{{ 'feature_blocks.cct.slider_aria' | t }}">
-                <span class="fb-cct__scale">6500&thinsp;K</span>
+                <span class="fb-cct__scale">6500&nbsp;K</span>
               </div>
+              <span class="fb-cct__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
             </div>
           </div>
 
@@ -196,7 +197,7 @@
           {%- if block.settings.layout == 'full' -%}
             {%- comment -%}
               Seitenbreite Variante (Facelift C): Szenen überblenden in 500 ms, Wahl über Chips unten rechts,
-              Bildunterschrift unten links wechselt mit (aria-live). Logik: initScene (unverändert).
+              Bildunterschrift unten links wechselt mit (aria-live). Logik: initScene (Paket 3b: aria-pressed statt Tabs).
             {%- endcomment -%}
             {%- comment -%} TODO Asset: In der A60-Vorlage steht hier Familienmoment, das Bild nutzt auch die Startseite (Hero, Raumkachel Wohnzimmer). Bei Gelegenheit ein eigenes Bild wählen. {%- endcomment -%}
             {%- assign first_cap = '' -%}
@@ -213,7 +214,7 @@
                     {%- if shown == 0 -%}{%- assign first_cap = block.settings[cap_k] -%}{%- endif -%}
                     {%- assign sc_alt = block.settings[alt_k] | default: block.settings[lbl_k] -%}
                     {%- assign sc_pos = '--pos: ' | append: block.settings[pos_k] -%}
-                    <div class="fb-scene__layer{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}" role="tabpanel">
+                    <div class="fb-scene__layer{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}"{% if shown > 0 %} aria-hidden="true"{% endif %}>
                       {{ block.settings[img_k] | image_url: width: 2400 | image_tag: alt: sc_alt, widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'lazy', class: 'c-cover', style: sc_pos }}
                     </div>
                     {%- assign shown = shown | plus: 1 -%}
@@ -226,15 +227,15 @@
                   {%- if block.settings.headline != blank -%}<h2 class="c-h2--image">{{ block.settings.headline }}</h2>{%- endif -%}
                   <p class="fb-scene__live" aria-live="polite">{{ first_cap }}</p>
                 </div>
-                <div class="fb-scene__tabs" role="tablist" aria-label="{{ 'feature_blocks.scene.tablist_aria' | t }}">
+                <div class="fb-scene__tabs" role="group" aria-label="{{ 'feature_blocks.scene.tablist_aria' | t }}">
                   {%- assign shown = 0 -%}
                   {%- for i in (1..4) -%}
                     {%- assign img_k = 'scene_' | append: i | append: '_image' -%}
                     {%- assign lbl_k = 'scene_' | append: i | append: '_label' -%}
                     {%- assign cap_k = 'scene_' | append: i | append: '_caption' -%}
                     {%- if block.settings[img_k] != blank -%}
-                      <button type="button" class="fb-scene__tab c-chip{% if shown == 0 %} is-active{% endif %}" role="tab" data-idx="{{ i }}" data-caption="{{ block.settings[cap_k] | escape }}"
-                              aria-selected="{% if shown == 0 %}true{% else %}false{% endif %}">{{ block.settings[lbl_k] | default: 'Szene' }}</button>
+                      <button type="button" class="fb-scene__tab c-chip{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}" data-caption="{{ block.settings[cap_k] | escape }}"
+                              aria-pressed="{% if shown == 0 %}true{% else %}false{% endif %}">{{ block.settings[lbl_k] | default: 'Szene' }}</button>
                       {%- assign shown = shown | plus: 1 -%}
                     {%- endif -%}
                   {%- endfor -%}
@@ -250,14 +251,15 @@
                   {%- if block.settings.headline != blank -%}<h3 class="fb-headline fb-headline--sm">{{ block.settings.headline }}</h3>{%- endif -%}
                 </div>
               {%- endif -%}
-              <div class="fb-scene__tabs" role="tablist" aria-label="{{ 'feature_blocks.scene.tablist_aria' | t }}">
+              <div class="fb-scene__tabs" role="group" aria-label="{{ 'feature_blocks.scene.tablist_aria' | t }}">
                 {%- assign shown = 0 -%}
                 {%- for i in (1..4) -%}
                   {%- assign img_k = 'scene_' | append: i | append: '_image' -%}
                   {%- assign lbl_k = 'scene_' | append: i | append: '_label' -%}
+                  {%- assign cap_k = 'scene_' | append: i | append: '_caption' -%}
                   {%- if block.settings[img_k] != blank -%}
-                    <button type="button" class="fb-scene__tab{% if shown == 0 %} is-active{% endif %}" role="tab" data-idx="{{ i }}"
-                            aria-selected="{% if shown == 0 %}true{% else %}false{% endif %}">
+                    <button type="button" class="fb-scene__tab{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}" data-caption="{{ block.settings[cap_k] | escape }}"
+                            aria-pressed="{% if shown == 0 %}true{% else %}false{% endif %}">
                       {{ block.settings[lbl_k] | default: 'Szene' }}
                     </button>
                     {%- assign shown = shown | plus: 1 -%}
@@ -271,7 +273,7 @@
                   {%- assign lbl_k = 'scene_' | append: i | append: '_label' -%}
                   {%- assign cap_k = 'scene_' | append: i | append: '_caption' -%}
                   {%- if block.settings[img_k] != blank -%}
-                    <figure class="fb-scene__layer{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}" role="tabpanel">
+                    <figure class="fb-scene__layer{% if shown == 0 %} is-active{% endif %}" data-idx="{{ i }}"{% if shown > 0 %} aria-hidden="true"{% endif %}>
                       <img src="{{ block.settings[img_k] | image_url: width: 1600 }}" alt="{{ block.settings[lbl_k] | escape }}" loading="lazy">
                       {%- if block.settings[cap_k] != blank -%}
                         <figcaption class="fb-scene__caption">{{ block.settings[cap_k] }}</figcaption>
@@ -281,6 +283,7 @@
                   {%- endif -%}
                 {%- endfor -%}
               </div>
+              <span class="fb-scene__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
             </div>
           </div>
 
@@ -292,15 +295,11 @@
           <div class="fb-video {{ vid_wrap }}">
             {%- if block.settings.width == 'container' -%}<div class="container">{%- endif -%}
             <div class="fb-video__frame">
-              {%- if block.settings.video != blank -%}
-                <video class="fb-video__el" autoplay muted loop playsinline preload="metadata"
-                       {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 1600 }}"{% endif %}>
-                  {%- for source in block.settings.video.sources -%}
-                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
-                  {%- endfor -%}
-                </video>
-              {%- elsif block.settings.poster != blank -%}
-                <img class="fb-video__el" src="{{ block.settings.poster | image_url: width: 1600 }}" alt="" loading="lazy">
+              {%- if block.settings.poster != blank -%}
+                {{ block.settings.poster | image_url: width: 2000 | image_tag: alt: '', widths: '800, 1200, 1600, 2000', sizes: '100vw', loading: 'lazy', class: 'fb-video__el' }}
+                {%- if block.settings.video != blank -%}{% render 'fb-video-loop', video: block.settings.video, still: true %}{%- endif -%}
+              {%- elsif block.settings.video != blank -%}
+                {% render 'fb-video-loop', video: block.settings.video %}
               {%- else -%}
                 <div class="fb-video__el fb-ph"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'movie' %}</span></div>
               {%- endif -%}
@@ -312,14 +311,37 @@
           </div>
 
         {%- when 'rgb_slider' -%}
-          {%- if rgb_ok and block.settings.layout == 'full' -%}
+          {%- if rgb_ok -%}
             {%- comment -%}
-              Seitenbreite Variante (Facelift C): Text unten links, rechts Presets als Chips und Regler
-              mit Regenbogen-Spur, daneben der Farbname. Logik: initRGB (unverändert, gleiche Hooks).
-              Der sichtbare Farbname wird von einem eigenen kleinen Lese-Skript gesetzt (unten).
+              RGB-Farbslider seitenbreit (Facelift C, Paket 3b): Text unten links, rechts Chips und Regler mit
+              Regenbogen-Spur, daneben der Farbname. Eigene Verlaufsebene über beiden Bildern, nicht im gefilterten
+              Element (sonst färbt hue-rotate sie mit); Werte vom Dynamik-Chat gemessen (Rückmeldung 30.11.2026).
+              Startname steht im HTML, die übrigen Namen liefert Liquid als data-Attribute, initRGB schaltet nur um.
             {%- endcomment -%}
-            {%- assign rgb_base = block.settings.base_hue | default: 280 -%}
-            {%- assign rgb_alt = block.settings.image_alt | default: block.settings.headline -%}
+            {%- liquid
+              assign rgb_base = block.settings.base_hue | default: 280
+              assign rgb_alt = block.settings.image_alt | default: block.settings.headline
+              assign rgb_h = rgb_base | plus: 0
+              if rgb_h < 15 or rgb_h >= 335
+                assign rgb_start = 'red'
+              elsif rgb_h < 45
+                assign rgb_start = 'orange'
+              elsif rgb_h < 70
+                assign rgb_start = 'yellow'
+              elsif rgb_h < 160
+                assign rgb_start = 'green'
+              elsif rgb_h < 200
+                assign rgb_start = 'turquoise'
+              elsif rgb_h < 255
+                assign rgb_start = 'blue'
+              elsif rgb_h < 290
+                assign rgb_start = 'violet'
+              else
+                assign rgb_start = 'magenta'
+              endif
+              assign rgb_start = 'feature_blocks.rgb.color_' | append: rgb_start
+              assign rgb_start = rgb_start | t
+            -%}
             <div class="fb-rgb fb-rgb--full"
                  data-base-hue="{{ rgb_base }}"
                  data-saturation="{{ block.settings.color_saturation | default: 130 }}"
@@ -339,9 +361,10 @@
                   <img class="fb-rgb__img fb-rgb__img--warm" src="{{ block.settings.image_warm | image_url: width: 1600 }}" srcset="{{ block.settings.image_warm | image_url: width: 800 }} 800w, {{ block.settings.image_warm | image_url: width: 1200 }} 1200w, {{ block.settings.image_warm | image_url: width: 1600 }} 1600w, {{ block.settings.image_warm | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ block.settings.image_warm.width }}" height="{{ block.settings.image_warm.height }}" alt="" aria-hidden="true" loading="lazy">
                 </div>
               </div>
-              <div class="pdp-band__shade pdp-band__shade--strong" aria-hidden="true"></div>
+              <div class="fb-rgb__shade" aria-hidden="true"></div>
               <div class="fb-rgb__bar">
                 <div class="fb-rgb__copy">
+                  {%- if block.settings.eyebrow != blank -%}<span class="pdp-band__eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
                   {%- if block.settings.headline != blank -%}<h2 class="c-h2--image">{{ block.settings.headline }}</h2>{%- endif -%}
                   {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
                 </div>
@@ -354,80 +377,18 @@
                   </div>
                   <div class="fb-rgb__row">
                     <label class="fb-rgb__label" for="fb-rgb-hue-{{ block.id }}">{{ 'feature_blocks.rgb.color_label' | t }}</label>
-                    <input id="fb-rgb-hue-{{ block.id }}" class="fb-rgb__hue" type="range" min="0" max="360" step="1" value="{{ rgb_base }}"
+                    <input id="fb-rgb-hue-{{ block.id }}" class="fb-rgb__hue fb-range" type="range" min="0" max="360" step="1" value="{{ rgb_base }}"
                            aria-label="{{ 'feature_blocks.rgb.slider_aria' | t | escape }}">
-                    <span class="fb-rgb__name" aria-hidden="true" data-rgb-name></span>
+                    <span class="fb-rgb__name" aria-hidden="true" data-rgb-name>{{ rgb_start }}</span>
                   </div>
                   {%- if block.settings.show_brightness -%}
                     <div class="fb-rgb__row">
                       <label class="fb-rgb__label" for="fb-rgb-bright-{{ block.id }}">{{ 'feature_blocks.rgb.brightness_label' | t }}</label>
-                      <input id="fb-rgb-bright-{{ block.id }}" class="fb-rgb__bright" type="range" min="0.55" max="1" step="0.01" value="1"
+                      <input id="fb-rgb-bright-{{ block.id }}" class="fb-rgb__bright fb-range" type="range" min="0.55" max="1" step="0.01" value="1"
                              aria-label="{{ 'feature_blocks.rgb.brightness_label' | t | escape }}">
                     </div>
                   {%- endif -%}
                   <span class="fb-rgb__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
-                </div>
-              </div>
-            </div>
-          {%- elsif rgb_ok -%}
-            {%- assign rgb_base = block.settings.base_hue | default: 280 -%}
-            {%- assign rgb_alt = block.settings.image_alt | default: block.settings.headline -%}
-            {%- assign rgb_sizes = '(min-width: 768px) 50vw, 100vw' -%}
-            {%- assign rgb_side = block.settings.image_side | default: 'left' -%}
-            <div class="container">
-              <div class="fb-rgb fb-rgb--img-{{ rgb_side }}"
-                   data-base-hue="{{ rgb_base }}"
-                   data-saturation="{{ block.settings.color_saturation | default: 130 }}"
-                   data-live="{{ 'feature_blocks.rgb.live' | t: color: '%s' | escape }}"
-                   data-c-red="{{ 'feature_blocks.rgb.color_red' | t | escape }}"
-                   data-c-orange="{{ 'feature_blocks.rgb.color_orange' | t | escape }}"
-                   data-c-yellow="{{ 'feature_blocks.rgb.color_yellow' | t | escape }}"
-                   data-c-green="{{ 'feature_blocks.rgb.color_green' | t | escape }}"
-                   data-c-turquoise="{{ 'feature_blocks.rgb.color_turquoise' | t | escape }}"
-                   data-c-blue="{{ 'feature_blocks.rgb.color_blue' | t | escape }}"
-                   data-c-violet="{{ 'feature_blocks.rgb.color_violet' | t | escape }}"
-                   data-c-magenta="{{ 'feature_blocks.rgb.color_magenta' | t | escape }}">
-                <div class="fb-rgb__stage">
-                  <div class="fb-rgb__images">
-                    <img class="fb-rgb__img fb-rgb__img--mono"
-                         src="{{ block.settings.image_mono | image_url: width: 1600 }}"
-                         srcset="{{ block.settings.image_mono | image_url: width: 800 }} 800w, {{ block.settings.image_mono | image_url: width: 1200 }} 1200w, {{ block.settings.image_mono | image_url: width: 1600 }} 1600w, {{ block.settings.image_mono | image_url: width: 2400 }} 2400w"
-                         sizes="{{ rgb_sizes }}" width="{{ block.settings.image_mono.width }}" height="{{ block.settings.image_mono.height }}" alt="{{ rgb_alt | escape }}" loading="lazy">
-                    <img class="fb-rgb__img fb-rgb__img--warm"
-                         src="{{ block.settings.image_warm | image_url: width: 1600 }}"
-                         srcset="{{ block.settings.image_warm | image_url: width: 800 }} 800w, {{ block.settings.image_warm | image_url: width: 1200 }} 1200w, {{ block.settings.image_warm | image_url: width: 1600 }} 1600w, {{ block.settings.image_warm | image_url: width: 2400 }} 2400w"
-                         sizes="{{ rgb_sizes }}" width="{{ block.settings.image_warm.width }}" height="{{ block.settings.image_warm.height }}" alt="" aria-hidden="true" loading="lazy">
-                  </div>
-                </div>
-                <div class="fb-rgb__panel">
-                  {%- if block.settings.eyebrow != blank or block.settings.headline != blank or block.settings.text != blank -%}
-                    <div class="fb-rgb__head">
-                      {%- if block.settings.eyebrow != blank -%}<p class="fb-eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
-                      {%- if block.settings.headline != blank -%}<h3 class="fb-headline fb-headline--sm">{{ block.settings.headline }}</h3>{%- endif -%}
-                      {%- if block.settings.text != blank -%}<p class="fb-subtext">{{ block.settings.text }}</p>{%- endif -%}
-                    </div>
-                  {%- endif -%}
-                  <div class="fb-rgb__controls">
-                    <div class="fb-rgb__row">
-                      <label class="fb-rgb__label" for="fb-rgb-hue-{{ block.id }}">{{ 'feature_blocks.rgb.color_label' | t }}</label>
-                      <input id="fb-rgb-hue-{{ block.id }}" class="fb-rgb__hue" type="range" min="0" max="360" step="1" value="{{ rgb_base }}"
-                             aria-label="{{ 'feature_blocks.rgb.slider_aria' | t | escape }}">
-                    </div>
-                    <div class="fb-rgb__chips" role="group" aria-label="{{ 'feature_blocks.rgb.presets_aria' | t | escape }}">
-                      <button type="button" class="fb-rgb__chip" data-preset="warm" aria-pressed="false">{{ 'feature_blocks.rgb.preset_warm' | t }}</button>
-                      <button type="button" class="fb-rgb__chip" data-preset="hue" data-hue="30" aria-pressed="false">{{ 'feature_blocks.rgb.preset_relax' | t }}</button>
-                      <button type="button" class="fb-rgb__chip" data-preset="hue" data-hue="220" data-sat="0.6" aria-pressed="false">{{ 'feature_blocks.rgb.preset_focus' | t }}</button>
-                      <button type="button" class="fb-rgb__chip" data-preset="hue" data-hue="320" aria-pressed="false">{{ 'feature_blocks.rgb.preset_party' | t }}</button>
-                    </div>
-                    {%- if block.settings.show_brightness -%}
-                      <div class="fb-rgb__row">
-                        <label class="fb-rgb__label" for="fb-rgb-bright-{{ block.id }}">{{ 'feature_blocks.rgb.brightness_label' | t }}</label>
-                        <input id="fb-rgb-bright-{{ block.id }}" class="fb-rgb__bright" type="range" min="0.55" max="1" step="0.01" value="1"
-                               aria-label="{{ 'feature_blocks.rgb.brightness_label' | t | escape }}">
-                      </div>
-                    {%- endif -%}
-                    <span class="fb-rgb__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -681,39 +642,36 @@
 .fb-imgtext__text { padding: 2.5rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 768px) { .fb-imgtext { grid-template-columns: 1fr 1fr; min-height: 520px; } .fb-imgtext__text { padding: 3.5rem; } .fb-imgtext--img-right .fb-imgtext__media { order: 2; } }
 
-/* 3 · CCT-Slider */
+/* 3 · CCT-Slider (Paket 3b): zwei Bildebenen (snippets/fb-cct-layers.liquid), die Deckkraft der
+   oberen 6500-K-Ebene folgt dem Regler ohne Übergangsdauer. Kelvin-Zahl hell, nicht Amber. */
 .fb-cct__head { margin-bottom: 1.75rem; }
 .fb-cct__stage { position: relative; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16 / 10; }
-.fb-cct__base { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fb-cct__veil { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: 0; transition: opacity 0.12s linear; pointer-events: none; }
-.fb-cct__veil--warm { background: radial-gradient(120% 120% at 50% 45%, rgba(255,168,74,0.95), rgba(255,140,48,0.45) 55%, rgba(255,120,30,0) 100%); }
-.fb-cct__veil--cool { background: radial-gradient(120% 120% at 50% 45%, rgba(186,214,255,0.9), rgba(150,190,255,0.4) 55%, rgba(120,170,255,0) 100%); }
+.fb-cct__cool { transition: none; }
+.fb-cct__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .fb-cct__readout { position: absolute; left: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: 2px; padding: 0.6rem 0.9rem; border-radius: 0.6rem; background: rgba(10,9,8,0.55); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.08); }
-.fb-cct__kelvin { font-size: 20px; font-weight: 700; color: var(--color-amber); letter-spacing: 0.02em; }
-.fb-cct__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(242,242,242,0.7); }
-.fb-cct__control { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-.fb-cct__scale { font-size: 11px; color: var(--fg-minimal); white-space: nowrap; }
-.fb-cct__slider { -webkit-appearance: none; appearance: none; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(to right, rgba(255,168,74,0.7), rgba(242,242,242,0.5), rgba(186,214,255,0.7)); outline: none; }
-.fb-cct__slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--color-amber); border: 2px solid #0a0908; cursor: pointer; box-shadow: 0 0 0 1px rgba(232,160,96,0.5); }
-.fb-cct__slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--color-amber); border: 2px solid #0a0908; cursor: pointer; }
+.fb-cct__kelvin { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: #F6F3EE; }
+.fb-cct__label { font-size: 14px; color: #EDE8E0; }
+.fb-cct__control { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.fb-cct__scale { font-size: 14px; color: #A29B91; white-space: nowrap; }
 
-/* 4 · Szenen-Umschalter */
+/* 4 · Szenen-Umschalter (Paket 3b): Buttons mit aria-pressed, Überblendung 500 ms, ohne Dauer bei reduzierter Bewegung */
 .fb-scene__head { margin-bottom: 1.5rem; }
 .fb-scene__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.fb-scene__tab { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: rgba(242,242,242,0.6); cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
-.fb-scene__tab:hover { color: var(--fg-high); }
-.fb-scene__tab.is-active { color: #0a0908; background: var(--color-amber); border-color: var(--color-amber); }
+.fb-scene__tab { font-size: 14px; font-weight: 600; padding: 0.5rem 1.1rem; min-height: 44px; border-radius: 999px; border: 1px solid rgba(246,243,238,0.45); background: transparent; color: #F6F3EE; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.fb-scene__tab.is-active { color: #141210; background: #F6F3EE; border-color: #F6F3EE; }
+.fb-scene__tab:focus-visible { outline: 2px solid #E8A060; outline-offset: 2px; }
 .fb-scene__stage { position: relative; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16 / 9; min-height: 280px; }
-.fb-scene__layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+.fb-scene__layer { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms ease; }
 .fb-scene__layer.is-active { opacity: 1; }
 .fb-scene__layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fb-scene__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.75rem 1rem; font-size: 12px; color: rgba(242,242,242,0.85); letter-spacing: 0.04em; background: linear-gradient(to top, rgba(10,9,8,0.85), rgba(10,9,8,0)); }
+.fb-scene__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.75rem 1rem; font-size: 14px; color: #EDE8E0; background: linear-gradient(to top, rgba(10,9,8,0.85), rgba(10,9,8,0)); }
+@media (prefers-reduced-motion: reduce) { .fb-scene__layer { transition: none; } }
 
-/* 5 · Video-Loop */
+/* 5 · Video-Loop (Logik gemeinsam: snippets/fb-video-loop.liquid, assets/fb-video-loop.js) */
 .fb-video__frame { position: relative; width: 100%; background: var(--color-deepest); overflow: hidden; }
 .fb-video--container .fb-video__frame { border-radius: 1rem; border: 1px solid rgba(255,255,255,0.08); }
 .fb-video__el { display: block; width: 100%; height: auto; }
-.fb-video__caption { margin-top: 0.9rem; font-size: 12px; color: var(--fg-mid); letter-spacing: 0.04em; }
+.fb-video__caption { margin-top: 0.9rem; font-size: 14px; color: #B9B1A6; }
 
 /* 6 · Stat-Zeile */
 .fb-stats { background: var(--color-deepest); padding: 3rem 0; }
@@ -725,34 +683,29 @@
 .fb-stats__label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(242,242,242,0.55); }
 @media (min-width: 768px) { .fb-stats__item { flex: 1 1 0; } }
 
-/* 7 · RGB-Farbslider */
+/* 7 · RGB-Farbslider (Paket 3b: nur noch seitenbreit, der Zweispalter entfällt) */
 .fb-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.fb-rgb { display: grid; grid-template-columns: 1fr; background: var(--color-raised); border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
-.fb-rgb__stage { position: relative; aspect-ratio: 16 / 10; min-height: 300px; background: var(--color-deepest); }
-.fb-rgb__panel { padding: 2.5rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
-.fb-rgb__head { margin-bottom: 1.75rem; }
 .fb-rgb__images { position: absolute; inset: 0; }
 .fb-rgb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .fb-rgb__img--mono { will-change: filter; }
 .fb-rgb__img--warm { opacity: 0; transition: opacity 0.4s ease; }
 .fb-rgb__img--warm.is-warm { opacity: 1; }
-.fb-rgb__controls { display: flex; flex-direction: column; gap: 1.1rem; }
-.fb-rgb__row { display: flex; flex-direction: column; gap: 0.6rem; }
-.fb-rgb__label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(242,242,242,0.7); }
-.fb-rgb__hue, .fb-rgb__bright { -webkit-appearance: none; appearance: none; flex: 1; height: 3px; border-radius: 3px; outline: none; margin: 0; }
-.fb-rgb__hue { background: linear-gradient(90deg, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%)); }
-.fb-rgb__bright { background: linear-gradient(90deg, rgba(242,242,242,0.15), rgba(242,242,242,0.85)); }
-.fb-rgb__hue::-webkit-slider-thumb, .fb-rgb__bright::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--color-amber); border: 2px solid #0a0908; cursor: pointer; box-shadow: 0 0 0 1px rgba(232,160,96,0.5); }
-.fb-rgb__hue::-moz-range-thumb, .fb-rgb__bright::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--color-amber); border: 2px solid #0a0908; cursor: pointer; }
-.fb-rgb__hue:focus-visible, .fb-rgb__bright:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 4px; }
-.fb-rgb__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.fb-rgb__chip { font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; padding: 0.5rem 1.1rem; border-radius: 999px; background: transparent; border: 1px solid rgba(255,255,255,0.12); color: rgba(242,242,242,0.75); cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
-.fb-rgb__chip:hover { color: var(--fg-high); border-color: rgba(255,255,255,0.24); }
-.fb-rgb__chip.is-active { color: #0a0908; background: var(--color-amber); border-color: var(--color-amber); }
-.fb-rgb__chip:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
-.fb-rgb__hint { padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--color-raised); border: 1px dashed rgba(232,160,96,0.4); color: rgba(242,242,242,0.7); font-size: 13px; line-height: 1.6; }
+.fb-rgb__hint { padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--color-raised); border: 1px dashed rgba(232,160,96,0.4); color: rgba(242,242,242,0.7); font-size: 14px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .fb-rgb__img--warm { transition: none; } }
-@media (min-width: 768px) { .fb-rgb { grid-template-columns: 1fr 1fr; min-height: 520px; } .fb-rgb__stage { aspect-ratio: auto; min-height: 0; } .fb-rgb__panel { padding: 3.5rem; } .fb-rgb--img-right .fb-rgb__stage { order: 2; } }
+
+/* Regler (Farbe, Helligkeit, Kelvin): das Feld selbst ist 44 px hoch (Klickfläche),
+   die Spur 12 px und voll rund über die Track-Pseudoelemente, Daumen weiß, Fokus 2 px Amber mit 2 px Abstand. */
+.fb-range { -webkit-appearance: none; appearance: none; flex: 1 1 0; min-width: 0; height: 44px; margin: 0; padding: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.fb-range:focus { outline: none; }
+.fb-range:focus-visible { outline: 2px solid #E8A060; outline-offset: 2px; }
+.fb-range::-webkit-slider-runnable-track { height: 12px; border-radius: 999px; background: var(--track); }
+.fb-range::-moz-range-track { height: 12px; border-radius: 999px; background: var(--track); }
+.fb-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid rgba(8,6,5,0.35); box-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+.fb-range::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid rgba(8,6,5,0.35); box-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+/* Farbton-Spur linear im Farbton (0, 60 … 360 Grad): der Daumen steht genau über der Farbe, die das Bild zeigt */
+.fb-rgb__hue { --track: linear-gradient(90deg, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%)); }
+.fb-rgb__bright { --track: linear-gradient(90deg, rgba(246,243,238,0.15), rgba(246,243,238,0.85)); }
+.fb-cct__slider { --track: linear-gradient(to right, #FFAE5E 0%, #FFD9B0 38%, #FFFFFF 68%, #D6E4FF 100%); }
 
 /* ── Facelift C: Block-Strecke der Produktseite ─────────────── */
 .feature-blocks.pdp-blocks { padding: 0; background: transparent; }
@@ -775,36 +728,35 @@
 /* RGB-Farbslider seitenbreit */
 .fb-rgb.fb-rgb--full {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: content-box;
-  grid-template-columns: none; min-height: clamp(420px, 41.7vw, 600px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter);
-  border: 0; border-radius: 0; background: var(--c-card); overflow: hidden;
+  min-height: clamp(420px, 41.7vw, 600px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter); background: var(--c-card); overflow: hidden;
 }
-.fb-rgb--full .fb-rgb__stage { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; }
+.fb-rgb--full .fb-rgb__stage { position: absolute; inset: 0; }
+/* Verlauf (Dynamik-Chat, gemessen in allen Farben und im Warmweiß): eigene Ebene über beiden Bildern.
+   Fließtext unten links mind. 4,9 zu 1, Chips und Regler mind. 8,5 zu 1. */
+.fb-rgb__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13,11,9,0.72) 0%, rgba(13,11,9,0.55) 30%, rgba(13,11,9,0.30) 45%, rgba(13,11,9,0) 62%); }
 .fb-rgb__bar, .fb-scene__bar { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
 .fb-rgb__copy, .fb-scene__copy { flex: 1 1 380px; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
 .fb-rgb__copy p, .fb-scene__live { margin: 0; color: var(--c-on-image); }
-.fb-rgb--full .fb-rgb__controls { flex: 1 1 380px; max-width: 520px; gap: 12px; }
+.fb-rgb--full .fb-rgb__controls { flex: 1 1 380px; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
 .fb-rgb--full .fb-rgb__chips, .fb-scene--full .fb-scene__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .fb-rgb--full .fb-rgb__chip, .fb-scene--full .fb-scene__tab {
   min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(246,243,238,0.45);
-  background: rgba(8,6,5,0.5); color: var(--c-text); font-size: 16px; font-weight: 500; letter-spacing: 0;
+  background: rgba(8,6,5,0.5); color: var(--c-text); font: inherit; font-size: 16px; font-weight: 500; letter-spacing: 0; cursor: pointer;
 }
 .fb-rgb--full .fb-rgb__chip.is-active, .fb-scene--full .fb-scene__tab.is-active { background: var(--c-text); color: var(--c-on-accent); border-color: var(--c-text); }
 .fb-rgb--full .fb-rgb__chip:focus-visible, .fb-scene--full .fb-scene__tab:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
-.fb-rgb--full .fb-rgb__row { flex-direction: row; align-items: center; gap: 14px; }
-.fb-rgb--full .fb-rgb__label { min-width: 0; font-size: 14px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--c-on-image); }
-.fb-rgb--full .fb-rgb__hue, .fb-rgb--full .fb-rgb__bright, .pdp-cct .fb-cct__slider {
-  flex: 1 1 0; min-width: 0; height: 12px; margin: 8px 0; border-radius: 999px;
-}
-.pdp-cct .fb-cct__slider { -webkit-appearance: none; appearance: none; outline: none; background: linear-gradient(to right, #FFAE5E 0%, #FFD9B0 38%, #FFFFFF 68%, #D6E4FF 100%); }
-.fb-rgb--full .fb-rgb__hue::-webkit-slider-thumb, .fb-rgb--full .fb-rgb__bright::-webkit-slider-thumb, .pdp-cct .fb-cct__slider::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff;
-  border: 2px solid rgba(8,6,5,0.35); box-shadow: 0 1px 4px rgba(0,0,0,0.45); cursor: pointer;
-}
-.fb-rgb--full .fb-rgb__hue::-moz-range-thumb, .fb-rgb--full .fb-rgb__bright::-moz-range-thumb, .pdp-cct .fb-cct__slider::-moz-range-thumb {
-  width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid rgba(8,6,5,0.35); cursor: pointer;
-}
-.fb-rgb--full .fb-rgb__hue:focus-visible, .fb-rgb--full .fb-rgb__bright:focus-visible, .pdp-cct .fb-cct__slider:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+.fb-rgb--full .fb-rgb__row { display: flex; align-items: center; gap: 14px; }
+.fb-rgb--full .fb-rgb__label { font-size: 14px; color: var(--c-on-image); }
 .fb-rgb__name { min-width: 76px; font-weight: 600; color: var(--c-text); }
+@media (max-width: 759px) {
+  /* Mobil: Bild oben (Ausschnitt bei 39 %, dort sitzt die Lampe), Text und Bedienung darunter auf der dunklen
+     Fläche. Auf dem Bild fiel der Fließtext über dem Lichtkegel bei Warmweiß auf rund 1 zu 1 (gemessen 30.11.). */
+  .fb-rgb.fb-rgb--full { min-height: 0; padding: 0; }
+  .fb-rgb--full .fb-rgb__stage { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .fb-rgb--full .fb-rgb__img { object-position: 39% 50%; }
+  .fb-rgb__shade { display: none; }
+  .fb-rgb--full .fb-rgb__bar { padding: 24px var(--c-gutter) 32px; }
+}
 
 /* Szenen-Umschalter seitenbreit */
 .fb-scene.fb-scene--full {
@@ -812,8 +764,6 @@
   min-height: clamp(420px, 41.7vw, 600px); padding: clamp(24px, 3.3vw, 48px) var(--c-gutter); overflow: hidden; background: var(--c-card);
 }
 .fb-scene--full .fb-scene__stage { position: absolute; inset: 0; border: 0; border-radius: 0; aspect-ratio: auto; min-height: 0; }
-.fb-scene--full .fb-scene__layer { transition: opacity 500ms ease; }
-@media (prefers-reduced-motion: reduce) { .fb-scene--full .fb-scene__layer { transition: none; } }
 
 /* Bild + Text */
 .pdp-split { display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px clamp(32px, 4.4vw, 64px); }
@@ -835,6 +785,11 @@
 }
 .pdp-tile--wide { flex: 7 1 480px; }
 .pdp-tile--narrow { flex: 5 1 340px; }
+@media (max-width: 759px) {
+  /* Mobil füllt der Text die Kelvin-Kachel fast ganz: höher, Verlauf über die ganze Kachel */
+  .pdp-tile--wide { min-height: 440px; }
+  .pdp-tile--wide .pdp-tile__shade--strong { inset: 0; }
+}
 .pdp-tile__shade { position: absolute; inset: 35% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(8,6,5,0.86), rgba(8,6,5,0)); }
 .pdp-tile__shade--strong { inset: 25% 0 0 0; background: linear-gradient(to top, rgba(8,6,5,0.9), rgba(8,6,5,0.55) 45%, rgba(8,6,5,0)); }
 .pdp-tile__body { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px 28px; }
@@ -857,42 +812,66 @@
 
 {% javascript %}
 (function () {
+  /* Dynamische Blöcke (Paket 3b nach der Rückmeldung des Dynamik-Chats, 30.11.2026).
+     Ansagen für Screenreader laufen verzögert über eigene aria-live-Bereiche, damit beim Ziehen
+     nicht jeder Schritt angesagt wird. */
+  function announceLater(el, text, state, ms) {
+    if (!el) return;
+    clearTimeout(state.t);
+    state.t = setTimeout(function () { el.textContent = ''; setTimeout(function () { el.textContent = text; }, 30); }, ms);
+  }
+
+  /* L1 CCT: zwei pixelidentische Bildebenen, die Deckkraft der 6500-K-Ebene folgt dem Regler (ohne Dauer).
+     Anzeige ohne Tausenderpunkt ("2700 K"), Stufen wie in der Vorlage. */
   function initCCT(root) {
     if (root.dataset.fbInit) return; root.dataset.fbInit = '1';
     var slider = root.querySelector('.fb-cct__slider');
-    var warm = root.querySelector('.fb-cct__veil--warm');
-    var cool = root.querySelector('.fb-cct__veil--cool');
+    if (!slider) return;
+    var cool = root.querySelector('.fb-cct__cool');
     var kEl = root.querySelector('.fb-cct__kelvin');
     var lEl = root.querySelector('.fb-cct__label');
-    if (!slider) return;
-    var lblWarm = root.dataset.warm || 'Warm';
-    var lblNeutral = root.dataset.neutral || 'Neutral';
-    var lblDaylight = root.dataset.daylight || 'Daylight';
-    function apply() {
-      var v = parseInt(slider.value, 10);
-      var t = (v - 2700) / 3800;
-      var wOp = Math.max(0, (0.5 - t) * 2) * 0.9;
-      var cOp = Math.max(0, (t - 0.5) * 2) * 0.8;
-      if (warm) warm.style.opacity = wOp.toFixed(3);
-      if (cool) cool.style.opacity = cOp.toFixed(3);
-      if (kEl) kEl.innerHTML = v.toLocaleString('de-DE') + ' K';
-      if (lEl) lEl.textContent = v <= 3600 ? lblWarm : (v <= 5200 ? lblNeutral : lblDaylight);
+    var live = root.querySelector('.fb-cct__live');
+    var lbl = { warm: root.dataset.warm || '', neutral: root.dataset.neutral || '', daylight: root.dataset.daylight || '' };
+    var st = {};
+    function tone(v) { return v < 3300 ? lbl.warm : (v < 5300 ? lbl.neutral : lbl.daylight); }
+    function apply(say) {
+      var v = parseInt(slider.value, 10) || 2700;
+      var t = Math.min(1, Math.max(0, (v - 2700) / 3800));
+      if (cool) cool.style.opacity = t.toFixed(3);
+      var k = v + ' K';
+      if (kEl) kEl.textContent = k;
+      if (lEl) lEl.textContent = tone(v);
+      if (say) announceLater(live, k + ', ' + tone(v), st, 400);
     }
-    slider.addEventListener('input', apply);
-    apply();
+    slider.addEventListener('input', function () { apply(true); });
+    apply(false);
   }
+
+  /* L2 Szenen: Buttons mit aria-pressed, Bildunterschrift per aria-live, ausgeblendete Ebenen aria-hidden. */
   function initScene(root) {
     if (root.dataset.fbInit) return; root.dataset.fbInit = '1';
     var tabs = root.querySelectorAll('.fb-scene__tab');
     var layers = root.querySelectorAll('.fb-scene__layer');
+    var live = root.querySelector('.fb-scene__live');
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         var idx = tab.dataset.idx;
-        tabs.forEach(function (t) { var on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
-        layers.forEach(function (l) { l.classList.toggle('is-active', l.dataset.idx === idx); });
+        tabs.forEach(function (t) { var on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        layers.forEach(function (l) {
+          var on = l.dataset.idx === idx;
+          l.classList.toggle('is-active', on);
+          if (on) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true');
+        });
+        if (live) live.textContent = tab.dataset.caption || '';
       });
     });
   }
+
+  /* RGB-Farbslider: Mono-Bild per hue-rotate, Warmweiß per Überblendung, Auto-Durchlauf (eine Runde in 20 s,
+     Start ab 25 % Sichtbarkeit, Pause außerhalb, Stopp nach der ersten Bedienung, aus bei reduzierter Bewegung),
+     Vorladen 600 px vor dem Sichtfeld. Farbname sichtbar neben dem Regler (Namen aus data-Attributen) und
+     verzögert per aria-live. Grenzen der Farbnamen wie in der Vorlage. */
+  var HUES = [[15, 'Red'], [45, 'Orange'], [70, 'Yellow'], [160, 'Green'], [200, 'Turquoise'], [255, 'Blue'], [290, 'Violet'], [335, 'Magenta'], [361, 'Red']];
   function initRGB(root) {
     if (root.dataset.fbInit) return; root.dataset.fbInit = '1';
     var mono = root.querySelector('.fb-rgb__img--mono');
@@ -902,40 +881,34 @@
     var bright = root.querySelector('.fb-rgb__bright');
     var chips = root.querySelectorAll('.fb-rgb__chip');
     var live = root.querySelector('.fb-rgb__live');
+    var nameEl = root.querySelector('[data-rgb-name]');
     if (!mono || !warm) return;
     var baseHue = parseFloat(root.dataset.baseHue) || 280;
-    var satBoost = (parseFloat(root.dataset.saturation) || 130) / 100; /* globaler Saettigungs-Boost (Editor-Setting) */
+    var satBoost = (parseFloat(root.dataset.saturation) || 130) / 100; /* globaler Sättigungs-Boost (Editor-Setting) */
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var liveTpl = root.dataset.live || '%s';
-    var names = { red: root.dataset.cRed, orange: root.dataset.cOrange, yellow: root.dataset.cYellow, green: root.dataset.cGreen,
-                  turquoise: root.dataset.cTurquoise, blue: root.dataset.cBlue, violet: root.dataset.cViolet, magenta: root.dataset.cMagenta };
-    var hue = baseHue, sat = 1, interacted = false, raf = null, last = 0, preloaded = false, annT = null;
-    var SPEED = 360 / 20000; /* Grad pro ms: volle Umdrehung in ca. 20 s */
+    var hue = baseHue, sat = 1, isWarm = false, interacted = false, raf = null, last = 0, preloaded = false, shownName = null, st = {};
+    var SPEED = 360 / 20000; /* Grad pro ms: volle Umdrehung in 20 s */
 
     function norm(h) { return ((h % 360) + 360) % 360; }
-    function applyFilter() {
-      var rot = norm(hue - baseHue);
-      var s = satBoost * sat; /* global * preset, multiplikativ (Fokus bleibt gedaempft) */
-      mono.style.filter = 'hue-rotate(' + rot.toFixed(1) + 'deg) saturate(' + s.toFixed(3) + ')';
-    }
     function colorName(h) {
       h = norm(h);
-      if (h < 15 || h >= 345) return names.red;
-      if (h < 45) return names.orange;
-      if (h < 70) return names.yellow;
-      if (h < 160) return names.green;
-      if (h < 200) return names.turquoise;
-      if (h < 260) return names.blue;
-      if (h < 300) return names.violet;
-      return names.magenta;
+      for (var i = 0; i < HUES.length; i++) { if (h < HUES[i][0]) return root.dataset['c' + HUES[i][1]] || ''; }
+      return '';
     }
-    function announce(text) {
-      if (!live || !text) return;
-      live.textContent = '';
-      setTimeout(function () { live.textContent = text; }, 30);
+    function showName() {
+      var n = isWarm ? (root.dataset.cWarm || '') : colorName(hue);
+      if (nameEl && n !== shownName) { nameEl.textContent = n; shownName = n; }
+      return n;
     }
-    function announceHue() { clearTimeout(annT); annT = setTimeout(function () { announce(liveTpl.replace('%s', colorName(hue) || '')); }, 250); }
-    function setWarm(on) { warm.classList.toggle('is-warm', !!on); }
+    function applyFilter() {
+      var rot = norm(hue - baseHue);
+      var s = satBoost * sat; /* global mal Preset, multiplikativ (Fokus bleibt gedämpft) */
+      mono.style.filter = 'hue-rotate(' + rot.toFixed(1) + 'deg) saturate(' + s.toFixed(3) + ')';
+      showName();
+    }
+    function say(text) { announceLater(live, liveTpl.replace('%s', text || ''), st, 250); }
+    function setWarm(on) { isWarm = !!on; warm.classList.toggle('is-warm', isWarm); showName(); }
     function setActiveChip(btn) {
       chips.forEach(function (c) { var on = c === btn; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     }
@@ -978,8 +951,9 @@
     if (slider) {
       slider.addEventListener('pointerdown', stopAuto);
       slider.addEventListener('input', function () {
-        stopAuto(); setWarm(false); setActiveChip(null);
-        setHue(parseFloat(slider.value), 1, true); announceHue();
+        stopAuto(); setActiveChip(null);
+        isWarm = false; warm.classList.remove('is-warm');
+        setHue(parseFloat(slider.value), 1, true); say(showName());
       });
     }
     chips.forEach(function (chip) {
@@ -987,10 +961,10 @@
       chip.addEventListener('click', function () {
         stopAuto(); setActiveChip(chip);
         var label = chip.textContent.trim();
-        if (chip.dataset.preset === 'warm') { setWarm(true); announce(liveTpl.replace('%s', label)); return; }
-        setWarm(false);
+        if (chip.dataset.preset === 'warm') { setWarm(true); say(label); return; }
+        isWarm = false; warm.classList.remove('is-warm');
         setHue(parseFloat(chip.dataset.hue), parseFloat(chip.dataset.sat) || 1, false);
-        announce(liveTpl.replace('%s', label));
+        say(label);
       });
     });
     if (bright && images) {
@@ -999,6 +973,7 @@
     applyFilter();
     if (slider) slider.value = Math.round(hue);
   }
+
   function initAll(scope) {
     (scope || document).querySelectorAll('.fb-cct').forEach(initCCT);
     (scope || document).querySelectorAll('.fb-scene').forEach(initScene);
@@ -1007,52 +982,6 @@
   if (document.readyState !== 'loading') { initAll(); }
   else { document.addEventListener('DOMContentLoaded', function () { initAll(); }); }
   document.addEventListener('shopify:section:load', function (e) { initAll(e.target); });
-})();
-(function () {
-  /* Facelift C, nur lesend: sichtbarer Farbname neben dem Regler (seitenbreiter RGB-Slider)
-     und wechselnde Bildunterschrift im seitenbreiten Szenen-Umschalter. Logik von initRGB und
-     initScene bleibt unverändert; dieses Skript liest nur Reglerwert und Zustände. */
-  var HUES = [[15, 'Red'], [45, 'Orange'], [70, 'Yellow'], [160, 'Green'], [200, 'Turquoise'], [255, 'Blue'], [290, 'Violet'], [335, 'Magenta'], [361, 'Red']];
-  function hueName(root, h) {
-    for (var i = 0; i < HUES.length; i++) { if (h < HUES[i][0]) return root.dataset['c' + HUES[i][1]] || ''; }
-    return '';
-  }
-  function initName(root) {
-    if (root.dataset.nameInit) return; root.dataset.nameInit = '1';
-    var out = root.querySelector('[data-rgb-name]');
-    var slider = root.querySelector('.fb-rgb__hue');
-    var warm = root.querySelector('.fb-rgb__img--warm');
-    if (!out || !slider) return;
-    var last = null, timer = null;
-    function tick() {
-      var t = (warm && warm.classList.contains('is-warm')) ? (root.dataset.cWarm || '') : hueName(root, parseFloat(slider.value) || 0);
-      if (t !== last) { out.textContent = t; last = t; }
-    }
-    tick();
-    root.addEventListener('input', tick);
-    root.addEventListener('click', function () { setTimeout(tick, 0); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { if (!timer) timer = setInterval(tick, 150); }
-          else { clearInterval(timer); timer = null; }
-        });
-      }).observe(root);
-    }
-  }
-  function initSceneCaption(root) {
-    if (root.dataset.capInit) return; root.dataset.capInit = '1';
-    var live = root.querySelector('.fb-scene__live');
-    root.querySelectorAll('.fb-scene__tab').forEach(function (t) {
-      t.addEventListener('click', function () { if (live) live.textContent = t.dataset.caption || ''; });
-    });
-  }
-  function all(scope) {
-    (scope || document).querySelectorAll('.fb-rgb--full').forEach(initName);
-    (scope || document).querySelectorAll('[data-scene-full]').forEach(initSceneCaption);
-  }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { all(); }); } else { all(); }
-  document.addEventListener('shopify:section:load', function (e) { all(e.target); });
 })();
 {% endjavascript %}
 
@@ -1126,6 +1055,12 @@
           "label": "Alt-Text (Barrierefreiheit)"
         },
         {
+          "type": "video",
+          "id": "video",
+          "label": "Video (optional)",
+          "info": "Liegt deckungsgleich über dem Bild und blendet ein, sobald es läuft. Bild = Standbild, aus dem das Video erzeugt wurde. Ohne Bewegung (Systemeinstellung) bleibt das Bild stehen."
+        },
+        {
           "type": "text",
           "id": "eyebrow",
           "label": "Eyebrow"
@@ -1181,6 +1116,12 @@
           "type": "text",
           "id": "image_alt",
           "label": "Alt-Text (Barrierefreiheit)"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (optional)",
+          "info": "Liegt deckungsgleich über dem Bild und blendet ein, sobald es läuft. Bild = Standbild, aus dem das Video erzeugt wurde. Ohne Bewegung (Systemeinstellung) bleibt das Bild stehen."
         },
         {
           "type": "text",
@@ -1245,7 +1186,13 @@
         {
           "type": "image_picker",
           "id": "base_image",
-          "label": "Basisbild"
+          "label": "Bild 2700 K (warm, Basis)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_cool",
+          "label": "Bild 6500 K (pixelidentisch)",
+          "info": "Gleiche Szene, gleicher Ausschnitt. Leer = das 2700-K-Bild mit kühlem Farbfilter."
         },
         {
           "type": "text",
@@ -1259,7 +1206,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Warmer/kühler Schleier werden als CSS-Overlay über das Basisbild gemischt. Kein zweites Bild nötig. Bereich 2700K–6500K."
+          "content": "Zwei Bildebenen: der Regler blendet das 6500-K-Bild über das 2700-K-Bild. Bereich 2700 bis 6500 K."
         },
         {
           "type": "checkbox",
@@ -1487,7 +1434,13 @@
         {
           "type": "image_picker",
           "id": "cct_image",
-          "label": "Bild"
+          "label": "Bild 2700 K (warm)"
+        },
+        {
+          "type": "image_picker",
+          "id": "cct_image_cool",
+          "label": "Bild 6500 K (pixelidentisch)",
+          "info": "Leer = das 2700-K-Bild mit kühlem Farbfilter."
         },
         {
           "type": "text",
@@ -1743,39 +1696,6 @@
           "type": "textarea",
           "id": "text",
           "label": "Text (optional)"
-        },
-        {
-          "type": "select",
-          "id": "layout",
-          "label": "Darstellung",
-          "default": "full",
-          "options": [
-            {
-              "value": "full",
-              "label": "Seitenbreit (Facelift C)"
-            },
-            {
-              "value": "split",
-              "label": "Zweispaltig, Bild links oder rechts"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "image_side",
-          "label": "Bild-Seite",
-          "default": "left",
-          "options": [
-            {
-              "value": "left",
-              "label": "Links"
-            },
-            {
-              "value": "right",
-              "label": "Rechts"
-            }
-          ],
-          "info": "Nur bei zweispaltiger Darstellung"
         },
         {
           "type": "checkbox",

@@ -143,6 +143,15 @@ body { background: var(--c-page); }
   .c-fade { transition: none !important; }
 }
 
+/* Video-Loop (snippets/fb-video-loop.liquid): über dem Standbild unsichtbar, bis es läuft */
+.fb-vloop { display: block; width: 100%; height: auto; }
+.fb-vloop--cover { height: 100%; pointer-events: none; }
+.fb-vloop--over { opacity: 0; transition: opacity 400ms ease; }
+.fb-vloop--over.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .fb-vloop--over { display: none; }
+}
+
 /* ── Produktkarte (snippets/product-card-c.liquid) ─────────── */
 .c-card {
   flex: 1 0 236px; display: flex; flex-direction: column; border-radius: var(--c-radius); overflow: hidden;

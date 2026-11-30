@@ -12,10 +12,8 @@
          data-neutral="{{ 'feature_blocks.cct.neutral' | t }}"
          data-daylight="{{ 'feature_blocks.cct.daylight' | t }}">
       {%- if block.settings.cct_image != blank -%}
-        {{ block.settings.cct_image | image_url: width: 1600 | image_tag: alt: block.settings.cct_image_alt, widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 60vw, 100vw', loading: 'lazy', class: 'c-cover fb-cct__base', style: '--pos: 50% 45%' }}
+        {% render 'fb-cct-layers', warm: block.settings.cct_image, cool: block.settings.cct_image_cool, alt: block.settings.cct_image_alt, pos: '50% 45%', sizes: '(min-width: 900px) 60vw, 100vw', uid: block.id %}
       {%- endif -%}
-      <div class="fb-cct__veil fb-cct__veil--warm" aria-hidden="true"></div>
-      <div class="fb-cct__veil fb-cct__veil--cool" aria-hidden="true"></div>
       <div class="pdp-tile__shade pdp-tile__shade--strong" aria-hidden="true"></div>
       <div class="pdp-tile__body pdp-tile__body--split">
         <div class="pdp-tile__copy">
@@ -23,12 +21,13 @@
           {%- if block.settings.cct_text != blank -%}<p>{{ block.settings.cct_text }}</p>{%- endif -%}
         </div>
         <div class="pdp-cct">
-          <span class="pdp-cct__readout" aria-live="polite"><span class="fb-cct__kelvin">2700 K</span> · <span class="fb-cct__label">{{ 'feature_blocks.cct.warm' | t }}</span></span>
+          <span class="pdp-cct__readout" aria-hidden="true"><span class="fb-cct__kelvin">2700&nbsp;K</span> · <span class="fb-cct__label">{{ 'feature_blocks.cct.warm' | t }}</span></span>
           <div class="pdp-cct__row">
             <span aria-hidden="true">{{ 'pdp_c.cct_warm' | t }}</span>
-            <input class="fb-cct__slider" type="range" min="2700" max="6500" step="100" value="2700" aria-label="{{ 'feature_blocks.cct.slider_aria' | t }}">
+            <input class="fb-cct__slider fb-range" type="range" min="2700" max="6500" step="100" value="2700" aria-label="{{ 'feature_blocks.cct.slider_aria' | t }}">
             <span aria-hidden="true">{{ 'pdp_c.cct_cool' | t }}</span>
           </div>
+          <span class="fb-cct__live fb-visually-hidden" aria-live="polite" aria-atomic="true"></span>
         </div>
       </div>
     </div>

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Zwei Bildebenen für den Kelvin-Regler (Paket 3b, L1). Unten das 2700-K-Bild, darüber das 6500-K-Bild.
+  Die Deckkraft der oberen Ebene folgt dem Regler (initCCT in main-product), ohne Übergangsdauer.
+  Beide Bilder müssen pixelidentisch sein (gleiche Szene, gleicher Ausschnitt).
+  Ohne eigenes 6500-K-Bild: dasselbe Bild mit dem kühlen Farbfilter der Vorlage als obere Ebene.
+  Aufruf: render 'fb-cct-layers', warm: <Bild>, cool: <Bild>, alt: '…', pos: '50% 45%', sizes: '…', uid: block.id
+{%- endcomment -%}
+{%- liquid
+  assign cl_pos = '--pos: ' | append: pos
+  assign cl_cool_style = cl_pos | append: '; opacity: 0'
+  assign cl_cool = cool
+  if cool == blank
+    assign cl_cool = warm
+    assign cl_cool_style = cl_cool_style | append: '; filter: url(#fb-cool-' | append: uid | append: ')'
+  endif
+-%}
+{%- if warm != blank -%}
+  {{ warm | image_url: width: 2000 | image_tag: alt: alt, widths: '600, 900, 1200, 1600, 2000', sizes: sizes, loading: 'lazy', class: 'c-cover fb-cct__base', style: cl_pos }}
+  {%- if cool == blank -%}
+    <svg class="fb-cct__defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="fb-cool-{{ uid }}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.80 0 0 0 0  0 0.95 0 0 0  0 0 1.22 0 0  0 0 0 1 0"/></filter></svg>
+  {%- endif -%}
+  {{ cl_cool | image_url: width: 2000 | image_tag: alt: '', widths: '600, 900, 1200, 1600, 2000', sizes: sizes, loading: 'lazy', class: 'c-cover fb-cct__cool', style: cl_cool_style }}
+{%- else -%}
+  <div class="fb-cct__base fb-ph c-cover"><span class="material-symbols-outlined" aria-hidden="true">{% render 'icon', name: 'image' %}</span></div>
+{%- endif -%}
