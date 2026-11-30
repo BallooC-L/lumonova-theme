@@ -434,11 +434,11 @@
                     <img class="fb-rgb__img fb-rgb__img--mono"
                          src="{{ block.settings.image_mono | image_url: width: 1600 }}"
                          srcset="{{ block.settings.image_mono | image_url: width: 800 }} 800w, {{ block.settings.image_mono | image_url: width: 1200 }} 1200w, {{ block.settings.image_mono | image_url: width: 1600 }} 1600w, {{ block.settings.image_mono | image_url: width: 2400 }} 2400w"
-                         sizes="{{ rgb_sizes }}" alt="{{ rgb_alt | escape }}" loading="lazy">
+                         sizes="{{ rgb_sizes }}" width="{{ block.settings.image_mono.width }}" height="{{ block.settings.image_mono.height }}" alt="{{ rgb_alt | escape }}" loading="lazy">
                     <img class="fb-rgb__img fb-rgb__img--warm"
                          src="{{ block.settings.image_warm | image_url: width: 1600 }}"
                          srcset="{{ block.settings.image_warm | image_url: width: 800 }} 800w, {{ block.settings.image_warm | image_url: width: 1200 }} 1200w, {{ block.settings.image_warm | image_url: width: 1600 }} 1600w, {{ block.settings.image_warm | image_url: width: 2400 }} 2400w"
-                         sizes="{{ rgb_sizes }}" alt="" aria-hidden="true" loading="lazy">
+                         sizes="{{ rgb_sizes }}" width="{{ block.settings.image_warm.width }}" height="{{ block.settings.image_warm.height }}" alt="" aria-hidden="true" loading="lazy">
                   </div>
                 </div>
                 <div class="fb-rgb__panel">
