@@ -12,6 +12,7 @@
             "headline": "Licht, das sich deinem Tag anpasst.",
             "subtext": "",
             "text_position": "bottom-left",
+            "video": "shopify://files/videos/K2_Video.mp4",
             "seamless": false
           }
         },
@@ -33,7 +34,8 @@
           "type": "tile_grid",
           "settings": {
             "heading": "Was die A60 kann",
-            "cct_image": "shopify://shop_images/Hero-Brand-169.webp",
+            "cct_image": "shopify://shop_images/hero-brand-169-2700k.png",
+            "cct_image_cool": "shopify://shop_images/hero-brand-169-6500k.png",
             "cct_image_alt": "Wohnzimmer in der gewählten Farbtemperatur",
             "cct_heading": "2700 bis 6500 K",
             "cct_text": "Warmweißes Abendlicht für die Couch, Tageslichtweiß für den Schreibtisch.",
@@ -43,10 +45,10 @@
             "img_text": "Direkt per Wi-Fi 2,4 GHz verbinden, ohne zusätzliche Bridge.",
             "n1_label": "Helligkeit",
             "n1_spec": "Lichtstrom, Luminous flux",
-            "n1_text": "Hell wie eine klassische 60-W-Glühlampe.",
+            "n1_text": "Strahlt rundum in alle Richtungen.",
             "n2_label": "Leistung",
             "n2_spec": "Leistung, Performance, Power",
-            "n2_text": "Rund 85 % weniger Strom als eine Glühlampe.",
+            "n2_text": "9 kWh auf 1000 Stunden Licht.",
             "n3_label": "Lebensdauer",
             "n3_spec": "Lebensdauer, Lifespan",
             "n3_text": "Über 20 Jahre Licht bei 3 Stunden am Tag.",

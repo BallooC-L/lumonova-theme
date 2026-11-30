@@ -5,7 +5,7 @@
       "blocks": {
         "scene_color": {
           "type": "scene",
-          "settings": { "image": "shopify://shop_images/Farbvielfalt_3.webp", "position": "60% 50%" }
+          "settings": { "image": "shopify://shop_images/Farbvielfalt_3.webp", "position": "60% 50%", "video": "shopify://files/videos/K2_Video.mp4" }
         },
         "scene_evening": {
           "type": "scene",
