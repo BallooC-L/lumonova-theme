@@ -1,92 +1,119 @@
-{%- assign locale_prefix = "" -%}
-{%- unless localization.language.iso_code == "de" -%}
-  {%- assign locale_prefix = "/" | append: localization.language.iso_code -%}
-{%- endunless -%}
-<footer class="site-footer" role="contentinfo">
-  <div class="container">
-    <div class="site-footer__grid">
+{%- comment -%}
+  Footer mit Lichtbogen (Facelift C, Paket 4).
+  Der Bogen aus dem Logo läuft als ruhige Fläche durch die untere Hälfte, rechts endet er
+  in einem kleinen Lichtpunkt. Inline-SVG, Pfad am Logo nachgemessen: nicht frei nachzeichnen.
+  Statisch, keine Animation. Alle Inhalte liegen mit position:relative darüber.
+  Behalten: Button "Vertrag widerrufen" unverändert (gesetzlicher Widerrufsbutton,
+  Gestaltung offen bei Leon).
+{%- endcomment -%}
+{%- liquid
+  assign locale_prefix = ''
+  unless localization.language.iso_code == 'de'
+    assign locale_prefix = '/' | append: localization.language.iso_code
+  endunless
+  assign current_year = 'now' | date: '%Y'
+-%}
+<footer class="c-footer c-scope" role="contentinfo">
+  <div class="c-footer__arc" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+      <path d="M0.0,96.00 C107.5,28.92 578.2,-27.41 1000.0,36.13 L1000.0,38.33 C578.2,-19.41 107.5,41.92 0.0,96.00 Z"/>
+    </svg>
+    <span class="c-footer__spark"><span class="c-footer__halo"></span><span class="c-footer__core"></span></span>
+  </div>
 
-      {%- comment -%} Logo + Tagline {%- endcomment -%}
-      <div style="grid-column: span 2;" class="lg-col-1">
-        <a href="{{ routes.root_url }}" aria-label="{{ shop.name }} – {{ 'nav.logo_aria' | t }}">
-          {%- if section.settings.logo != blank -%}
-            <img src="{{ section.settings.logo | img_url: '200x' }}" alt="{{ shop.name }}" class="site-footer__logo">
-          {%- else -%}
-            <span class="site-footer__logo" style="display:block; font-size:20px; font-weight:700; color:var(--fg-primary); letter-spacing:var(--tracking-logo);">{{ shop.name }}</span>
-          {%- endif -%}
-        </a>
-        <p class="site-footer__tagline">{{ 'footer.tagline' | t }}</p>
-        <a href="/pages/vertrag-widerrufen" class="btn-amber" style="margin-top: 1rem; color: #141210;">Vertrag widerrufen</a>
-      </div>
-
-      {%- comment -%} Products {%- endcomment -%}
-      <div>
-        <h3 class="site-footer__col-title">{{ 'footer.col_products' | t }}</h3>
-        <nav aria-label="{{ 'footer.col_products' | t }}">
-          {%- comment -%}
-            Ein Tier ist verlinkt, sobald seine Collection mindestens ein
-            storefront-sichtbares Produkt hat — gleiche Logik wie im
-            Mega-Menü, auf der Startseite und in den Collection-Filtern.
-          {%- endcomment -%}
-          {%- assign tier_handles = 'tier-classic,tier-classic-plus,tier-smart,tier-smart-plus' | split: ',' -%}
-          {%- assign tier_names   = 'CLASSIC,CLASSIC+,SMART,SMART+' | split: ',' -%}
-          {%- for tier_handle in tier_handles -%}
-            {%- if collections[tier_handle].all_products_count > 0 -%}
-              <a href="{{ locale_prefix }}/collections/{{ tier_handle }}" class="site-footer__link">{{ tier_names[forloop.index0] }}</a>
-            {%- else -%}
-              <span class="site-footer__link site-footer__link--disabled" title="{% if tier_handle == 'tier-smart-plus' %}{{ 'general.smart_plus_launch' | t }}{% else %}{{ 'general.coming_soon' | t }}{% endif %}">{{ tier_names[forloop.index0] }}</span>
-            {%- endif -%}
-          {%- endfor -%}
-        </nav>
-      </div>
-
-      {%- comment -%} Legal {%- endcomment -%}
-      <div>
-        <h3 class="site-footer__col-title">{{ 'footer.col_legal' | t }}</h3>
-        <nav aria-label="{{ 'footer.col_legal' | t }}">
-          <a href="{{ locale_prefix }}/policies/legal-notice" class="site-footer__link">{{ 'footer.impressum' | t }}</a>
-          <a href="{{ locale_prefix }}/policies/privacy-policy" class="site-footer__link">{{ 'footer.datenschutz' | t }}</a>
-          <a href="{{ locale_prefix }}/policies/terms-of-service" class="site-footer__link">{{ 'footer.agb' | t }}</a>
-          <a href="{{ locale_prefix }}/policies/refund-policy" class="site-footer__link">{{ 'footer.widerruf' | t }}</a>
-          {%- comment -%} Garantiebedingungen: Link erscheint erst, wenn die Seite /pages/garantie existiert. {%- endcomment -%}
-          {%- if pages['garantie'].url != blank -%}
-            <a href="{{ pages['garantie'].url }}" class="site-footer__link">{{ 'footer.garantie' | t }}</a>
-          {%- endif -%}
-        </nav>
-      </div>
-
-      {%- comment -%} Contact {%- endcomment -%}
-      <div>
-        <h3 class="site-footer__col-title">{{ 'footer.col_contact' | t }}</h3>
-        <a href="mailto:info@lumo-nova.de" class="site-footer__link">info@lumo-nova.de</a>
-        <span class="site-footer__link site-footer__link--disabled">lumo-nova.de</span>
-        <span class="site-footer__link site-footer__link--disabled">Willich, DE</span>
-      </div>
+  <div class="c-footer__cols">
+    <div class="c-footer__brand">
+      <a href="{{ routes.root_url }}" class="c-focus" aria-label="{{ shop.name }}, {{ 'nav.logo_aria' | t }}">
+        {%- if section.settings.logo != blank -%}
+          {%- liquid
+            assign logo = section.settings.logo
+            assign logo_w = 130
+            if logo.height > 0
+              assign logo_w = logo.width | times: 40 | divided_by: logo.height
+            endif
+          -%}
+          <img src="{{ logo | image_url: width: 400 }}" alt="{{ shop.name }}" width="{{ logo_w }}" height="40" class="c-footer__logo" loading="lazy">
+        {%- else -%}
+          <span class="c-footer__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+      <span class="c-text-2">{{ 'footer_c.tagline' | t }}</span>
+      <a href="/pages/vertrag-widerrufen" class="btn-amber" style="margin-top: 1rem; color: #141210;">Vertrag widerrufen</a>
     </div>
 
-    {%- comment -%} Bottom bar — CE/WEEE/RoHS-Badges entfernt (stehen in der Trust Row) {%- endcomment -%}
-    <div class="site-footer__bottom">
-      {%- assign current_year = 'now' | date: '%Y' -%}
-      <p class="site-footer__copy">{{ 'footer.copyright' | t: year: current_year }}</p>
+    <nav class="c-footer__col" aria-label="{{ 'footer.col_products' | t }}">
+      <span class="c-footer__title">{{ 'footer.col_products' | t }}</span>
+      <a href="{{ locale_prefix }}/collections/smart-bulbs" class="c-footer__link">{{ 'nav_c.cat_smart_bulbs' | t }}</a>
+      <a href="{{ locale_prefix }}/collections/filament" class="c-footer__link">{{ 'nav_c.cat_filament' | t }}</a>
+      <a href="{{ locale_prefix }}/collections/panels" class="c-footer__link">{{ 'nav_c.cat_panels' | t }}</a>
+      <a href="{{ locale_prefix }}/collections/ceiling-lights" class="c-footer__link">{{ 'nav_c.cat_ceiling' | t }}</a>
+    </nav>
+
+    <nav class="c-footer__col" aria-label="{{ 'footer.col_legal' | t }}">
+      <span class="c-footer__title">{{ 'footer.col_legal' | t }}</span>
+      <a href="{{ locale_prefix }}/policies/legal-notice" class="c-footer__link">{{ 'footer.impressum' | t }}</a>
+      <a href="{{ locale_prefix }}/policies/privacy-policy" class="c-footer__link">{{ 'footer.datenschutz' | t }}</a>
+      <a href="{{ locale_prefix }}/policies/terms-of-service" class="c-footer__link">{{ 'footer.agb' | t }}</a>
+      <a href="{{ locale_prefix }}/policies/refund-policy" class="c-footer__link">{{ 'footer.widerruf' | t }}</a>
+      {%- comment -%} Garantiebedingungen: Link erscheint erst, wenn die Seite /pages/garantie existiert. {%- endcomment -%}
+      {%- if pages['garantie'].url != blank -%}
+        <a href="{{ pages['garantie'].url }}" class="c-footer__link">{{ 'footer.garantie' | t }}</a>
+      {%- endif -%}
+    </nav>
+
+    <div class="c-footer__col">
+      <span class="c-footer__title">{{ 'footer.col_contact' | t }}</span>
+      <a href="mailto:info@lumo-nova.de" class="c-footer__link">info@lumo-nova.de</a>
+      <span class="c-footer__link c-footer__link--plain">{{ 'footer_c.location' | t }}</span>
     </div>
   </div>
+
+  <span class="c-footer__copy">{{ 'footer_c.copyright' | t: year: current_year }}</span>
 </footer>
 
 <style>
-  @media (min-width: 1024px) {
-    .lg-col-1 { grid-column: span 1 !important; }
+  .c-footer {
+    position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    padding: clamp(40px, 4.4vw, 64px) var(--c-gutter) 32px; overflow: hidden; background: var(--c-footer); color: var(--c-text);
   }
+  .c-footer > :not(.c-footer__arc) { position: relative; }
+  .c-footer__arc {
+    --arc-h: clamp(152px, 15vw, 216px);
+    position: absolute; left: 0; right: var(--c-gutter); bottom: calc(var(--arc-h) * -0.09); height: var(--arc-h);
+    pointer-events: none;
+  }
+  .c-footer__arc svg {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 9.5%, rgba(0,0,0,0.32) 19%, rgba(0,0,0,0.68) 28.5%, rgba(0,0,0,1) 38%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 9.5%, rgba(0,0,0,0.32) 19%, rgba(0,0,0,0.68) 28.5%, rgba(0,0,0,1) 38%);
+  }
+  .c-footer__arc path { fill: var(--c-accent); fill-opacity: 0.25; }
+  .c-footer__spark { position: absolute; right: 0; top: 37.2%; width: 0; height: 0; }
+  .c-footer__halo {
+    position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,214,170,0.42), rgba(232,160,96,0.16) 45%, rgba(232,160,96,0) 100%);
+  }
+  .c-footer__core {
+    position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+    background: #FFE9D2; box-shadow: 0 0 6px 1px rgba(255,200,150,0.7);
+  }
+  .c-footer__cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 24px; }
+  .c-footer__brand { flex: 1 1 260px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .c-footer__logo { display: block; height: 40px; width: auto; }
+  .c-footer__logo-text { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--c-text); }
+  .c-footer__col { flex: 1 1 150px; display: flex; flex-direction: column; }
+  .c-footer__title { margin-bottom: 8px; font-size: 14px; color: var(--c-text-3); }
+  .c-footer__link { padding: 9px 0; color: var(--c-text); text-decoration: none; }
+  a.c-footer__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  a.c-footer__link:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+  .c-footer__copy { font-size: 14px; color: var(--c-text-3); }
 </style>
 
 {% schema %}
 {
   "name": "Footer",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Logo"
-    }
+    { "type": "image_picker", "id": "logo", "label": "Logo" }
   ]
 }
 {% endschema %}

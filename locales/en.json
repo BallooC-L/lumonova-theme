@@ -558,5 +558,10 @@
       "check_3": "CE, WEEE and RoHS",
       "image_alt": "Living room with violet and blue light accents"
     }
+  },
+  "footer_c": {
+    "tagline": "As smart as you want.",
+    "location": "Willich, Germany",
+    "copyright": "© {{ year }} C&L Handels GmbH"
   }
 }

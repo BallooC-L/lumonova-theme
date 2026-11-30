@@ -566,5 +566,10 @@
       "check_3": "CE, WEEE und RoHS",
       "image_alt": "Wohnzimmer mit violetten und blauen Lichtakzenten"
     }
+  },
+  "footer_c": {
+    "tagline": "So smart, wie du willst.",
+    "location": "Willich, Deutschland",
+    "copyright": "© {{ year }} C&L Handels GmbH"
   }
 }
