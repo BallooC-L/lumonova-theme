@@ -125,6 +125,8 @@
 .c-hero__content { position: relative; margin: auto 0; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .c-hero__text { margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: var(--c-on-image); }
 .c-hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+/* Leon 01.12.2026: eigene dunkle Flaeche hinter "Alle Produkte", ohne Weichzeichner (Kontrast ueber hellen Bildstellen) */
+.c-hero__buttons .c-btn--secondary { background: rgba(13, 11, 9, 0.6); }
 .c-hero__bar { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
 .c-hero__caption { margin: 0; font-size: 14px; color: var(--c-on-image); }
 .c-hero__thumbs { display: flex; gap: 12px; max-width: 100%; overflow-x: auto; padding: 4px; scrollbar-width: none; }
@@ -137,6 +139,14 @@
 .c-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 759px) {
   .c-hero__shade::after { content: ""; position: absolute; inset: 0; background: rgba(8,6,5,0.5); }
+  /* Leon 01.12.2026: Verlauf hinter dem Textblock, damit Fliesstext in allen Szenen >= 4,5:1 und H1 >= 3:1 haelt
+     (gemessen 360/390/430 px, hellstes Pixel: Text min. 5,4:1). */
+  .c-hero__content { isolation: isolate; }
+  .c-hero__content::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: -40px; bottom: -40px; left: calc(-1 * var(--c-gutter)); right: calc(-1 * var(--c-gutter));
+    background: linear-gradient(to bottom, rgba(8,6,5,0) 0%, rgba(8,6,5,0.3) 22%, rgba(8,6,5,0.3) 78%, rgba(8,6,5,0) 100%);
+  }
 }
 @media (prefers-reduced-motion: reduce) { .c-hero__scene { transition: none; } }
 {% endstylesheet %}
