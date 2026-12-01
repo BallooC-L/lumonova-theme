@@ -51,7 +51,7 @@
               <p class="c-tier__claim">{{ k | append: '_claim' | t }}</p>
             {%- endif -%}
             <p class="c-tier__control">{{ k | append: '_control' | t }}</p>
-            {%- if status == 'launch' -%}
+            {%- if status == 'launch' and settings.waitlist_enabled -%}
               <button type="button" class="c-tier__notify c-link-underline" data-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">{{ 'home_c.waitlist.open' | t }}</button>
             {%- endif -%}
           </div>
@@ -60,6 +60,7 @@
     </div>
   </div>
 
+  {%- if settings.waitlist_enabled -%}
   <dialog id="{{ dialog_id }}" class="c-dialog c-scope" aria-labelledby="{{ dialog_id }}-title" data-waitlist>
     {%- form 'customer', id: 'form-waitlist', class: 'c-dialog__form' -%}
       <button type="button" class="c-dialog__close c-focus" data-dialog-close aria-label="{{ 'home_c.waitlist.close' | t }}">
@@ -84,6 +85,7 @@
       {%- endif -%}
     {%- endform -%}
   </dialog>
+  {%- endif -%}
 </section>
 
 {% stylesheet %}

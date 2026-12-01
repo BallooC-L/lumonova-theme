@@ -85,6 +85,25 @@
             "label": "Demnächst"
           }
         ]
+      },
+      {
+        "type": "checkbox",
+        "id": "waitlist_enabled",
+        "label": "Warteliste SMART+ zeigen",
+        "info": "Link \"Zum Launch benachrichtigen\" und Formular. Erst zusammen mit Double-Opt-in einschalten. \"Kommt 2027.\" bleibt immer stehen.",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Videos",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "videos_enabled",
+        "label": "Videos zeigen",
+        "info": "Hero-Szenen, Banner und Bild + Text. Aus: Es bleibt das Standbild, kein Video wird geladen.",
+        "default": false
       }
     ]
   },
