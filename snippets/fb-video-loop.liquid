@@ -37,7 +37,7 @@
 -%}
 {%- comment -%} Theme-Einstellung Videos: aus = kein <video>, das Standbild bleibt. {%- endcomment -%}
 {%- if vl_src != nil and settings.videos_enabled -%}
-  <video class="{{ vl_class }}" data-fb-video{% if still %} data-wait-still{% endif %}
+  <video class="{{ vl_class }}" data-fb-video{% if still %} data-wait-still{% endif %}{% unless settings.videos_mobile %} data-desktop-only{% endunless %}
     muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
     {%- if still != true and poster != blank %} poster="{{ poster | image_url: width: 1600 }}"{% endif -%}
     {%- if pos != blank %} style="{{ pos }}"{% endif %}>

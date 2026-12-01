@@ -722,6 +722,15 @@
 .pdp-band__shade { position: absolute; inset: 40% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(8,6,5,0.86), rgba(8,6,5,0)); }
 .pdp-band__shade--strong { inset: 25% 0 0 0; background: linear-gradient(to top, rgba(8,6,5,0.9), rgba(8,6,5,0.55) 45%, rgba(8,6,5,0)); }
 .pdp-band__text { position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+/* Leon 01.12.2026: Verlauf hinter dem Textblock, Dachzeile >= 4,5:1 an den Videobildern 0/2,5/5/7,5 s (1440 und 390 px) */
+.pdp-band__text { isolation: isolate; }
+.pdp-band__text::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -48px; bottom: -24px; left: calc(-1 * var(--c-gutter)); right: -96px;
+  background: linear-gradient(to right, rgba(8,6,5,0.25) 0%, rgba(8,6,5,0.25) 60%, rgba(8,6,5,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 100%);
+}
 .pdp-band__eyebrow { font-size: 14px; color: var(--c-on-image); }
 .pdp-band__sub { margin: 0; max-width: 560px; color: var(--c-on-image); }
 

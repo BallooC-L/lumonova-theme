@@ -104,6 +104,13 @@
         "label": "Videos zeigen",
         "info": "Hero-Szenen, Banner und Bild + Text. Aus: Es bleibt das Standbild, kein Video wird geladen.",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "videos_mobile",
+        "label": "Videos auf dem Handy",
+        "info": "Aus: unter 900 px Breite kein Video, nur das Standbild. Am Desktop bleibt das Video.",
+        "default": true
       }
     ]
   },

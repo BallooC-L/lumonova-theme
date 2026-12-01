@@ -7,7 +7,8 @@
      Wer Szenen umschaltet, ruft window.fbVideoLoop.sync() auf.
    - .is-playing blendet das Video über dem Standbild ein.
    - Kein Video vor dem load-Ereignis der Seite (Bilder, Schriften und Skripte zuerst).
-   - Datensparmodus (Save-Data bzw. prefers-reduced-data): kein Video, das Standbild bleibt. */
+   - Datensparmodus (Save-Data bzw. prefers-reduced-data): kein Video, das Standbild bleibt.
+   - data-desktop-only (Theme-Einstellung "Videos auf dem Handy" aus): unter 900 px kein Video. */
 (function () {
   if (window.fbVideoLoop) return;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -15,6 +16,7 @@
   var pageLoaded = document.readyState === 'complete';
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
   var mqData = window.matchMedia ? window.matchMedia('(prefers-reduced-data: reduce)') : null;
+  var mqNarrow = window.matchMedia ? window.matchMedia('(max-width: 899.98px)') : null;
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.target._fb) { e.target._fb.near = e.isIntersecting; sync(e.target); } });
   }, { rootMargin: '200px 0px' }) : null;
@@ -38,6 +40,7 @@
     var st = v._fb;
     if (!st) return;
     var want = pageLoaded && st.near && gateOpen(v) && !reduced() && !saveData() && document.visibilityState !== 'hidden';
+    if (want && v.hasAttribute('data-desktop-only') && mqNarrow && mqNarrow.matches) want = false;
     if (want && v.hasAttribute('data-wait-still') && !stillReady(v)) want = false;
     if (want) {
       if (v.preload !== 'auto') v.preload = 'auto';
@@ -63,6 +66,7 @@
   document.addEventListener('visibilitychange', syncAll);
   if (!pageLoaded) window.addEventListener('load', function () { pageLoaded = true; syncAll(); }, { once: true });
   if (conn && conn.addEventListener) conn.addEventListener('change', syncAll);
+  if (mqNarrow) { if (mqNarrow.addEventListener) mqNarrow.addEventListener('change', syncAll); else if (mqNarrow.addListener) mqNarrow.addListener(syncAll); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(); });
   else scan();
   document.addEventListener('shopify:section:load', function (e) { scan(e.target); syncAll(); });
